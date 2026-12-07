@@ -256,3 +256,11 @@
 .hero-packet-y-back {
   animation: packet-y 1.6s linear 0.8s infinite reverse both;
 }
+
+/* Code sample tokens (CodeCard). Both pass 4.5:1 on ink-950. */
+.code-card .tok-string {
+  color: var(--color-accent);
+}
+.code-card .tok-comment {
+  color: var(--color-stone-400);
+}
