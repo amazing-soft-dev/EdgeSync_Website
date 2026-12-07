@@ -8,43 +8,26 @@ interface Item {
   q: string;
   a: string[];
   list?: string[];
-  statusLink?: boolean;
 }
 
 const items: Item[] = [
   {
     q: 'Is EdgeSync available today?',
-    a: ["Not yet. We're building the prototype with design partners. See the status table above."],
-    statusLink: true,
+    a: ["Not yet. We're building the prototype with design partners."],
   },
   {
     q: 'Is it open source?',
-    a: [
-      'We plan to release the core engine, wire protocol and SDKs under Apache-2.0. Enterprise features will be commercial: the control plane, review UI and hardened builds.',
-    ],
-  },
-  {
-    q: 'Does it need a cloud connection?',
-    a: ['No. Install, licensing, updates and management are designed to work fully air-gapped.'],
+    a: ['We plan to release the core engine, wire protocol and SDKs under Apache-2.0.'],
   },
   {
     q: 'How is EdgeSync different from a message broker such as Kafka or MQTT?',
     a: [
-      "Brokers move messages. They don't know about your database. EdgeSync syncs data, not just messages:",
-    ],
-    list: [
-      'transactional capture in SQLite;',
-      'idempotent apply into SQLite and PostgreSQL;',
-      'conflict detection with declared policies;',
-      'a review queue and audit trail;',
-      'priority scheduling for thin links.',
+      'Brokers move messages. EdgeSync syncs data: transactional capture, idempotent apply, declared conflict policies and an audit trail.',
     ],
   },
   {
     q: 'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
-    a: [
-      "No. EdgeSync is pre-release. It's designed to deploy inside your accredited boundary and to help you meet NIST SP 800-171 controls. We'll publish our security posture as we earn it.",
-    ],
+    a: ["No. It's pre-release, designed to deploy inside your accredited boundary."],
   },
 ];
 ---
@@ -60,7 +43,7 @@ const items: Item[] = [
 
     <div data-faq class="border-b border-(--hairline)">
       {items.map((item, i) => (
-        <div data-faq-item class="border-t border-(--hairline)">
+        <div data-faq-item class="hover-row border-t border-(--hairline)">
           <h3 class="text-h6 font-sans font-medium">
             <button
               type="button"
@@ -85,20 +68,9 @@ const items: Item[] = [
           >
             {/* Padding lives on this inner box, so a closed (until-found) panel takes no space. */}
             <div class="pb-6">
-              {item.a.map((p) =>
-                item.statusLink ? (
-                  <p>
-                    {p.replace('See the status table above.', '')}
-                    See the{' '}
-                    <a href="#status" class="prose-link">
-                      status table
-                    </a>{' '}
-                    above.
-                  </p>
-                ) : (
-                  <p>{p}</p>
-                ),
-              )}
+              {item.a.map((p) => (
+                <p>{p}</p>
+              ))}
               {item.list && (
                 <ul class="dash-list mt-3 grid gap-1">
                   {item.list.map((li) => (

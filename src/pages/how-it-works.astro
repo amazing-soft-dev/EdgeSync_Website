@@ -7,42 +7,39 @@ import ConflictPolicies from '../components/how/ConflictPolicies.astro';
 import PriorityBandwidth from '../components/how/PriorityBandwidth.astro';
 import SecurityModel from '../components/how/SecurityModel.astro';
 import Topologies from '../components/how/Topologies.astro';
-import TestMethodology from '../components/how/TestMethodology.astro';
 
 /** Spec C1: the page a tech lead forwards to the team. Every capability carries a status. */
 const contents = [
   ['#architecture', 'Architecture'],
-  ['#consistency-model', 'Consistency model'],
+  ['#consistency-model', 'Guarantees'],
   ['#conflict-policies', 'Conflict policies'],
-  ['#priority-and-bandwidth', 'Priority and bandwidth'],
-  ['#security-model', 'Security model'],
-  ['#deployment-topologies', 'Deployment topologies'],
-  ['#test-methodology', 'Test methodology'],
+  ['#priority-and-bandwidth', 'Priority'],
+  ['#security-model', 'Security'],
+  ['#deployment-topologies', 'Topologies'],
 ];
 ---
 
 <BaseLayout
   title="How EdgeSync Works | Architecture, Consistency Model & Conflict Policies"
-  description="How EdgeSync syncs data across disconnected networks: architecture, its consistency guarantees and non-guarantees, conflict policies, priority classes, security model, topologies and test methodology."
+  description="How EdgeSync syncs data across disconnected networks: architecture, consistency guarantees and non-guarantees, conflict policies, priority on thin links, security model and deployment topologies."
 >
   <PageHero eyebrow="How it works" title="How EdgeSync keeps data moving when networks don't.">
     <Fragment slot="lede">
-      The architecture, the guarantees and the limits, in one place. Every capability on this page
-      carries a status label, because EdgeSync is pre-release and we'd rather you knew exactly what
-      exists.
+      The architecture, the guarantees and the limits. EdgeSync is pre-release, so every capability
+      here carries its status.
     </Fragment>
     <nav aria-labelledby="contents-heading" class="mt-14 border-t border-(--hairline) pt-5">
       <h2 id="contents-heading" class="eyebrow muted">
         On this page
       </h2>
-      <ol class="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+      <ol class="mt-3 flex flex-wrap gap-x-8">
         {contents.map(([href, label], i) => (
           <li>
             <a href={href} class="text-ui group flex min-h-11 items-center gap-3">
               <span aria-hidden="true" class="text-accent font-mono">
                 {String(i + 1).padStart(2, '0')}
               </span>
-              <span class="underline-offset-4 group-hover:underline">{label}</span>
+              <span class="link-sweep">{label}</span>
             </a>
           </li>
         ))}
@@ -55,5 +52,4 @@ const contents = [
   <PriorityBandwidth />
   <SecurityModel />
   <Topologies />
-  <TestMethodology />
 </BaseLayout>

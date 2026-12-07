@@ -13,10 +13,10 @@ test.describe('how it works section (spec B3)', () => {
       'Reconcile and audit.',
     ]);
     await expect(section.locator('ol > li p').first()).toHaveText(
-      'Your app commits its change and an EdgeSync event in the same SQLite transaction. Either both are saved or neither is.',
+      'Your change and its sync event commit in one SQLite transaction.',
     );
     await expect(section.locator('ol > li p').last()).toHaveText(
-      'Concurrent changes follow the policy you declared for that data type, or go to review. Every apply, rejection and resolution is recorded.',
+      'Conflicts follow your declared policy or go to review. Everything is recorded.',
     );
   });
 

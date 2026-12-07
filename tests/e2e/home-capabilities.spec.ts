@@ -27,7 +27,7 @@ test.describe('capabilities and use cases (spec B4, B6)', () => {
       await expect(rows.nth(i).locator('[data-status]')).toHaveText(claim.status);
     }
     await expect(rows.first().locator('p')).toHaveText(
-      'Reads and writes hit local SQLite. The hub is an optimization, not a dependency.',
+      'Reads and writes hit local SQLite. The hub is optional.',
     );
   });
 

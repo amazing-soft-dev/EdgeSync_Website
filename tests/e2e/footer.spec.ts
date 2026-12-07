@@ -27,13 +27,14 @@ test.describe('footer (test list R3)', () => {
   });
 
   // T15, T16
-  test('carries the tagline and the disclaimer word for word', async ({ page }) => {
+  test('carries the tagline word for word, and no disclaimer line (owner, 2026-12-07)', async ({
+    page,
+  }) => {
     await expect(page.getByTestId('footer-tagline')).toHaveText(
       "EdgeSync: offline-first sync for applications that can't count on the network.",
     );
-    await expect(page.getByTestId('footer-disclaimer')).toHaveText(
-      'EdgeSync is an independent, pre-release product. No government endorsement, contract award, certification, Authority to Operate or production deployment is claimed. Capabilities are subject to development and validation.',
-    );
+    await expect(page.getByTestId('footer-disclaimer')).toHaveCount(0);
+    await expect(page.locator('footer')).not.toContainText('No government endorsement');
   });
 
   // T17

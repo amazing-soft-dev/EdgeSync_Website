@@ -10,9 +10,9 @@
 
 - R1: Only the MVP routes in A2 exist. Phase-2 pages (/pricing, /customers, /compare, /changelog, /status, /trust, /careers, /community) are not built.
 - R2: The header shows, in order: EdgeSync · How it works · Defense · Industrial · Docs · Blog · GitHub icon · [Apply as a design partner] (A3).
-- R3: The footer has the Product / Solutions / Company / Legal groups, the tagline and the disclaimer, word for word (A3). Identifiers appear only once they are registered.
-- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts. After the 2026-12-07 design review, B5 (Why EdgeSync) is cut, B3 keeps three condensed steps, B8 is a teaser that links to /design-partners, and B10 keeps five questions.
-- R5: The hero shows the B1 eyebrow, headline, subhead, two CTAs and the small text word for word. The primary CTA goes to /design-partners and the secondary to /how-it-works.
+- R3: The footer has the Product / Solutions / Company / Legal groups and the tagline, word for word (A3). The owner removed the disclaimer line on 2026-12-07. Identifiers appear only once they are registered.
+- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts. After the 2026-12-07 design review, B5 (Why EdgeSync) is cut, B3 keeps three condensed steps, B8 is a teaser that links to /design-partners, and B10 keeps five questions. After the owner's 2026-12-07 request to halve the copy, B7 (status table) is cut too (statuses stay on every capability row) and B10 keeps four questions.
+- R5: The hero shows the B1 eyebrow, headline, two CTAs, and the subhead and small text as shortened on 2026-12-07. The primary CTA goes to /design-partners and the secondary to /how-it-works.
 - R6: Public copy makes no unsupported claim: no "trusted by", fake logos, invented metrics, certification badges, or ATO/IL/FedRAMP/CMMC/FIPS-validated/Iron Bank claims. Statuses use only Planned → In development → Tested → Released (A1, B7, G1).
 - R7: Public copy never names third-party or open-source components, forks or internal architecture choices (v0.4 rule).
 - R8: The design-partner form has the C2 fields, validates them, shows the CUI notice above the submit button, needs consent, rejects bots, and works without third-party JS.
@@ -30,7 +30,7 @@
 - R20: An unknown URL returns a custom 404 page with HTTP status 404.
 - R21: Every internal link resolves. No link uses a placeholder href (`#`, `/`, `./`) for a real destination, and external links open safely.
 - R22: The optional top banner (A3) is off until the prototype exists.
-- R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label. After the 2026-12-07 design review, §2 Lifecycle is cut (the architecture and the home steps cover it), leaving 7 sections, and the fault-profile list shows 5 profiles.
+- R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label. After the 2026-12-07 design review, §2 Lifecycle is cut (the architecture and the home steps cover it), leaving 7 sections. On 2026-12-07 the owner asked for the page to be much shorter: Test methodology is cut too, leaving 6 sections, and the non-guarantees list keeps 3 items.
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
 
 ## Cases
@@ -51,15 +51,15 @@
 | T12 | R2, R12 | viewport exactly 810px | load / | inline links visible, menu button hidden | boundary | e2e | high | todo |
 | T13 | R3 | any page | read the footer group headings | ["Product","Solutions","Company","Legal"] in that order | example | component | medium | todo |
 | T14 | R3 | any page | read each footer group's links | Product: How it works, Docs, GitHub, Design partners; Solutions: Defense, Industrial; Company: About, Blog, Contact, Security; Legal: Privacy, Terms, Accessibility | example | component | medium | todo |
-| T15 | R3, R6 | any page | read the footer disclaimer | text equals the A3 disclaimer word for word | example | component | high | todo |
+| T15 | R3, R6 | any page | read the footer | no disclaimer line (removed by the owner) | example | e2e | high | todo |
 | T16 | R3 | any page | read the footer tagline | "EdgeSync: offline-first sync for applications that can't count on the network." | example | component | low | todo |
 | T17 | R3 | config `identifiers` is empty | render the footer | no UEI, CAGE, NAICS or capability-statement text appears | decision-table | component | medium | todo |
 | T18 | R3 | config `identifiers` = {uei:"ABC123DEF456"} | render the footer | "UEI ABC123DEF456" appears, and CAGE/NAICS are absent | decision-table | component | low | todo |
-| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","use-cases","status","design-partners","faq","cta"] | example | e2e | high | todo |
+| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","use-cases","design-partners","faq","cta"] | example | e2e | high | todo |
 | T20 | R4 | `founders` content collection is empty | build home | no Founders section and no "[true, specific experience]" placeholder text in the HTML | decision-table | integration | high | todo |
 | T21 | R4 | `founders` has 1 entry with name, role, bio and a link | build home | a Founders section appears between Design partners and FAQ with that one person | decision-table | integration | medium | todo |
 | T22 | R5 | home page | read the hero eyebrow and h1 | eyebrow "Offline-first sync engine · Air-gap ready", h1 "Keep data moving when networks don't." | example | e2e | high | todo |
-| T23 | R5 | home page | read the hero subhead | the B1 subhead word for word | example | e2e | medium | todo |
+| T23 | R5 | home page | read the hero subhead | the shortened subhead word for word | example | e2e | medium | todo |
 | T24 | R5 | home page | follow the primary hero CTA | lands on /design-partners | example | e2e | high | todo |
 | T25 | R5 | home page | follow the secondary hero CTA | lands on /how-it-works, and its label is "Read the architecture" | example | e2e | medium | todo |
 | T26 | R5, R14 | home page | count h1 elements | exactly 1 | a11y | e2e | medium | todo |
@@ -69,7 +69,7 @@
 | T30 | R6 | status data with the empty value "" | run the status validator | it fails, naming the row | boundary | unit | medium | todo |
 | T31 | R6 | the claims register file `src/content/claims.yml` | build | every capability shown in B4, B7 and C1 has a register row with a status, owner and review date, or the build fails | decision-table | integration | high | todo |
 | T32 | R6 | all built pages | look for img elements whose alt or filename matches /logo/i outside the EdgeSync wordmark | none | security | integration | high | todo |
-| T33 | R6 | home page | read the status table rows | the 8 B7 rows with the B7 statuses, in order | example | e2e | medium | todo |
+| T33 | R6 | home page | read the status table rows | the 8 B7 rows with the B7 statuses, in order | example | e2e | medium | dropped |
 | T34 | R7 | the confidential term denylist from the CI secret `CONFIDENTIAL_TERMS` (one term per line) | scan all built HTML, .md, llms.txt and JS | 0 matches (case-insensitive, whole word) | security | integration | high | todo |
 | T35 | R7 | `CONFIDENTIAL_TERMS` is unset while `CI=true` | run the confidentiality scan | it fails with "CONFIDENTIAL_TERMS missing", never a silent pass | error | unit | high | todo |
 | T36 | R7 | a fixture page containing a denylisted term | run the scanner on it | it reports the file and line number, without echoing the denylist itself | security | unit | high | todo |
@@ -154,7 +154,7 @@
 | T115 | R21 | dist | inspect external links with target=_blank | each has rel containing "noopener" | security | integration | low | todo |
 | T116 | R22 | config `banner.enabled` = false (default) | render any page | no top banner element | decision-table | component | low | todo |
 | T117 | R22 | config `banner.enabled` = true, with text and href | render any page | the banner shows the configured text and link above the header | decision-table | component | low | todo |
-| T118 | R23 | /how-it-works | read the h2 headings | the 7 kept C1 sections, in order (no Lifecycle) | example | e2e | medium | todo |
+| T118 | R23 | /how-it-works | read the h2 headings | the 6 kept C1 sections, in order | example | e2e | medium | todo |
 | T119 | R23, R6 | /how-it-works | find each capability item | every item has a status chip with an allowed status | property | e2e | high | todo |
 | T120 | R23 | /how-it-works | read the "what we don't guarantee" list | it is present and includes exactly-once delivery | example | e2e | medium | todo |
 | T121 | R24, R8 | `POST /api/apply` with a JSON body missing `email` (client validation bypassed) | the Worker handles it | 422 with `{"errors":{"email":"required"}}`; nothing is forwarded | error | integration | high | todo |

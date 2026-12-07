@@ -18,64 +18,51 @@ const stack = [
 ];
 
 const isNot = [
-  'Not a cross-domain solution (CDS). It never creates a path between enclaves, never bypasses a cross-domain guard, and never assigns or raises classification markings.',
-  "Not an orchestrator. It doesn't schedule workloads, containers or GPUs.",
-  'Not a network or a radio. It uses whatever links you have.',
+  'Not a cross-domain solution (CDS). It never creates a path between enclaves.',
+  "Not an orchestrator. It doesn't schedule workloads.",
   'Not your system of record. Your data stays in your databases.',
 ];
 
 const deployment = [
   {
     id: 'def-airgap-install',
-    body: 'Install, licensing, updates and management work with no internet connection.',
+    body: 'Install, licensing and updates with no internet.',
   },
   {
     id: 'def-zarf',
-    body: 'Packaged for disconnected Kubernetes delivery, so it moves across the air gap like the rest of your stack.',
+    body: 'Crosses the air gap like the rest of your stack.',
   },
   {
     id: 'def-k8s',
-    body: 'Runs on the Kubernetes distributions common in government environments, or as plain containers.',
+    body: 'Government Kubernetes distributions, or plain containers.',
   },
 ];
 
 const posture = [
   {
     id: 'def-fips-build',
-    body: 'A build that uses only FIPS 140-3 approved algorithms through a validated cryptographic module.',
+    body: 'Approved algorithms through a validated module.',
   },
   {
     id: 'def-sbom-signed',
-    body: 'A software bill of materials with every release, and signatures you can verify offline.',
+    body: 'An SBOM with every release, verifiable offline.',
   },
   {
     id: 'def-stig-guide',
-    body: 'A hardening guide aligned to STIG practice for the agent, hub and control plane.',
+    body: 'For the agent, hub and control plane.',
   },
   {
     id: 'def-iron-bank',
-    body: 'Hardened container images in Iron Bank. On the roadmap, not yet scheduled.',
+    body: 'On the roadmap, not yet scheduled.',
   },
 ];
 
 const paths = [
-  [
-    'Evaluation license',
-    'Evaluate builds in your own lab against representative, non-sensitive data, as they become available.',
-  ],
-  [
-    'Design-partner program',
-    'Early builds, direct access to the engineers and a say in the roadmap, for 3–5 teams.',
-  ],
-  [
-    'SBIR/STTR',
-    'Reauthorized through Sep 30, 2031. We welcome topics where DDIL data sync is the gap.',
-  ],
-  [
-    'OTA through consortia or teaming',
-    "As a subcontractor or teaming partner on a prime's prototype agreement.",
-  ],
-  ['CSO marketplaces', "Tradewinds and Platform One, once we're awardable."],
+  ['Evaluation license', 'Evaluate builds in your own lab.'],
+  ['Design-partner program', 'Early builds and a say in the roadmap.'],
+  ['SBIR/STTR', 'Reauthorized through Sep 30, 2031.'],
+  ['OTA through consortia or teaming', "As a teaming partner on a prime's prototype agreement."],
+  ['CSO marketplaces', 'Tradewinds and Platform One, once awardable.'],
 ];
 
 const { uei, cage, naics, capabilityStatementUrl } = site.identifiers;
@@ -94,15 +81,10 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
   <PageHero eyebrow="Defense" title="Keep mission applications working through DDIL.">
     <Fragment slot="lede">
       <p>
-        DDIL means disconnected, degraded, intermittent or low-bandwidth: MANET radios that drop in
-        and out, SATCOM windows measured in minutes, and partitions that last hours. EdgeSync keeps
-        your application's data usable on the node and reconciles it, with an audit trail, when a
-        link returns.
+        DDIL means disconnected, degraded, intermittent or low-bandwidth. EdgeSync keeps your data
+        usable on the node and reconciles it when a link returns.
       </p>
-      <p class="text-ui muted mt-6">
-        For software integrators building for DoD programs. EdgeSync is pre-release; every
-        capability below carries its status.
-      </p>
+      <p class="text-ui muted mt-6">For DoD software integrators. Pre-release.</p>
     </Fragment>
   </PageHero>
 
@@ -129,8 +111,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
             ))}
           </ol>
           <figcaption id="stack-caption" class="text-ui muted mt-4">
-            Where EdgeSync sits: between your application and its data, above the network. It works
-            with whatever links exist and doesn't replace them.
+            Between your application and its data, above the network.
           </figcaption>
         </figure>
 
@@ -155,10 +136,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
         id="boundary-heading"
         title="Runs inside your boundary, with honest statuses."
       />
-      <p class="text-body-lg mt-10 max-w-[44rem]">
-        No phone-home and no SaaS dependency. Until a label says Released, treat it as a plan, not a
-        feature.
-      </p>
+      <p class="text-body-lg mt-10 max-w-[44rem]">No phone-home, no SaaS dependency.</p>
       <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-2 lg:gap-16">
         <div id="deployment">
           <p class="eyebrow muted">Deployment</p>
@@ -172,9 +150,6 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
       <p data-testid="nist-line" class="text-statement font-display mt-16 max-w-[46rem] md:mt-20">
         Designed to help customers meet NIST SP 800-171 controls: audit, access control and FIPS
         crypto.
-      </p>
-      <p class="text-ui muted mt-4 max-w-[46rem]">
-        A library doesn't make an organization compliant on its own.
       </p>
     </div>
   </section>

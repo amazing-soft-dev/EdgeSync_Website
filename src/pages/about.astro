@@ -12,25 +12,25 @@ import { site } from '../config/site';
 const values = [
   {
     name: 'Honest claims',
-    body: 'Every capability on this site carries a status: Planned, In development, Tested or Released. A status moves only when release notes say so, and Tested needs published evidence.',
+    body: 'Every capability carries its status, and it moves only with evidence.',
   },
   {
     name: 'An open protocol',
-    body: "We plan to publish the wire protocol and release the core engine and SDKs under Apache-2.0, so your data isn't tied to one vendor's future.",
+    body: 'We plan to publish the wire protocol and release the core under Apache-2.0.',
     planned: true,
   },
   {
     name: 'Explicit semantics',
-    body: "At-least-once delivery with idempotent apply. We say exactly what we guarantee, and what we don't.",
+    body: "We say exactly what we guarantee, and what we don't.",
     link: { href: '/how-it-works#consistency-model', label: 'Read the consistency model' },
   },
   {
     name: 'Air-gap native',
-    body: "No cloud dependency for install, licensing, updates or management. If it needs the internet to run, it doesn't belong in EdgeSync.",
+    body: 'Nothing needs the internet to run.',
   },
   {
     name: 'Boring, inspectable technology',
-    body: 'SQLite at the edge and PostgreSQL at the hub: tools your team already knows how to debug.',
+    body: 'SQLite at the edge, PostgreSQL at the hub.',
   },
 ];
 ---
@@ -59,9 +59,8 @@ const values = [
         </p>
         <div class="text-body-lg grid max-w-[38rem] gap-5">
           <p>
-            Ships, vehicles, forward sites and plants lose connectivity for hours at a time. Their
-            software still has to work, and its data still has to add up when the link comes back.
-            We're building EdgeSync for that with a small group of design partners, in the open.
+            Software at the edge still has to work, and its data still has to add up, when the link
+            is gone. We're building EdgeSync for that, in the open.
           </p>
           {site.location && (
             <p data-testid="location" class="text-ui muted">

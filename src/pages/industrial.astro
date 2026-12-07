@@ -11,31 +11,30 @@ import { site } from '../config/site';
  * Workflows illustrate how EdgeSync is designed to work; capability statuses live in the rows.
  */
 const failures = [
-  ['Apps stall or lose input', 'when the link to the central system drops.'],
-  ['Readings pile up on site,', 'then a bulk upload competes with operational traffic.'],
-  ['Two crews update the same work order offline,', 'and one update silently wins.'],
-  ['Nobody can show an auditor', 'which change was applied, when, and why.'],
+  ['Apps stall', 'when the link to the central system drops.'],
+  ['Two crews edit one work order offline,', 'and one update silently wins.'],
+  ['Nobody can show an auditor', 'which change was applied, and why.'],
 ];
 
 const workflows = [
   {
     name: 'Work orders',
-    body: "Crews open, update and close work orders on site. A technician's status change and a planner's new due date merge field by field; overlapping edits go to review.",
+    body: 'Edits merge field by field; overlaps go to review.',
     policy: 'Field merge, then review',
   },
   {
     name: 'Inspections',
-    body: 'Checklists, findings and photos save locally. Photos travel as chunked, resumable transfers, below anything operational.',
+    body: 'Saved locally; photos travel below anything operational.',
     policy: 'Bulk class for photos',
   },
   {
     name: 'Meter readings',
-    body: "Readings are append-only events, so they don't conflict. They're held durably and sent in order when the WAN returns.",
+    body: 'Append-only, so they never conflict. Sent in order.',
     policy: 'Append-only, in order',
   },
   {
     name: 'Maintenance logs',
-    body: 'Parts used and hours logged adjust shared counts through a rule on the hub, which can reject an adjustment that would take stock below zero.',
+    body: 'A hub rule rejects stock going below zero.',
     policy: 'Domain rule',
   },
 ];
@@ -43,30 +42,30 @@ const workflows = [
 const integration = [
   {
     id: 'cap-local-first',
-    body: 'Field apps read and write a local SQLite store, so they keep working with the WAN down.',
+    body: 'Field apps keep working with the WAN down.',
   },
   {
     id: 'arch-hub',
-    body: 'Reconciled data lands in PostgreSQL, where your MES, historian and reporting tools can read it.',
+    body: 'Reconciled data lands in PostgreSQL for your MES and reports.',
   },
   {
     id: 'ind-mqtt-bridge',
-    body: 'For estates built around MQTT brokers: carry device messages into synced data, and back.',
+    body: 'Device messages into synced data, and back.',
   },
 ];
 
 const deployment = [
   {
     id: 'ind-on-prem',
-    body: 'The hub and control plane run in your plant or data center. Nothing depends on a vendor cloud.',
+    body: 'In your plant or data center. No vendor cloud.',
   },
   {
     id: 'ind-edge-gateway',
-    body: 'The agent is one process, small enough for the industrial PCs and gateways already on site.',
+    body: 'Small enough for the gateways already on site.',
   },
   {
     id: 'ind-arm64',
-    body: 'Builds for the ARM64 hardware common at the edge, alongside x86-64.',
+    body: 'Alongside x86-64.',
   },
 ];
 ---
@@ -129,11 +128,11 @@ const deployment = [
         ))}
       </ul>
       <p class="text-ui muted mt-6 max-w-[44rem]">
-        These examples show how EdgeSync is designed to work. See{' '}
+        Illustrative workflows. Statuses are on{' '}
         <a href="/how-it-works" class="prose-link">
           how it works
-        </a>{' '}
-        for the status of each capability.
+        </a>
+        .
       </p>
     </div>
   </section>
@@ -146,8 +145,7 @@ const deployment = [
         title="Beside your MES, historians and brokers, on your own hardware."
       />
       <p class="text-body-lg mt-10 max-w-[44rem]">
-        EdgeSync doesn't replace them: it syncs your application's relational data, with conflict
-        handling and an audit trail, and runs on-prem with no vendor cloud.
+        EdgeSync syncs your application's data alongside them, on-prem.
       </p>
       <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-2 lg:gap-16">
         <div>
@@ -170,9 +168,7 @@ const deployment = [
         title="Have a site that can't count on the WAN?"
       />
       <p class="text-body-lg mt-10 max-w-[40rem]">
-        We're looking for 3–5 engineering teams with a real, near-term disconnected-operations
-        problem. Design partners get early builds, direct access to the engineers and a say in the
-        roadmap.
+        Design partners get early builds and a say in the roadmap.
       </p>
       <Button href={site.cta.href} class="mt-10">
         {site.cta.label}

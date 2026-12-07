@@ -11,7 +11,7 @@ test.describe('how it works (spec C1)', () => {
       "How EdgeSync keeps data moving when networks don't.",
     );
     const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
-    await expect(links).toHaveCount(7);
+    await expect(links).toHaveCount(6);
     for (const link of await links.all()) {
       const id = (await link.getAttribute('href'))!.slice(1);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
@@ -19,24 +19,23 @@ test.describe('how it works (spec C1)', () => {
   });
 
   // T118
-  test('shows the seven kept C1 sections, in order (Lifecycle cut by the design review)', async ({
+  test('shows the six kept C1 sections, in order (cut down by the 2026-12-07 review)', async ({
     page,
   }) => {
     await expect(page.locator('main section[id] h2')).toHaveText([
       'Architecture: edge, hub and control plane.',
-      "Consistency model: what we guarantee, and what we don't.",
+      "What we guarantee, and what we don't.",
       'Conflict policies you declare, not discover.',
       'Priority and bandwidth on thin links.',
-      'Security model: verify every event, cross no domains.',
-      'Deployment topologies, from one site to fully air-gapped.',
-      'Test methodology: evidence before numbers.',
+      'Verify every event, cross no domains.',
+      'From one site to fully air-gapped.',
     ]);
   });
 
   // T119
   test('gives every capability a status chip with an allowed status', async ({ page }) => {
     const items = page.locator('main [data-claim]');
-    expect(await items.count()).toBeGreaterThan(30);
+    expect(await items.count()).toBeGreaterThan(25);
     for (const item of await items.all()) {
       const chips = item.locator('[data-status]');
       await expect(chips, `${await item.getAttribute('data-claim')}`).toHaveCount(1);
@@ -55,16 +54,9 @@ test.describe('how it works (spec C1)', () => {
     const section = page.locator('#consistency-model');
     await expect(section.getByRole('heading', { name: "What we don't guarantee" })).toBeVisible();
     const list = section.locator('[data-non-guarantees] li');
-    await expect(list).toHaveCount(6);
+    await expect(list).toHaveCount(3);
     await expect(list.first()).toContainText('No exactly-once delivery.');
     await expect(section.locator('[data-claim^="g"]')).toHaveCount(9);
-  });
-
-  test('labels the review queue picture as an illustration, not a screenshot', async ({ page }) => {
-    const figure = page.locator('figure:has([data-illustration="review-queue"])');
-    await expect(figure.locator('figcaption')).toContainText(
-      'Illustration, not a product screenshot',
-    );
   });
 });
 

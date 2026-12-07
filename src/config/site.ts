@@ -11,7 +11,6 @@ export interface NavLink {
 export interface SiteConfig {
   name: string;
   tagline: string;
-  disclaimer: string;
   description: string;
   nav: NavLink[];
   cta: NavLink;
@@ -30,8 +29,6 @@ export interface SiteConfig {
 export const site: SiteConfig = {
   name: 'EdgeSync',
   tagline: "EdgeSync: offline-first sync for applications that can't count on the network.",
-  disclaimer:
-    'EdgeSync is an independent, pre-release product. No government endorsement, contract award, certification, Authority to Operate or production deployment is claimed. Capabilities are subject to development and validation.',
   description:
     'EdgeSync is an embeddable, offline-first sync engine for apps on disconnected networks. Local SQLite, durable outbox, declared conflict policies, air-gap ready.',
   nav: [

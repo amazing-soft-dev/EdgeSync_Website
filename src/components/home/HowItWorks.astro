@@ -7,17 +7,14 @@ import CodeCard from '../CodeCard.astro';
  * /how-it-works. The code sample is the B1 snippet.
  */
 const steps = [
-  [
-    'Write locally.',
-    'Your app commits its change and an EdgeSync event in the same SQLite transaction. Either both are saved or neither is.',
-  ],
+  ['Write locally.', 'Your change and its sync event commit in one SQLite transaction.'],
   [
     'Sync when a link appears.',
-    "Events wait on disk, then go highest priority first, compressed and resumable. The receiver checks each node's identity, authorization and payload, and discards duplicates.",
+    'Events wait on disk, then go highest priority first, verified on arrival.',
   ],
   [
     'Reconcile and audit.',
-    'Concurrent changes follow the policy you declared for that data type, or go to review. Every apply, rejection and resolution is recorded.',
+    'Conflicts follow your declared policy or go to review. Everything is recorded.',
   ],
 ];
 
