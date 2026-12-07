@@ -9,8 +9,8 @@ import { checkRate, type RateStore } from './rate-limit';
  * 303 redirect to a static result page, so it works with no client code at all.
  */
 
-export const THANKS_PATH = '/thanks';
-export const FORM_ERROR_PATH = '/form-error';
+export const THANKS_PATH = '/thanks/';
+export const FORM_ERROR_PATH = '/form-error/';
 
 export interface HandlerOptions {
   /** Which form this endpoint accepts. A `form` field may pick another kind from this list. */

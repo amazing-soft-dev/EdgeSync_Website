@@ -13,5 +13,8 @@
   "assets": {
     // Unknown URLs get the custom 404 page with HTTP status 404 (test list R20).
     "not_found_handling": "404-page",
+    // Form endpoints must reach the Worker even for browser navigations (a form posted without
+    // JavaScript): otherwise the asset layer answers them itself with 405.
+    "run_worker_first": ["/api/*"],
   },
 }
