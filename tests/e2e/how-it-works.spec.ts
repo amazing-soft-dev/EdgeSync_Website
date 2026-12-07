@@ -11,7 +11,7 @@ test.describe('how it works (spec C1)', () => {
       "How EdgeSync keeps data moving when networks don't.",
     );
     const links = page.getByRole('navigation', { name: 'On this page' }).getByRole('link');
-    await expect(links).toHaveCount(8);
+    await expect(links).toHaveCount(7);
     for (const link of await links.all()) {
       const id = (await link.getAttribute('href'))!.slice(1);
       await expect(page.locator(`section#${id}`)).toHaveCount(1);
@@ -19,10 +19,11 @@ test.describe('how it works (spec C1)', () => {
   });
 
   // T118
-  test('shows the eight C1 sections, in order', async ({ page }) => {
+  test('shows the seven kept C1 sections, in order (Lifecycle cut by the design review)', async ({
+    page,
+  }) => {
     await expect(page.locator('main section[id] h2')).toHaveText([
       'Architecture: edge, hub and control plane.',
-      'The lifecycle of a change.',
       "Consistency model: what we guarantee, and what we don't.",
       'Conflict policies you declare, not discover.',
       'Priority and bandwidth on thin links.',

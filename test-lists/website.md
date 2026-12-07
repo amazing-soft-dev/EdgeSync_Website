@@ -30,7 +30,7 @@
 - R20: An unknown URL returns a custom 404 page with HTTP status 404.
 - R21: Every internal link resolves. No link uses a placeholder href (`#`, `/`, `./`) for a real destination, and external links open safely.
 - R22: The optional top banner (A3) is off until the prototype exists.
-- R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label.
+- R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label. After the 2026-12-07 design review, §2 Lifecycle is cut (the architecture and the home steps cover it), leaving 7 sections, and the fault-profile list shows 5 profiles.
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
 
 ## Cases
@@ -154,7 +154,7 @@
 | T115 | R21 | dist | inspect external links with target=_blank | each has rel containing "noopener" | security | integration | low | todo |
 | T116 | R22 | config `banner.enabled` = false (default) | render any page | no top banner element | decision-table | component | low | todo |
 | T117 | R22 | config `banner.enabled` = true, with text and href | render any page | the banner shows the configured text and link above the header | decision-table | component | low | todo |
-| T118 | R23 | /how-it-works | read the h2 headings | the 8 C1 sections, in order | example | e2e | medium | todo |
+| T118 | R23 | /how-it-works | read the h2 headings | the 7 kept C1 sections, in order (no Lifecycle) | example | e2e | medium | todo |
 | T119 | R23, R6 | /how-it-works | find each capability item | every item has a status chip with an allowed status | property | e2e | high | todo |
 | T120 | R23 | /how-it-works | read the "what we don't guarantee" list | it is present and includes exactly-once delivery | example | e2e | medium | todo |
 | T121 | R24, R8 | `POST /api/apply` with a JSON body missing `email` (client validation bypassed) | the Worker handles it | 422 with `{"errors":{"email":"required"}}`; nothing is forwarded | error | integration | high | todo |

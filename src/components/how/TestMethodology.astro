@@ -27,21 +27,16 @@ const profiles = [
     'MANET',
     '150 ms ±100 ms, 500 kbps shared, 5% loss, 10% reordered, a 30-second outage every 5 minutes',
   ],
-  ['Narrowband window', '2.4 kbps, available 10 minutes per hour'],
   ['Partitions', '1 minute, 6 hours and 72 hours, with writes continuing on every side'],
   ['Flapping link', 'Up 5–30 seconds, down 5–60 seconds, for an hour'],
-  ['Asymmetric partition', 'One direction delivers while acknowledgements are lost'],
-  ['Duplicates and reordering', '5% duplicated, 25% reordered, 2% delayed past the retry timeout'],
-  ['Clock skew', '±10 minutes per node, a 1-hour jump forward and a 30-minute jump back'],
   ['Crash points', 'Process kill or power loss at every step of the sync path'],
-  ['Corruption', 'Bit flips, truncated messages and bad signatures'],
 ];
 ---
 
 <section id="test-methodology" aria-labelledby="testing-heading" class="band-grey section-pad">
   <div class="container-page">
     <SectionHeading
-      eyebrow="08 · Test methodology"
+      eyebrow="07 · Test methodology"
       id="testing-heading"
       title="Test methodology: evidence before numbers."
     />

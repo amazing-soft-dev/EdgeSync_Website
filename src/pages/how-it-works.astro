@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import Architecture from '../components/how/Architecture.astro';
-import Lifecycle from '../components/how/Lifecycle.astro';
 import ConsistencyModel from '../components/how/ConsistencyModel.astro';
 import ConflictPolicies from '../components/how/ConflictPolicies.astro';
 import PriorityBandwidth from '../components/how/PriorityBandwidth.astro';
@@ -13,7 +12,6 @@ import TestMethodology from '../components/how/TestMethodology.astro';
 /** Spec C1: the page a tech lead forwards to the team. Every capability carries a status. */
 const contents = [
   ['#architecture', 'Architecture'],
-  ['#lifecycle', 'Lifecycle of a change'],
   ['#consistency-model', 'Consistency model'],
   ['#conflict-policies', 'Conflict policies'],
   ['#priority-and-bandwidth', 'Priority and bandwidth'],
@@ -25,7 +23,7 @@ const contents = [
 
 <BaseLayout
   title="How EdgeSync Works | Architecture, Consistency Model & Conflict Policies"
-  description="How EdgeSync syncs data across disconnected networks: architecture, the lifecycle of a change, its consistency guarantees and non-guarantees, conflict policies, priority classes, security model, topologies and test methodology."
+  description="How EdgeSync syncs data across disconnected networks: architecture, its consistency guarantees and non-guarantees, conflict policies, priority classes, security model, topologies and test methodology."
 >
   <PageHero eyebrow="How it works" title="How EdgeSync keeps data moving when networks don't.">
     <Fragment slot="lede">
@@ -52,7 +50,6 @@ const contents = [
     </nav>
   </PageHero>
   <Architecture />
-  <Lifecycle />
   <ConsistencyModel />
   <ConflictPolicies />
   <PriorityBandwidth />
