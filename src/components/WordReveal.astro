@@ -1,0 +1,53 @@
+---
+/**
+ * Statement text whose words light up as their line passes the middle of the viewport, and dim
+ * again on the way back up (audit: word reveal). Words render fully visible; the script only
+ * dims them when it runs and motion is allowed, so the text never depends on JavaScript.
+ */
+interface Props {
+  text: string;
+  class?: string;
+}
+
+const { text, class: className } = Astro.props;
+const words = text.split(/\s+/).filter(Boolean);
+---
+
+<p data-word-reveal class:list={['font-display text-statement', className]}>
+  {words.map((word, i) => (
+    <>
+      <span data-word>{word}</span>
+      {i < words.length - 1 && ' '}
+    </>
+  ))}
+</p>
+
+<script>
+  import { wordOpacity } from '../lib/word-reveal';
+
+  const blocks = [...document.querySelectorAll<HTMLElement>('[data-word-reveal]')];
+  const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (blocks.length && motionOk) {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const vh = window.innerHeight;
+      for (const block of blocks) {
+        const box = block.getBoundingClientRect();
+        for (const word of block.querySelectorAll<HTMLElement>('[data-word]')) {
+          const rect = word.getBoundingClientRect();
+          const across = box.width ? (rect.left - box.left) / box.width : 0;
+          word.style.opacity = String(wordOpacity(rect.top, across, vh, rect.height));
+        }
+      }
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    for (const block of blocks) block.dataset.revealReady = 'true';
+    update();
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+  }
+</script>
