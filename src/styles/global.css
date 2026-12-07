@@ -219,6 +219,12 @@
     color: var(--color-stone-300);
   }
 
+  /* List with an amber dash marker that screen readers skip (empty alt text). */
+  .dash-list > li::before {
+    content: '—' / '';
+    color: var(--color-accent);
+  }
+
   .prose-link {
     color: var(--link);
     text-decoration: underline;
