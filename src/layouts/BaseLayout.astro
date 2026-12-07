@@ -1,0 +1,48 @@
+---
+import '../styles/global.css';
+import Seo from '../components/Seo.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { bannerFor } from '../lib/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+  /** 'dark' when the page opens on a dark hero the header overlays; 'light' otherwise. */
+  headerTheme?: 'dark' | 'light';
+  /** Show the footer's closing call-to-action band. Pages with their own final CTA turn it off. */
+  footerCta?: boolean;
+}
+
+const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en" data-banner={bannerFor(site) ? '' : undefined}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <Seo {...props} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="text-ui fixed top-2 left-2 z-[100] -translate-y-20 bg-paper-50 px-4 py-3 font-medium text-ink-850 focus:translate-y-0"
+    >
+      Skip to content
+    </a>
+    <Header theme={headerTheme} />
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={['outline-none', headerTheme === 'light' && 'pt-header']}
+    >
+      <slot />
+    </main>
+    <Footer showCta={footerCta} />
+  </body>
+</html>
