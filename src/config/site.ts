@@ -1,4 +1,92 @@
-export const site = {
+/**
+ * Site-wide content and switches. Copy comes from the website spec
+ * (02-website-and-landing-page.md, part A3). Change switches here, not in components.
+ */
+
+export interface NavLink {
+  label: string;
+  href: string;
+}
+
+export interface SiteConfig {
+  name: string;
+  tagline: string;
+  disclaimer: string;
+  description: string;
+  nav: NavLink[];
+  cta: NavLink;
+  github: { enabled: boolean; url: string };
+  footer: { heading: string; links: NavLink[] }[];
+  identifiers: { uei?: string; cage?: string; naics?: string; capabilityStatementUrl?: string };
+  banner: { enabled: boolean; text: string; href: string };
+  contact: { general: string; security: string; privacy: string };
+  bookingUrl: string | null;
+}
+
+export const site: SiteConfig = {
   name: 'EdgeSync',
   tagline: "EdgeSync: offline-first sync for applications that can't count on the network.",
-} as const;
+  disclaimer:
+    'EdgeSync is an independent, pre-release product. No government endorsement, contract award, certification, Authority to Operate or production deployment is claimed. Capabilities are subject to development and validation.',
+  description:
+    'EdgeSync is an embeddable, offline-first sync engine for apps on disconnected networks. Local SQLite, durable outbox, declared conflict policies, air-gap ready.',
+  nav: [
+    { label: 'How it works', href: '/how-it-works' },
+    { label: 'Defense', href: '/defense' },
+    { label: 'Industrial', href: '/industrial' },
+    { label: 'Docs', href: '/docs/' },
+    { label: 'Blog', href: '/blog/' },
+  ],
+  cta: { label: 'Apply as a design partner', href: '/design-partners' },
+  // Hidden until the GitHub org is public (test list Q3).
+  github: { enabled: false, url: 'https://github.com/edgesync' },
+  footer: [
+    {
+      heading: 'Product',
+      links: [
+        { label: 'How it works', href: '/how-it-works' },
+        { label: 'Docs', href: '/docs/' },
+        { label: 'GitHub', href: 'https://github.com/edgesync' },
+        { label: 'Design partners', href: '/design-partners' },
+      ],
+    },
+    {
+      heading: 'Solutions',
+      links: [
+        { label: 'Defense', href: '/defense' },
+        { label: 'Industrial', href: '/industrial' },
+      ],
+    },
+    {
+      heading: 'Company',
+      links: [
+        { label: 'About', href: '/about' },
+        { label: 'Blog', href: '/blog/' },
+        { label: 'Contact', href: '/contact' },
+        { label: 'Security', href: '/security' },
+      ],
+    },
+    {
+      heading: 'Legal',
+      links: [
+        { label: 'Privacy', href: '/legal/privacy' },
+        { label: 'Terms', href: '/legal/terms' },
+        { label: 'Accessibility', href: '/legal/accessibility' },
+      ],
+    },
+  ],
+  // Filled in once registered (spec A3). Empty means nothing is shown.
+  identifiers: {},
+  // Off until the prototype exists (spec A3).
+  banner: {
+    enabled: false,
+    text: 'Prototype v0.1 is out: watch two nodes converge after a 6-hour partition',
+    href: '/blog/',
+  },
+  contact: {
+    general: 'hello@edgesync.example',
+    security: 'security@edgesync.example',
+    privacy: 'privacy@edgesync.example',
+  },
+  bookingUrl: null,
+};
