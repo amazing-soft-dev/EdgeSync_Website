@@ -25,9 +25,7 @@ const html = highlight(code.trim());
     className,
   ]}
 >
-  <div
-    class="relative flex items-center gap-2 border-b border-white/10 bg-gradient-to-b from-[#2a2d33] to-[#202328] px-4 py-3"
-  >
+  <div class="relative flex items-center gap-2 border-b border-white/10 bg-gradient-to-b from-[#2a2d33] to-[#202328] px-4 py-3">
     <span aria-hidden="true" class="flex gap-2">
       <span class="size-3 rounded-full bg-[#ff5f57]"></span>
       <span class="size-3 rounded-full bg-[#febc2e]"></span>
@@ -40,12 +38,11 @@ const html = highlight(code.trim());
     tabindex="0"
     role="region"
     aria-label={label}
-    class="code-card overflow-x-auto p-5 text-[0.8125rem] leading-relaxed md:p-6"><code set:html={html} /></pre>
-  {
-    caption && (
-      <figcaption class="text-body border-t border-white/10 px-5 py-4 text-stone-300 md:px-6">
-        {caption}
-      </figcaption>
-    )
-  }
+    class="code-card overflow-x-auto p-5 text-[0.8125rem] leading-relaxed md:p-6"
+  ><code set:html={html} /></pre>
+  {caption && (
+    <figcaption class="text-body border-t border-white/10 px-5 py-4 text-stone-300 md:px-6">
+      {caption}
+    </figcaption>
+  )}
 </figure>

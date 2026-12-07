@@ -199,9 +199,11 @@
   .section-pad {
     padding-block: 4.5rem 5rem;
   }
+  /* Design review SPC-1: 98 + 124px left 245px between sections (42% of a 650px-tall laptop
+     screen). The clamp keeps the gap near 140px on short screens and under 190px on tall ones. */
   @media (min-width: 50.625rem) {
     .section-pad {
-      padding-block: 6.125rem 7.75rem;
+      padding-block: clamp(3.5rem, 8vh, 5rem) clamp(4rem, 9vh, 5.5rem);
     }
   }
 
