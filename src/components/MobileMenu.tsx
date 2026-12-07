@@ -20,6 +20,8 @@ const FOCUSABLE = 'a[href], button:not([disabled])';
  */
 export default function MobileMenu({ links, cta }: Props) {
   const [open, setOpen] = useState(false);
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   const rootRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -59,7 +61,7 @@ export default function MobileMenu({ links, cta }: Props) {
   }, [open, close]);
 
   return (
-    <div ref={rootRef} className="md:hidden">
+    <div ref={rootRef} data-menu-ready={ready ? 'true' : undefined} className="md:hidden">
       <button
         ref={buttonRef}
         type="button"

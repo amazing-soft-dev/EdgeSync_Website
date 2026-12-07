@@ -85,6 +85,7 @@ test.describe('header at phone width', () => {
   // T8, T9 in the real browser
   test('opens the menu and closes it with Escape', async ({ page }) => {
     await page.goto('/');
+    await expect(page.locator('[data-menu-ready]')).toHaveAttribute('data-menu-ready', 'true');
     const button = page.getByRole('button', { name: 'Menu' });
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
