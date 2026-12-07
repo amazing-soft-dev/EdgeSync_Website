@@ -1,5 +1,16 @@
 # Changelog
 
+## [0.4.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.3.0...v0.4.0) (2026-12-07)
+
+
+### Features
+
+* **pages:** add about page ([f43ba96](https://github.com/amazing-soft-dev/edge-sync/commit/f43ba965c58b90f63683ff4a821f96f43446418b339fcfc9da8322b19d040fb6)), closes [#7](https://github.com/amazing-soft-dev/edge-sync/issues/7)
+* **pages:** add defense page ([c675ce0](https://github.com/amazing-soft-dev/edge-sync/commit/c675ce0033ea7aee86f8802eccade9e7b90b3cc13a7cc915b8a9c3449c879b83)), closes [#7](https://github.com/amazing-soft-dev/edge-sync/issues/7)
+* **pages:** add how-it-works page with status-labelled capabilities ([84d8674](https://github.com/amazing-soft-dev/edge-sync/commit/84d8674659123d8c9edd8685221ab60ad8120d271d4d540b663a84551cf1ed5a))
+* **pages:** add how-it-works page with status-labelled capabilities ([febe007](https://github.com/amazing-soft-dev/edge-sync/commit/febe007231c3425c5ad592c94636c2e8a36eda9ad84e8a7ea247c2f831257b90)), closes [#7](https://github.com/amazing-soft-dev/edge-sync/issues/7)
+* **pages:** add industrial page ([a86da98](https://github.com/amazing-soft-dev/edge-sync/commit/a86da982f7cb7eb1b33dc352b111eb5ceb21f62aafbee73bb6fc64fbbaf5cbc0)), closes [#7](https://github.com/amazing-soft-dev/edge-sync/issues/7)
+
 ## [0.3.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.2.0...v0.3.0) (2026-12-07)
 
 
