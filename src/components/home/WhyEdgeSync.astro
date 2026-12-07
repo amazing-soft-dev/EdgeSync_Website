@@ -1,0 +1,86 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+
+/** Spec B5. No competitor names (spec note). */
+const rows: { label: string; typical: string; edgesync: string; planned?: boolean }[] = [
+  {
+    label: 'Conflicts',
+    typical: 'Automatic merge or last-write-wins, hard to audit',
+    edgesync: 'A declared policy per data type, plus a review queue and audit trail',
+  },
+  {
+    label: 'Dependencies',
+    typical: 'Cloud control plane or vendor service',
+    edgesync: 'Self-hosted, no phone-home, air-gap install',
+  },
+  {
+    label: 'Data model',
+    typical: 'Documents or messages',
+    edgesync: 'Relational SQLite rows plus an event log',
+  },
+  {
+    label: 'Lock-in',
+    typical: 'Proprietary protocol',
+    edgesync: 'Open wire protocol and Apache-2.0 core',
+    planned: true,
+  },
+];
+---
+
+<section id="why" aria-labelledby="why-heading" class="band-dark section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="Why EdgeSync"
+      id="why-heading"
+      title="Sync you can explain to an accreditor."
+    />
+
+    <table class="mt-14 hidden w-full border-collapse text-left md:mt-20 md:table">
+      <caption class="sr-only">Typical approach compared with EdgeSync</caption>
+      <thead>
+        <tr class="eyebrow text-stone-300">
+          <td class="w-[18%] pb-5"></td>
+          <th scope="col" class="w-[41%] pb-5 font-bold">
+            Typical approach
+          </th>
+          <th scope="col" class="pb-5 font-bold text-paper-50">
+            EdgeSync
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((row) => (
+          <tr class="border-t border-(--hairline) align-top">
+            <th scope="row" class="text-body-lg py-6 pr-6 font-medium">
+              {row.label}
+            </th>
+            <td class="text-body-lg muted py-6 pr-10">{row.typical}</td>
+            <td class="text-body-lg py-6">
+              {row.edgesync}
+              {row.planned && <em class="muted not-italic"> (planned)</em>}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+
+    <dl class="mt-14 border-b border-(--hairline) md:hidden">
+      {rows.map((row) => (
+        <div class="border-t border-(--hairline) py-6">
+          <dt class="text-h6 font-sans font-medium">{row.label}</dt>
+          <dd class="mt-4 grid gap-1">
+            <span class="eyebrow text-stone-300">Typical approach</span>
+            <span class="text-body-lg muted">{row.typical}</span>
+          </dd>
+          <dd class="mt-4 grid gap-1">
+            <span class="eyebrow text-stone-300">EdgeSync</span>
+            <span class="text-body-lg">
+              {row.edgesync}
+              {row.planned && <em class="muted not-italic"> (planned)</em>}
+            </span>
+          </dd>
+        </div>
+      ))}
+    </dl>
+  </div>
+</section>

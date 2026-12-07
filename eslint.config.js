@@ -24,4 +24,12 @@ export default [
   {
     languageOptions: { globals: { ...globals.browser, ...globals.node } },
   },
+  {
+    files: ['**/*.astro'],
+    rules: {
+      // Scrollable code samples are labelled regions that keyboard users must be able to focus
+      // and scroll (WCAG 2.1.1, axe scrollable-region-focusable).
+      'astro/jsx-a11y/no-noninteractive-tabindex': ['error', { roles: ['tabpanel', 'region'] }],
+    },
+  },
 ];

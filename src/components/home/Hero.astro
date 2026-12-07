@@ -1,0 +1,54 @@
+---
+import Button from '../Button.astro';
+import HeroSlider, { type Slide } from './HeroSlider';
+import { site } from '../../config/site';
+
+/** Spec B1. The three slides follow the audit's mapping of the Northridge hero tabs. */
+const slides: Slide[] = [
+  {
+    title: 'Keep writing offline',
+    caption: 'The link drops. Both nodes keep writing locally, and every change waits on disk.',
+  },
+  {
+    title: 'Link returns, changes sync',
+    caption:
+      'The link comes back. Changes sync, highest priority first, and resume where they stopped.',
+  },
+  {
+    title: 'Conflicts resolved or queued',
+    caption:
+      'A concurrent edit is resolved by the policy you declared, or queued for a human to review.',
+  },
+];
+---
+
+<section id="hero" aria-labelledby="hero-heading" class="band-dark">
+  <HeroSlider client:load slides={slides}>
+    <p class="eyebrow muted">Offline-first sync engine · Air-gap ready</p>
+    <h1 id="hero-heading" class="text-h1 mt-6 max-w-[34rem] md:text-[3.5rem]">
+      Keep data moving when networks don't.
+    </h1>
+    <p data-testid="hero-subhead" class="text-body-lg mt-6 max-w-[36rem] text-paper-50/85">
+      EdgeSync is an embeddable sync engine for apps that run where links are disconnected, degraded
+      or intermittent. Your app writes to local SQLite and keeps working. EdgeSync syncs the changes
+      when a link returns. Every conflict is either resolved by a policy you declare or queued for a
+      human to review.
+    </p>
+    <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+      <Button href={site.cta.href}>{site.cta.label}</Button>
+      <a
+        href="/how-it-works"
+        class="text-ui group inline-flex min-h-11 items-center gap-2 font-medium"
+      >
+        <span class="underline-offset-4 group-hover:underline">Read the architecture</span>
+        <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
+          →
+        </span>
+      </a>
+    </div>
+    <p data-testid="hero-smallprint" class="text-ui muted mt-8 max-w-[34rem]">
+      Pre-release. Built in the U.S. for defense integrators and commercial edge teams. Runs
+      on-prem, at the edge and fully air-gapped.
+    </p>
+  </HeroSlider>
+</section>

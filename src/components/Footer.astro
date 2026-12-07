@@ -25,11 +25,9 @@ const year = new Date().getFullYear();
       <div class="container-page flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
         <div class="max-w-xl">
           <h2 id="footer-cta-heading" class="text-h4">
-            Have a disconnected-operations problem?
+            {site.closing.heading}
           </h2>
-          <p class="text-body-lg muted mt-4">
-            Tell us about it. We'll reply within two business days.
-          </p>
+          <p class="text-body-lg muted mt-4">{site.closing.body}</p>
         </div>
         <div class="flex flex-col items-start gap-4 md:items-end">
           <Button href={site.cta.href}>{site.cta.label}</Button>

@@ -15,6 +15,8 @@ export interface SiteConfig {
   description: string;
   nav: NavLink[];
   cta: NavLink;
+  /** The closing call to action (spec B11), on the home page and in the footer band. */
+  closing: { heading: string; body: string };
   github: { enabled: boolean; url: string };
   footer: { heading: string; links: NavLink[] }[];
   identifiers: { uei?: string; cage?: string; naics?: string; capabilityStatementUrl?: string };
@@ -38,6 +40,10 @@ export const site: SiteConfig = {
     { label: 'Blog', href: '/blog/' },
   ],
   cta: { label: 'Apply as a design partner', href: '/design-partners' },
+  closing: {
+    heading: 'Have a disconnected-operations problem?',
+    body: "Tell us about it. We'll reply within two business days.",
+  },
   // Hidden until the GitHub org is public (test list Q3).
   github: { enabled: false, url: 'https://github.com/edgesync' },
   footer: [

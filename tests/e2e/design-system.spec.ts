@@ -17,7 +17,12 @@ test.describe('design system (test list R11, R14)', () => {
     expect(await family('h1')).toMatch(/^"?Hedvig Letters Serif/);
     expect(await family('main p:not(.eyebrow)')).toMatch(/^"?TASA Orbiter/);
     expect(await family('.eyebrow')).toMatch(/^"?Quattrocento Sans/);
-    expect(await family('code')).toMatch(/^"?Fragment Mono/);
+    const codeFamily = await page.evaluate(() => {
+      const code = document.createElement('code');
+      document.querySelector('main')!.append(code);
+      return getComputedStyle(code).fontFamily;
+    });
+    expect(codeFamily).toMatch(/^"?Fragment Mono/);
     const loaded = await page.evaluate(() =>
       ['Hedvig Letters Serif', 'TASA Orbiter', 'Quattrocento Sans', 'Fragment Mono'].map((f) =>
         document.fonts.check(`16px "${f}"`),
@@ -30,7 +35,8 @@ test.describe('design system (test list R11, R14)', () => {
     test.use({ colorScheme: 'dark' });
     // T70
     test('turns light bands dark', async ({ page }) => {
-      await page.goto('/');
+      // The 404 page is a light band on every build.
+      await page.goto('/this-page-does-not-exist');
       const bg = await page
         .locator('.band-light')
         .first()

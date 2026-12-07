@@ -219,9 +219,54 @@
     color: var(--color-stone-300);
   }
 
+  /* List with an amber dash marker that screen readers skip (empty alt text). */
+  .dash-list > li::before {
+    content: '—' / '';
+    color: var(--color-accent);
+  }
+
   .prose-link {
     color: var(--link);
     text-decoration: underline;
     text-underline-offset: 0.2em;
   }
+}
+
+/* Hero diagram: packets crossing the restored link (stopped by the reduced-motion rule).
+   Wide layout: link from x 240 to 400. Tall layout: link from y 246 to 326. */
+@keyframes packet-x {
+  from {
+    transform: translateX(244px);
+  }
+  to {
+    transform: translateX(388px);
+  }
+}
+@keyframes packet-y {
+  from {
+    transform: translateY(250px);
+  }
+  to {
+    transform: translateY(314px);
+  }
+}
+.hero-packet-x-forward {
+  animation: packet-x 1.8s linear infinite;
+}
+.hero-packet-x-back {
+  animation: packet-x 1.8s linear 0.9s infinite reverse both;
+}
+.hero-packet-y-forward {
+  animation: packet-y 1.6s linear infinite;
+}
+.hero-packet-y-back {
+  animation: packet-y 1.6s linear 0.8s infinite reverse both;
+}
+
+/* Code sample tokens (CodeCard). Both pass 4.5:1 on ink-950. */
+.code-card .tok-string {
+  color: var(--color-accent);
+}
+.code-card .tok-comment {
+  color: var(--color-stone-400);
 }
