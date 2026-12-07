@@ -1,0 +1,13 @@
+dist
+.astro
+.wrangler
+node_modules
+package-lock.json
+edgesync_document_pack_docs
+.claude
+docs/audit
+test-lists
+CHANGELOG.md
+.release-please-manifest.json
+.github
+release-please-config.json

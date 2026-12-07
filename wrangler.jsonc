@@ -1,0 +1,7 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "edgesync-website",
+  "compatibility_date": "2026-12-01",
+  // The Astro Cloudflare adapter fills in `main` and the static `assets` binding at build time.
+  // Deploy with `npx wrangler deploy` (Cloudflare Workers Builds: build `npm run build`).
+}
