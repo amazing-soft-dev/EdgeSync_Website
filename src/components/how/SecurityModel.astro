@@ -1,0 +1,67 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import ClaimRows from '../ClaimRows.astro';
+
+/** C1 §6: identity, authorization, signed envelopes, crypto, and the boundaries we never cross. */
+const items = [
+  {
+    id: 'sec-identity',
+    body: "Every node has its own certificate, and every connection is mutually authenticated. An unknown node can't sync.",
+  },
+  {
+    id: 'sec-authorization',
+    body: 'Every push, pull, resolution and admin action is checked against signed policy for that node and dataset. The default is deny.',
+  },
+  {
+    id: 'sec-signed-envelopes',
+    body: "The node that writes an event signs it. Relays and hand-carried bundles can't forge, alter or reorder events without detection, and replayed events change nothing.",
+  },
+  {
+    id: 'sec-fips-crypto',
+    body: 'A build that uses only FIPS 140-3 approved algorithms and a validated cryptographic module, for buyers who require it.',
+  },
+  {
+    id: 'sec-field-encryption',
+    body: 'Fields you mark as encrypted are sealed end to end for the nodes granted access. The hub stores and routes them without reading them.',
+  },
+];
+
+const boundaries = [
+  'Never assigns or raises classification markings.',
+  'Never bypasses a cross-domain guard.',
+  'Never creates a path between enclaves.',
+  "Multi-level use runs only inside the customer's approved architecture.",
+];
+---
+
+<section id="security-model" aria-labelledby="security-heading" class="band-dark section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="06 · Security model"
+      id="security-heading"
+      title="Security model: verify every event, cross no domains."
+    />
+    <p class="text-body-lg mt-10 max-w-[44rem]">
+      Each event is checked for who sent it, whether they were allowed to, and whether it arrived
+      exactly as written. Nothing trusts the path in between.
+    </p>
+
+    <ClaimRows items={items} class="mt-14 md:mt-20" />
+
+    <div class="mt-16 grid gap-8 md:mt-20 md:grid-cols-[1fr_1.6fr] md:gap-16">
+      <div>
+        <h3 id="boundaries-heading" class="text-h4">
+          Boundaries
+        </h3>
+        <p class="text-body-lg muted mt-4 max-w-[24rem]">
+          EdgeSync syncs within one security domain. It is not a cross-domain solution.
+        </p>
+      </div>
+      <ul aria-labelledby="boundaries-heading" class="border-b border-(--hairline)">
+        {boundaries.map((text) => (
+          <li class="text-body-lg border-t border-(--hairline) py-4">{text}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

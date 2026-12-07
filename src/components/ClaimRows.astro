@@ -1,0 +1,29 @@
+---
+import StatusLabel from './StatusLabel.astro';
+import { loadClaims } from '../lib/register';
+
+/**
+ * A list of capabilities, each with its register title, a line of copy and its status chip.
+ * Titles and statuses come from the claims register; the copy is the page's.
+ */
+interface Props {
+  items: { id: string; body: string }[];
+  class?: string;
+}
+
+const { items, class: className } = Astro.props;
+const claims = await loadClaims(items.map((item) => item.id));
+---
+
+<ul class:list={['border-b border-(--hairline)', className]}>
+  {items.map((item, i) => (
+    <li
+      data-claim={item.id}
+      class="grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10"
+    >
+      <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
+      <p class="text-body-lg muted max-w-[38rem]">{item.body}</p>
+      <StatusLabel status={claims[i].status} class="justify-self-start md:justify-self-end" />
+    </li>
+  ))}
+</ul>

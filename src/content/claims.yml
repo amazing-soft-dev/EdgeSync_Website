@@ -6,7 +6,7 @@
 # B7: what exists today (shown on the home page status table, in this order)
 - id: protocol-spec
   claim: Protocol & consistency-model spec
-  pages: [/]
+  pages: [/, /how-it-works]
   status: In development
   evidence: null
   owner: Engineering
@@ -27,7 +27,7 @@
   review: 2027-01-06
 - id: simulation-harness
   claim: Deterministic simulation & DDIL fault harness
-  pages: [/]
+  pages: [/, /how-it-works]
   status: In development
   evidence: null
   owner: Engineering
@@ -48,7 +48,7 @@
   review: 2027-01-06
 - id: airgapped-control-plane
   claim: Air-gapped control plane
-  pages: [/]
+  pages: [/, /how-it-works]
   status: Planned
   evidence: null
   owner: Engineering
@@ -85,7 +85,7 @@
   review: 2027-01-06
 - id: cap-priority-transfer
   claim: Priority-aware transfer
-  pages: [/]
+  pages: [/, /how-it-works]
   status: Planned
   evidence: null
   owner: Engineering
@@ -107,6 +107,267 @@
 - id: cap-operable-offline
   claim: Operable offline
   pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+
+# C1: how it works. Every capability on the page has a row; status follows the closest B7 row.
+- id: arch-edge-agent
+  claim: Edge agent beside your app
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: arch-relay
+  claim: Store-and-forward relay (optional)
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: arch-hub
+  claim: Hub beside your PostgreSQL
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-capture
+  claim: Capture
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-outbox
+  claim: Outbox
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-transfer
+  claim: Transfer
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-validate
+  claim: Validate
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-reconcile
+  claim: Reconcile
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-ack
+  claim: Acknowledge
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: life-audit
+  claim: Audit
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g1-durability
+  claim: Durability
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g2-no-duplicate-effects
+  claim: No duplicate effects
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g3-convergence
+  claim: Convergence
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g4-conflicts-kept
+  claim: Conflicts are never dropped
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g5-causal-order
+  claim: Per-origin causal order
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g6-integrity
+  claim: Integrity
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g7-authorization
+  claim: Authorization
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g8-resumability
+  claim: Resumability
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: g9-control-plane-independence
+  claim: Control-plane independence
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: pol-field-merge
+  claim: Field merge
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: pol-domain-rule
+  claim: Domain rules
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: pol-crdt
+  claim: CRDTs for selected types
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: pol-lww
+  claim: 'Last-write-wins, opt-in only'
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: pol-review-queue
+  claim: Human review queue
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: qos-link-profiles
+  claim: Automatic link profiles
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: qos-resume
+  claim: Resumable transfer from checkpoints
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: sec-identity
+  claim: Node identity over mTLS
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: sec-authorization
+  claim: Per-dataset authorization
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: sec-signed-envelopes
+  claim: Signed event envelopes
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: sec-fips-crypto
+  claim: FIPS 140-3-capable crypto
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: sec-field-encryption
+  claim: Optional field encryption
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: topo-single-site
+  claim: Single site
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: topo-hub-spoke
+  claim: Hub-and-spoke
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: topo-multi-tier
+  claim: Multi-tier relay
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: topo-air-gapped
+  claim: Fully air-gapped
+  pages: [/how-it-works]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: test-fault-profiles
+  claim: DDIL fault-profile library
+  pages: [/how-it-works]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: test-published-runs
+  claim: Published seeds and raw data
+  pages: [/how-it-works]
   status: Planned
   evidence: null
   owner: Engineering
