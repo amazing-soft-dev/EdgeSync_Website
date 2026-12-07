@@ -4,7 +4,7 @@ import react from '@astrojs/react';
 import cloudflare from '@astrojs/cloudflare';
 import tailwindcss from '@tailwindcss/vite';
 
-// The production origin is set per environment (Cloudflare Pages env var SITE_URL).
+// The production origin is set per environment (Cloudflare Workers Builds build variable SITE_URL).
 // Canonical URLs, the sitemap and OG tags are built from it.
 const site = process.env.SITE_URL ?? 'http://localhost:4321';
 
