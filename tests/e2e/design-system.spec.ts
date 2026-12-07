@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { expectNoA11yViolations } from '../support/axe';
 
 /** Every page built so far. Later issues add their routes here. */
-const PAGES = ['/', '/how-it-works', '/this-page-does-not-exist'];
+const PAGES = ['/', '/how-it-works', '/defense', '/this-page-does-not-exist'];
 
 test.describe('design system (test list R11, R14)', () => {
   // T68

@@ -372,3 +372,55 @@
   evidence: null
   owner: Engineering
   review: 2027-01-06
+
+# C3: defense. Security posture with honest statuses; Iron Bank is roadmap, not scheduled.
+- id: def-airgap-install
+  claim: "Air-gapped install, licensing and updates"
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-zarf
+  claim: Zarf package
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-k8s
+  claim: Runs on K3s and RKE2
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-fips-build
+  claim: FIPS 140-3 crypto build
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-sbom-signed
+  claim: SBOM and signed releases
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-stig-guide
+  claim: STIG-aligned hardening guide
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: def-iron-bank
+  claim: Iron Bank images
+  pages: [/defense]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+  roadmap: true

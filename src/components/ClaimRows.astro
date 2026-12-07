@@ -23,7 +23,11 @@ const claims = await loadClaims(items.map((item) => item.id));
     >
       <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
       <p class="text-body-lg muted max-w-[38rem]">{item.body}</p>
-      <StatusLabel status={claims[i].status} class="justify-self-start md:justify-self-end" />
+      <StatusLabel
+        status={claims[i].status}
+        roadmap={claims[i].roadmap}
+        class="justify-self-start md:justify-self-end"
+      />
     </li>
   ))}
 </ul>
