@@ -35,10 +35,10 @@ tx.Commit() // durable locally — syncs when a link is available
     />
 
     <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-      <ol class="min-w-0 border-b border-(--hairline)">
+      <ol data-reveal-stagger class="min-w-0 border-b border-(--hairline)">
         {steps.map(([title, body], i) => (
-          <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr] md:py-7">
-            <span aria-hidden="true" class="text-ui text-accent pt-1 font-mono">
+          <li class="hover-row hover-step grid grid-cols-[3rem_1fr] gap-x-4 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr] md:py-7">
+            <span aria-hidden="true" data-step-number class="text-ui text-accent pt-1 font-mono">
               {String(i + 1).padStart(2, '0')}
             </span>
             <div>
@@ -61,7 +61,7 @@ tx.Commit() // durable locally — syncs when a link is available
           href="/how-it-works#consistency-model"
           class="text-ui group mt-8 inline-flex min-h-11 items-center gap-2 font-medium"
         >
-          <span class="underline-offset-4 group-hover:underline">Read the consistency model</span>
+          <span class="link-sweep">Read the consistency model</span>
           <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
             →
           </span>

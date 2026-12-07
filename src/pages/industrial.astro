@@ -98,9 +98,9 @@ const deployment = [
           The work happens where the network is weakest. When field systems depend on a round trip
           to the enterprise, the same things go wrong:
         </p>
-        <ul class="border-b border-(--hairline)">
+        <ul data-reveal-stagger class="border-b border-(--hairline)">
           {failures.map(([lead, rest]) => (
-            <li class="text-body-lg border-t border-(--hairline) py-4">
+            <li class="hover-row text-body-lg border-t border-(--hairline) py-4">
               <strong class="font-medium">{lead}</strong> {rest}
             </li>
           ))}
@@ -116,9 +116,12 @@ const deployment = [
         id="workflows-heading"
         title="Example workflows that keep running offline."
       />
-      <ul class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-2">
+      <ul
+        data-reveal-stagger
+        class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-2"
+      >
         {workflows.map((flow) => (
-          <li class="flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-8 md:odd:border-r md:odd:pl-0 md:even:pr-0">
+          <li class="hover-row flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-8 md:odd:border-r md:odd:pl-0 md:even:pr-0">
             <h3 class="text-h5 font-sans font-medium">{flow.name}</h3>
             <p class="text-body-lg muted">{flow.body}</p>
             <p class="text-ui mt-auto font-mono">

@@ -97,7 +97,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
       />
       <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
         <figure aria-labelledby="stack-caption" class="min-w-0">
-          <ol class="grid gap-2">
+          <ol data-reveal-stagger class="grid gap-2">
             {stack.map((layer) => (
               <li
                 class:list={[
@@ -157,9 +157,9 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
   <section id="work-with-us" aria-labelledby="work-heading" class="band-light section-pad">
     <div class="container-page">
       <SectionHeading eyebrow="Engagement" id="work-heading" title="How to work with us." />
-      <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+      <ul data-reveal-stagger class="mt-14 border-b border-(--hairline) md:mt-20">
         {paths.map(([name, body]) => (
-          <li class="grid gap-2 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
+          <li class="hover-row grid gap-2 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
             <h3 class="text-h5 font-sans font-medium">
               {name === 'Design-partner program' ? (
                 <a href={site.cta.href} class="prose-link">

@@ -75,9 +75,9 @@ const dataFaq = [
   <section id="who-qualifies" aria-labelledby="qualifies-heading" class="band-light section-pad">
     <div class="container-page">
       <SectionHeading eyebrow="Who qualifies" id="qualifies-heading" title="Who it's for." />
-      <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+      <ul data-reveal-stagger class="mt-14 border-b border-(--hairline) md:mt-20">
         {qualifies.map((text) => (
-          <li class="text-body-lg border-t border-(--hairline) py-5">{text}</li>
+          <li class="hover-row text-body-lg border-t border-(--hairline) py-5">{text}</li>
         ))}
       </ul>
     </div>
@@ -108,9 +108,12 @@ const dataFaq = [
         id="timeline-heading"
         title="About 6 months, ending in a go/no-go decision."
       />
-      <ol class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-5">
+      <ol
+        data-reveal-stagger
+        class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-5"
+      >
         {timeline.map(([step, body], i) => (
-          <li class="border-b border-(--hairline) py-6 md:border-r md:border-b-0 md:px-5 md:first:pl-0 md:last:border-r-0">
+          <li class="hover-step border-b border-(--hairline) py-6 md:border-r md:border-b-0 md:px-5 md:first:pl-0 md:last:border-r-0">
             <span aria-hidden="true" class="text-ui font-mono text-(--link)">
               {String(i + 1).padStart(2, '0')}
             </span>

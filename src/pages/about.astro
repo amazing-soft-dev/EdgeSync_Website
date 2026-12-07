@@ -77,9 +77,9 @@ const values = [
   <section id="values" aria-labelledby="values-heading" class="band-grey section-pad">
     <div class="container-page">
       <SectionHeading eyebrow="Values" id="values-heading" title="What we hold ourselves to." />
-      <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+      <ul data-reveal-stagger class="mt-14 border-b border-(--hairline) md:mt-20">
         {values.map((value) => (
-          <li class="grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10 md:py-7">
+          <li class="hover-row grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10 md:py-7">
             <h3 class="text-h5 font-sans font-medium">
               {value.name}
               {value.planned && <span class="text-ui muted ml-2 font-normal">(planned)</span>}

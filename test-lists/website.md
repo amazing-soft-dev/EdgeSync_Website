@@ -32,6 +32,7 @@
 - R22: The optional top banner (A3) is off until the prototype exists.
 - R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label. After the 2026-12-07 design review, §2 Lifecycle is cut (the architecture and the home steps cover it), leaving 7 sections. On 2026-12-07 the owner asked for the page to be much shorter: Test methodology is cut too, leaving 6 sections, and the non-guarantees list keeps 3 items.
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
+- R25: Interactive elements give hover and focus feedback, and sections reveal on scroll only when JavaScript runs and motion is allowed; with either off, everything is visible (design review 2026-12-07).
 - R26: The home code sample sits in a macOS-style terminal window (owner, 2026-12-07).
 
 ## Cases
@@ -165,6 +166,10 @@
 | T125 | R24, R7 | the webhook returns 500 | POST a valid submission | the Worker returns 502; neither the response body nor the logs contain the webhook URL | security | integration | high | todo |
 | T126 | R24 | `public/_headers` deployed with `wrangler pages dev ./dist` | GET / | the response has `Strict-Transport-Security` (max-age ≥ 31536000), `Content-Security-Policy` with `default-src 'self'` and no `unsafe-eval`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` | security | integration | high | todo |
 | T127 | R24 | `GET /api/apply` | the Worker handles it | 405 with `Allow: POST` | partition | integration | low | todo |
+| T128 | R25 | home at 1440×900, JS on, motion allowed | scroll to the end | no block is left `pending` and every shown block is fully opaque | state-transition | e2e | medium | todo |
+| T129 | R25, R13 | home with reduced motion | load the page | no element has a reveal state | decision-table | e2e | high | todo |
+| T130 | R25, R12 | home with JavaScript off | load the page | no element has a reveal state | decision-table | e2e | high | todo |
+| T131 | R25 | home capability row 3 | hover it | its amber rule and tint are drawn (::before opacity 1) | example | e2e | low | todo |
 | T132 | R26 | home how-it-works section | read the code window | three window dots and the title "inventory.go" | example | e2e | low | todo |
 
 ## Coverage

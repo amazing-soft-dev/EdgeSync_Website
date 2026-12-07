@@ -68,9 +68,9 @@ const year = new Date().getFullYear();
                     {...(isExternal(link.href)
                       ? { target: '_blank', rel: 'noopener noreferrer' }
                       : {})}
-                    class="text-body inline-flex min-h-9 items-center opacity-90 transition-opacity hover:opacity-100 hover:underline"
+                    class="text-body inline-flex min-h-9 items-center opacity-90 transition-opacity hover:opacity-100"
                   >
-                    {link.label}
+                    <span class="link-sweep">{link.label}</span>
                   </a>
                 </li>
               ))}
