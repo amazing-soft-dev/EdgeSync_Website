@@ -1,0 +1,23 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+
+/** Where a form posted without JavaScript lands after a successful submission. */
+---
+
+<BaseLayout
+  title="Thanks | EdgeSync"
+  description="Your message reached EdgeSync."
+  headerTheme="light"
+  footerCta={false}
+  noindex
+>
+  <section class="band-light flex min-h-[70svh] items-center">
+    <div class="container-page flex flex-col items-center py-24 text-center">
+      <h1 class="text-h2">Thanks. We'll reply within two business days.</h1>
+      <Button href="/" tone="dark" class="mt-10">
+        Back to home
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

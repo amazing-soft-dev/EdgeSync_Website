@@ -1,0 +1,177 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Form from '../components/forms/Form';
+import { site } from '../config/site';
+
+/** Spec C2. The program terms repeat B8 word for word; the form follows C2's field table. */
+const terms = [
+  {
+    label: 'What you get',
+    items: [
+      'early builds and direct access to the engineers;',
+      'a real say in the roadmap and the conflict-policy model;',
+      'design-partner pricing locked in for your first commercial term.',
+    ],
+  },
+  {
+    label: 'What we ask',
+    items: [
+      'a 30-minute call every two weeks;',
+      'running a build against a representative, non-sensitive dataset;',
+      'honest feedback, and a go/no-go decision at the end.',
+    ],
+  },
+];
+
+const qualifies = [
+  'You have a real, near-term disconnected-operations problem, not a someday one.',
+  "Your application has to keep working when the network doesn't: at the edge, on vehicles or vessels, or at sites on weak links.",
+  'You can run a build against a representative, non-sensitive dataset.',
+  'An engineer or tech lead can join a 30-minute call every two weeks.',
+];
+
+const timeline = [
+  ['Apply', 'Tell us about your environment and the problem.'],
+  ['Reply', 'We answer within 2 business days.'],
+  ['Call', "A 30-minute technical call to see if there's a fit."],
+  ['Build together', 'About 6 months of early builds and calls every two weeks.'],
+  ['Decide', 'A go/no-go decision at the end, on both sides.'],
+];
+
+const dataFaq = [
+  {
+    q: 'Do you need our production data?',
+    a: 'No. We never need your production or sensitive data. Partners test against representative, non-sensitive datasets they choose.',
+  },
+  {
+    q: 'Can we send requirements or architecture documents?',
+    a: "Not through this form. Don't send classified information, CUI, export-controlled technical data, credentials or proprietary operational details here. We'll agree on an appropriate channel during the call.",
+  },
+  {
+    q: 'What happens to what we submit here?',
+    a: 'It goes to the EdgeSync team, only so we can reply to you. The privacy policy explains how long we keep it.',
+  },
+];
+---
+
+<BaseLayout
+  title="Design Partner Program | EdgeSync"
+  description="Help shape EdgeSync and get it first. We're looking for 3–5 engineering teams with a real, near-term disconnected-operations problem. About 6 months, early builds, direct access to the engineers."
+  footerCta={false}
+>
+  <PageHero eyebrow="Design partner program" title="Help shape EdgeSync and get it first.">
+    <Fragment slot="lede">
+      We're looking for <strong class="text-accent font-medium">3–5 engineering teams</strong> with
+      a real, near-term disconnected-operations problem.
+    </Fragment>
+    <a
+      href="#apply"
+      class="text-ui group mt-10 inline-flex min-h-11 items-center gap-2 font-medium"
+    >
+      <span class="underline-offset-4 group-hover:underline">Go to the application</span>
+      <span aria-hidden="true" class="transition-transform group-hover:translate-y-0.5">
+        ↓
+      </span>
+    </a>
+  </PageHero>
+
+  <section id="who-qualifies" aria-labelledby="qualifies-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading eyebrow="Who qualifies" id="qualifies-heading" title="Who it's for." />
+      <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+        {qualifies.map((text) => (
+          <li class="text-body-lg border-t border-(--hairline) py-5">{text}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="terms" aria-labelledby="terms-heading" class="band-dark section-pad">
+    <div class="container-page">
+      <SectionHeading eyebrow="Terms" id="terms-heading" title="What you get, and what we ask." />
+      <div class="mt-14 grid border-y border-(--hairline) md:mt-20 md:grid-cols-2">
+        {terms.map((col) => (
+          <div class="border-(--hairline) py-8 max-md:not-first:border-t md:px-8 md:first:border-r md:first:pl-0">
+            <h3 class="eyebrow text-stone-300">{col.label}</h3>
+            <ul class="dash-list mt-5 grid gap-3">
+              {col.items.map((item) => (
+                <li class="text-body-lg flex gap-3">{item}</li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="timeline" aria-labelledby="timeline-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Timeline"
+        id="timeline-heading"
+        title="About 6 months, ending in a go/no-go decision."
+      />
+      <ol class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-5">
+        {timeline.map(([step, body], i) => (
+          <li class="border-b border-(--hairline) py-6 md:border-r md:border-b-0 md:px-5 md:first:pl-0 md:last:border-r-0">
+            <span aria-hidden="true" class="text-ui font-mono text-(--link)">
+              {String(i + 1).padStart(2, '0')}
+            </span>
+            <h3 class="text-h5 mt-3 font-sans font-medium">{step}</h3>
+            <p class="text-body muted mt-2">{body}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="apply" aria-labelledby="apply-heading" class="band-grey section-pad">
+    <div class="container-page grid gap-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16">
+      <div>
+        <div class="border-t border-(--hairline) pt-5">
+          <p class="eyebrow muted">Apply</p>
+          <h2 id="apply-heading" class="text-h2 mt-8 md:mt-10">
+            Apply as a design partner
+          </h2>
+        </div>
+        <p class="text-body-lg muted mt-6 max-w-[26rem]">
+          What happens next: we reply within 2 business days, then set up a 30-minute technical
+          call.
+        </p>
+        <p class="text-ui muted mt-6">
+          Prefer email? <span class="font-medium text-(--on-surface)">{site.contact.general}</span>
+        </p>
+      </div>
+      <div class="band-light min-w-0 p-6 md:p-10">
+        <Form
+          client:idle
+          kind="apply"
+          action="/api/apply"
+          submitLabel="Apply as a design partner"
+          fallbackEmail={site.contact.general}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section id="data-handling" aria-labelledby="data-heading" class="band-light section-pad">
+    <div class="container-page grid gap-12 md:grid-cols-[1fr_1.8fr] md:gap-16">
+      <div class="border-t border-(--hairline) pt-5">
+        <p class="eyebrow muted">Data handling</p>
+        <h2 id="data-heading" class="text-h2 mt-8 md:mt-10">
+          Your data stays yours.
+        </h2>
+      </div>
+      <dl class="border-b border-(--hairline)">
+        {dataFaq.map((item) => (
+          <div class="border-t border-(--hairline) py-6">
+            <dt class="text-h6 font-medium">{item.q}</dt>
+            <dd class="text-body-lg muted mt-3 max-w-[44rem]">{item.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</BaseLayout>
