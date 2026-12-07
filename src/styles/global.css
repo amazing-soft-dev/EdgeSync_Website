@@ -96,6 +96,8 @@
     --on-surface-subtle: var(--color-stone-600);
     --hairline: var(--color-line-light);
     --link: var(--color-accent-strong);
+    /* Form errors: 4.5:1 or better on both surfaces. */
+    --danger: #b42318;
   }
 
   @media (prefers-color-scheme: dark) {
@@ -107,6 +109,7 @@
       --on-surface-subtle: var(--color-stone-300);
       --hairline: var(--color-line-dark);
       --link: var(--color-accent);
+      --danger: #fd8a7c;
     }
   }
 
