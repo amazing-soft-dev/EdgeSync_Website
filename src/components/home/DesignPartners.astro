@@ -1,63 +1,39 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import Button from '../Button.astro';
+import BgPhoto from '../BgPhoto.astro';
 import { site } from '../../config/site';
 
-/** Spec B8, laid out as the audit's stat trio (no invented numbers). */
-const columns = [
-  {
-    label: 'What you get',
-    items: [
-      'early builds and direct access to the engineers;',
-      'a real say in the roadmap and the conflict-policy model;',
-      'design-partner pricing locked in for your first commercial term.',
-    ],
-  },
-  {
-    label: 'What we ask',
-    items: [
-      'a 30-minute call every two weeks;',
-      'running a build against a representative, non-sensitive dataset;',
-      'honest feedback, and a go/no-go decision at the end.',
-    ],
-  },
-];
+/**
+ * Spec B8 as a teaser (design review): the pitch and the program length, then the button. The
+ * full terms, timeline and application live on /design-partners.
+ */
 ---
 
-<section id="design-partners" aria-labelledby="partners-heading" class="band-dark section-pad">
+<section
+  id="design-partners"
+  aria-labelledby="partners-heading"
+  class="band-dark section-pad relative isolate overflow-hidden"
+>
+  <BgPhoto name="partners" position="center 35%" shade="medium" />
   <div class="container-page">
     <SectionHeading
       eyebrow="Design partner program"
       id="partners-heading"
       title="Help shape EdgeSync and get it first."
     />
-    <p class="text-statement font-display mt-10 max-w-[46rem]">
-      We're looking for <strong class="text-accent font-normal">3–5 engineering teams</strong> with
-      a real, near-term disconnected-operations problem.
-    </p>
-
-    <div class="mt-14 grid border-y border-(--hairline) md:mt-20 md:grid-cols-[1fr_1fr_0.7fr]">
-      {columns.map((col) => (
-        <div class="border-(--hairline) py-8 max-md:not-first:border-t md:border-r md:px-8 md:first:pl-0">
-          <h3 class="eyebrow text-stone-300">{col.label}</h3>
-          <ul class="dash-list mt-5 grid gap-3">
-            {col.items.map((item) => (
-              <li class="text-body-lg flex gap-3">{item}</li>
-            ))}
-          </ul>
-        </div>
-      ))}
-      <div class="py-8 max-md:border-t max-md:border-(--hairline) md:pl-8">
-        <h3 class="eyebrow text-stone-300">Length</h3>
-        <p aria-hidden="true" class="font-display text-stat mt-3 leading-none">
-          6
-        </p>
-        <p class="text-body-lg mt-2">about 6 months</p>
+    <div
+      class="mt-10 grid gap-10 md:mt-14 md:grid-cols-[1.6fr_1fr] md:items-end md:gap-16"
+      data-reveal
+    >
+      <p class="text-statement font-display max-w-[46rem]">
+        We're looking for <strong class="text-accent font-normal">3–5 engineering teams</strong>{' '}
+        with a real, near-term disconnected-operations problem.
+      </p>
+      <div class="grid gap-6 md:justify-items-end">
+        <p class="text-body-lg muted md:text-right">About 6 months of early builds.</p>
+        <Button href={site.cta.href}>{site.cta.label}</Button>
       </div>
     </div>
-
-    <Button href={site.cta.href} class="mt-12">
-      {site.cta.label}
-    </Button>
   </div>
 </section>

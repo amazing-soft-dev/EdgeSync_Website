@@ -2,139 +2,29 @@
 import SectionHeading from '../SectionHeading.astro';
 import ClaimRows from '../ClaimRows.astro';
 
-/**
- * C1 §4. A worked inventory example and an illustration of a review-queue entry. The review
- * queue doesn't exist yet, so the illustration is labelled as one, never as a screenshot.
- */
+/** C1 §4: the policies, one line each. Anything without a policy goes to review. */
 const policies = [
-  {
-    id: 'pol-field-merge',
-    body: "Edits to different fields of the same record are combined. A technician's status change and a planner's new due date both survive.",
-  },
+  { id: 'pol-field-merge', body: 'Edits to different fields of one record are combined.' },
   {
     id: 'pol-domain-rule',
-    body: 'The hub replays the change through a rule you register, such as "adjust stock by n". If the rule rejects it, the origin gets the authoritative state back and a notice it can show the user.',
+    body: 'The hub replays the change through a rule you register, like "adjust stock by n".',
   },
-  {
-    id: 'pol-crdt',
-    body: "Counters and sets merge by math where that's safe. The event carries the operation, not the final value.",
-  },
-  {
-    id: 'pol-lww',
-    body: 'The later write wins by a deterministic rule, the same on every replica. The losing write is kept in the audit trail. Only on data types you opt in.',
-  },
-  {
-    id: 'pol-review-queue',
-    body: 'Both versions are kept and the record is flagged until a person picks one or merges them. Their decision is itself a signed, audited event.',
-  },
-];
-
-const outcomes = [
-  [
-    'Last-write-wins',
-    'Stock reads 15 or 8, depending on which write was later. One movement is lost from the count, though the audit trail keeps it.',
-  ],
-  [
-    'Domain rule',
-    'The hub replays both movements: 10 − 2 + 5 = 13. A movement that would take stock below zero is rejected and reported back.',
-  ],
-  ['CRDT counter', 'Both movements merge: 10 − 2 + 5 = 13.'],
-  [
-    'Review queue',
-    'Both versions are kept. Edges show a provisional value until a reviewer decides.',
-  ],
+  { id: 'pol-crdt', body: "Counters and sets merge by math where that's safe." },
+  { id: 'pol-lww', body: 'Opt-in per type. The losing write stays in the audit trail.' },
+  { id: 'pol-review-queue', body: 'Both versions are kept until a person decides.' },
 ];
 ---
 
 <section id="conflict-policies" aria-labelledby="conflicts-heading" class="band-light section-pad">
   <div class="container-page">
     <SectionHeading
-      eyebrow="04 · Conflict policies"
+      eyebrow="Conflict policies"
       id="conflicts-heading"
       title="Conflict policies you declare, not discover."
     />
-    <p class="text-body-lg mt-10 max-w-[44rem]">
-      You declare a policy for each data type, and optionally for each field. Anything without a
-      policy goes to review: an undeclared type never resolves silently.
+    <p class="text-body-lg mt-10 max-w-[40rem]">
+      Declare a policy per data type. An undeclared type never resolves silently: it goes to review.
     </p>
-
-    <ClaimRows items={policies} class="mt-14 md:mt-20" />
-
-    <div class="mt-20 grid gap-12 md:mt-28 lg:grid-cols-[1fr_1fr] lg:gap-16">
-      <div class="min-w-0">
-        <h3 class="text-h4">Worked example: one part, two depots</h3>
-        <p class="text-body-lg muted mt-4 max-w-[36rem]">
-          Part P-1043 shows 10 in stock. While both depots are offline, depot A issues 2 and depot B
-          receives 5. Then both sync. What the hub ends up with depends on the policy:
-        </p>
-        <table class="mt-8 w-full border-collapse text-left">
-          <caption class="sr-only">Outcome of the depot example under each policy</caption>
-          <thead>
-            <tr class="eyebrow muted">
-              <th scope="col" class="pb-3 font-bold">
-                Policy
-              </th>
-              <th scope="col" class="pb-3 font-bold">
-                Result
-              </th>
-            </tr>
-          </thead>
-          <tbody class="border-b border-(--hairline)">
-            {outcomes.map(([policy, result]) => (
-              <tr class="border-t border-(--hairline) align-baseline">
-                <th scope="row" class="text-body py-4 pr-6 font-medium whitespace-nowrap">
-                  {policy}
-                </th>
-                <td class="text-body py-4">{result}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="text-ui muted mt-4 max-w-[36rem]">
-          That's why last-write-wins is opt-in, and why inventory belongs under a domain rule or a
-          counter.
-        </p>
-      </div>
-
-      <figure class="min-w-0" aria-labelledby="review-caption">
-        <div
-          data-illustration="review-queue"
-          class="border border-(--on-surface) bg-(--surface) font-mono text-[0.8125rem] leading-relaxed"
-        >
-          <div class="flex items-center justify-between gap-4 border-b border-(--hairline) px-5 py-3">
-            <span class="font-medium">Review queue · 1 open</span>
-            <span class="muted">inventory.part</span>
-          </div>
-          <dl class="grid grid-cols-[7rem_1fr] gap-x-4 gap-y-2 px-5 py-4">
-            <dt class="muted">Record</dt>
-            <dd>P-1043 · field qty</dd>
-            <dt class="muted">Base</dt>
-            <dd>10</dd>
-            <dt class="muted">Depot A</dt>
-            <dd>
-              8 <span class="muted">(issued 2)</span>
-            </dd>
-            <dt class="muted">Depot B</dt>
-            <dd>
-              15 <span class="muted">(received 5)</span>
-            </dd>
-            <dt class="muted">Policy</dt>
-            <dd>manual</dd>
-          </dl>
-          <div
-            aria-hidden="true"
-            class="flex flex-wrap gap-2 border-t border-(--hairline) px-5 py-4"
-          >
-            <span class="border border-(--hairline) px-3 py-1.5">Keep A</span>
-            <span class="border border-(--hairline) px-3 py-1.5">Keep B</span>
-            <span class="border border-current px-3 py-1.5">Merge: 13</span>
-          </div>
-        </div>
-        <figcaption id="review-caption" class="text-ui muted mt-4 max-w-[36rem]">
-          Illustration, not a product screenshot: the review queue is planned. A reviewer sees both
-          versions, the base value and the policy, then keeps one or enters a merged value.
-        </figcaption>
-      </figure>
-    </div>
+    <ClaimRows items={policies} compact columns={2} class="mt-12" />
   </div>
 </section>

@@ -7,22 +7,22 @@ import { loadClaims } from '../../lib/register';
 const topologies = [
   {
     id: 'topo-single-site',
-    body: 'Edge nodes and the hub share one site network. The simplest start, and the shape of our two-node prototype.',
+    body: 'Edges and hub on one network. The simplest start.',
     nodes: ['E', 'E', 'H'],
   },
   {
     id: 'topo-hub-spoke',
-    body: 'Many edges sync with one hub over whatever links they have. Each edge receives only the data it is authorized for.',
+    body: 'Many edges, one hub, whatever links they have.',
     nodes: ['E', 'E', 'E', 'H'],
   },
   {
     id: 'topo-multi-tier',
-    body: 'Edge to site hub to regional hub, with relays holding data at each hop. A site hub acts as an edge toward its own upstream.',
+    body: 'Edge to site hub to regional hub, with relays between.',
     nodes: ['E', 'R', 'H', 'H'],
   },
   {
     id: 'topo-air-gapped',
-    body: 'Install, licensing, updates and management with no internet. When there is no link at all, signed, encrypted bundles can be carried by hand and imported like any other sync.',
+    body: 'No internet at all. Signed bundles can be carried by hand.',
     nodes: ['E', '▭', 'H'],
   },
 ];
@@ -36,20 +36,19 @@ const claims = await loadClaims(topologies.map((t) => t.id));
 >
   <div class="container-page">
     <SectionHeading
-      eyebrow="07 · Deployment topologies"
+      eyebrow="Deployment topologies"
       id="topologies-heading"
-      title="Deployment topologies, from one site to fully air-gapped."
+      title="From one site to fully air-gapped."
     />
-    <p class="text-body-lg mt-10 max-w-[44rem]">
-      The agent is one process next to your app, and the hub runs beside your PostgreSQL. Relays are
-      optional. The same engine covers each of these shapes.
-    </p>
 
-    <ul class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-2">
+    <ul
+      data-reveal-stagger
+      class="mt-12 grid border-t border-(--hairline) md:grid-cols-2 lg:grid-cols-4"
+    >
       {topologies.map((t, i) => (
         <li
           data-claim={t.id}
-          class="flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-6 md:odd:border-r md:odd:pl-0 md:even:pr-0"
+          class="hover-row flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-6 md:not-last:border-r lg:first:pl-0"
         >
           <div aria-hidden="true" class="flex items-center gap-2 font-mono text-[0.75rem]">
             {t.nodes.map((n, j) => (
@@ -77,8 +76,8 @@ const claims = await loadClaims(topologies.map((t) => t.id));
       ))}
     </ul>
     <p class="text-ui muted mt-6">
-      Key: <span class="font-mono">E</span> edge node, <span class="font-mono">R</span> relay,
-      <span class="font-mono">H</span> hub, <span class="font-mono">▭</span> bundle carried by hand.
+      <span class="font-mono">E</span> edge · <span class="font-mono">R</span> relay ·
+      <span class="font-mono">H</span> hub · <span class="font-mono">▭</span> hand-carried bundle
     </p>
   </div>
 </section>

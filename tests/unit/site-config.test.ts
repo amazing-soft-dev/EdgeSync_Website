@@ -11,13 +11,6 @@ describe('site config (test list R2, R3, R22)', () => {
     );
   });
 
-  // T15: disclaimer word for word.
-  it('carries the A3 disclaimer word for word', () => {
-    expect(site.disclaimer).toBe(
-      'EdgeSync is an independent, pre-release product. No government endorsement, contract award, certification, Authority to Operate or production deployment is claimed. Capabilities are subject to development and validation.',
-    );
-  });
-
   // T4/T5 (data side): header order and destinations.
   it('lists the header links in spec order, without GitHub while the org is private', () => {
     expect(

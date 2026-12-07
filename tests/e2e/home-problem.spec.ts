@@ -10,24 +10,22 @@ const opacities = (page: Page) =>
   );
 
 test.describe('problem section (spec B2)', () => {
-  test('shows the B2 headline, intro and the five failures', async ({ page }) => {
+  test('shows the B2 headline, a short intro and three failures', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#problem');
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(
       'Your app works at the hub. The mission happens at the edge.',
     );
     await expect(section).toContainText(
-      'Ships, vehicles, forward sites, substations and plants lose connectivity for minutes or days at a time. Teams that build sync themselves keep running into the same failures:',
+      'Ships, vehicles and forward sites lose their links for hours. Home-grown sync fails the same ways:',
     );
     await expect(section.locator('li')).toHaveText([
       "The app stops when it can't reach the central service.",
       'Changes vanish when a node restarts mid-transfer.',
-      'Retries duplicate orders, work items and inventory counts.',
-      'Concurrent edits overwrite each other, and nobody can tell which one won or why.',
-      'Bulk transfers starve mission traffic on a 64 kbps link.',
+      'Concurrent edits overwrite each other, and nobody can tell which one won.',
     ]);
     await expect(section.locator('[data-word-reveal]')).toHaveText(
-      "A message broker moves bytes. It doesn't reconcile data. EdgeSync is built for that missing layer.",
+      "A message broker moves bytes. It doesn't reconcile data. EdgeSync does.",
     );
   });
 
@@ -52,10 +50,12 @@ test.describe('problem section (spec B2)', () => {
         return {
           multiLine: lastTop > firstTop,
           firstLineLit: words.filter((w) => w.top === firstTop).every((w) => w.opacity === 1),
-          lastWordDim: words.at(-1)!.opacity,
+          // The statement is two lines since the 2026-12-07 cut, so the last word may have
+          // started to light; it must still be much closer to dim than to lit.
+          lastWordDim: words.at(-1)!.opacity < (DIM + 1) / 2,
         };
       })
-      .toEqual({ multiLine: true, firstLineLit: true, lastWordDim: DIM });
+      .toEqual({ multiLine: true, firstLineLit: true, lastWordDim: true });
   });
 
   test.describe('with reduced motion', () => {

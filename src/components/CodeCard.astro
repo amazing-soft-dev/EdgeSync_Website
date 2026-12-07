@@ -1,27 +1,38 @@
 ---
 import { highlight } from '../lib/highlight';
 
-/** A dark code sample card (audit: feature card), with a language label and a caption. */
+/**
+ * A code sample in a macOS-style terminal window (owner request, 2026-12-07): a title bar with
+ * the three window dots and the file name, the code, and an optional caption.
+ */
 interface Props {
   code: string;
   language: string;
   caption?: string;
   label: string;
+  /** File name shown in the title bar. */
+  title?: string;
   class?: string;
 }
 
-const { code, language, caption, label, class: className } = Astro.props;
+const { code, language, caption, label, title = 'main', class: className } = Astro.props;
 const html = highlight(code.trim());
 ---
 
-<figure class:list={['bg-ink-950 text-paper-50 border border-white/20', className]}>
-  <div class="flex items-center justify-between border-b border-white/20 px-5 py-3">
-    <span class="eyebrow text-stone-300">{language}</span>
-    <span aria-hidden="true" class="flex gap-1.5">
-      <span class="size-2 bg-white/25"></span>
-      <span class="size-2 bg-white/25"></span>
-      <span class="bg-accent size-2"></span>
+<figure
+  class:list={[
+    'mac-window text-paper-50 overflow-hidden rounded-xl border border-white/15 bg-[#0d0f12] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.75)]',
+    className,
+  ]}
+>
+  <div class="relative flex items-center gap-2 border-b border-white/10 bg-gradient-to-b from-[#2a2d33] to-[#202328] px-4 py-3">
+    <span aria-hidden="true" class="flex gap-2">
+      <span class="size-3 rounded-full bg-[#ff5f57]"></span>
+      <span class="size-3 rounded-full bg-[#febc2e]"></span>
+      <span class="size-3 rounded-full bg-[#28c840]"></span>
     </span>
+    <span class="text-ui absolute inset-x-0 text-center font-mono text-stone-300">{title}</span>
+    <span class="eyebrow relative ml-auto text-stone-400">{language}</span>
   </div>
   <pre
     tabindex="0"
@@ -30,7 +41,7 @@ const html = highlight(code.trim());
     class="code-card overflow-x-auto p-5 text-[0.8125rem] leading-relaxed md:p-6"
   ><code set:html={html} /></pre>
   {caption && (
-    <figcaption class="text-body border-t border-white/20 px-5 py-4 text-stone-300 md:px-6">
+    <figcaption class="text-body border-t border-white/10 px-5 py-4 text-stone-300 md:px-6">
       {caption}
     </figcaption>
   )}

@@ -1,11 +1,17 @@
 ---
 import Button from '../Button.astro';
+import BgPhoto from '../BgPhoto.astro';
 import { site } from '../../config/site';
 
 /** Spec B11. The booking link stays hidden until a booking URL is set (test list Q7). */
 ---
 
-<section id="cta" aria-labelledby="cta-heading" class="band-dark pt-24 md:pt-32">
+<section
+  id="cta"
+  aria-labelledby="cta-heading"
+  class="band-dark relative isolate overflow-hidden pt-24 md:pt-32"
+>
+  <BgPhoto name="cta" />
   <!-- The hairline under the CTA separates it from the footer that follows. -->
   <div class="container-page">
     <div class="border-b border-(--hairline) pb-20 md:pb-28">

@@ -164,3 +164,6 @@ vite.config.ts.timestamp-*
 .confidential-terms
 test-results/
 playwright-report/
+
+# senior-design-review outputs (screenshots, reports)
+.design-review/runs/

@@ -1,32 +1,21 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import CodeCard from '../CodeCard.astro';
+import BgPhoto from '../BgPhoto.astro';
 
-/** Spec B3. The code sample is the B1 snippet. */
+/**
+ * Spec B3, condensed to three steps by the design review; the full lifecycle is on
+ * /how-it-works. The code sample is the B1 snippet.
+ */
 const steps = [
+  ['Write locally.', 'Your change and its sync event commit in one SQLite transaction.'],
   [
-    'Write locally.',
-    'Your app commits its change and an EdgeSync event in the same SQLite transaction. Either both are saved or neither is.',
+    'Sync when a link appears.',
+    'Events wait on disk, then go highest priority first, verified on arrival.',
   ],
   [
-    'Hold durably.',
-    'Events stay on disk, ordered and prioritized, for as long as the link is down.',
-  ],
-  [
-    'Sync when possible.',
-    'When a link appears, the agent pushes and pulls changes. The highest-priority changes go first, compressed and resumable.',
-  ],
-  [
-    'Verify everything.',
-    "The receiver checks the node's identity, its authorization for that dataset, payload integrity and schema version. Duplicates are discarded safely.",
-  ],
-  [
-    'Reconcile explicitly.',
-    'Concurrent changes are detected and handled by the policy you declared for that data type: merge the fields, apply a domain rule, or send it to review.',
-  ],
-  [
-    'Audit and resume.',
-    'Every apply, rejection and resolution is recorded. An interrupted transfer resumes from the last checkpoint instead of starting over.',
+    'Reconcile and audit.',
+    'Conflicts follow your declared policy or go to review. Everything is recorded.',
   ],
 ];
 
@@ -38,19 +27,24 @@ tx.Commit() // durable locally — syncs when a link is available
 `;
 ---
 
-<section id="how-it-works" aria-labelledby="how-heading" class="band-dark section-pad">
+<section
+  id="how-it-works"
+  aria-labelledby="how-heading"
+  class="band-dark section-pad relative isolate overflow-hidden"
+>
+  <BgPhoto name="how" position="center 40%" />
   <div class="container-page">
     <SectionHeading
       eyebrow="How it works"
       id="how-heading"
-      title="From local write to verified sync in six steps."
+      title="From local write to verified sync in three steps."
     />
 
     <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-      <ol class="min-w-0 border-b border-(--hairline)">
+      <ol data-reveal-stagger class="min-w-0 border-b border-(--hairline)">
         {steps.map(([title, body], i) => (
-          <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr] md:py-7">
-            <span aria-hidden="true" class="text-ui text-accent pt-1 font-mono">
+          <li class="hover-row hover-step grid grid-cols-[3rem_1fr] gap-x-4 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr] md:py-7">
+            <span aria-hidden="true" data-step-number class="text-ui text-accent pt-1 font-mono">
               {String(i + 1).padStart(2, '0')}
             </span>
             <div>
@@ -65,6 +59,7 @@ tx.Commit() // durable locally — syncs when a link is available
         <CodeCard
           code={code}
           language="Go"
+          title="inventory.go"
           label="Code example: recording an EdgeSync event in the same transaction"
           caption="The business change and its EdgeSync event commit together. Either both are saved or neither is."
         />
@@ -72,7 +67,7 @@ tx.Commit() // durable locally — syncs when a link is available
           href="/how-it-works#consistency-model"
           class="text-ui group mt-8 inline-flex min-h-11 items-center gap-2 font-medium"
         >
-          <span class="underline-offset-4 group-hover:underline">Read the consistency model</span>
+          <span class="link-sweep">Read the consistency model</span>
           <span aria-hidden="true" class="transition-transform group-hover:translate-x-1">
             →
           </span>

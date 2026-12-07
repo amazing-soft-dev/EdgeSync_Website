@@ -28,7 +28,7 @@ test.describe('design partners page (spec C2)', () => {
       'Your data stays yours.',
     ]);
     await expect(page.locator('#data-handling')).toContainText(
-      'We never need your production or sensitive data.',
+      'Partners test against non-sensitive datasets they choose.',
     );
     await expect(page.locator('#apply')).toContainText('we reply within 2 business days');
   });
