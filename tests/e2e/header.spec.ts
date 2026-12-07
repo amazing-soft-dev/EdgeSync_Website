@@ -113,3 +113,10 @@ for (const [width, mobile] of [
     });
   });
 }
+
+// T116: the top banner stays off until the prototype exists (the default config).
+test('shows no top banner while it is switched off', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByTestId('top-banner')).toHaveCount(0);
+  await expect(page.locator('html')).not.toHaveAttribute('data-banner');
+});

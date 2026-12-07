@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
+import { site } from '../config/site';
+import { bannerFor } from '../lib/site';
 
 interface Props {
   title: string;
@@ -19,7 +21,7 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang="en" data-banner={bannerFor(site) ? '' : undefined}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -34,7 +36,11 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
       Skip to content
     </a>
     <Header theme={headerTheme} />
-    <main id="main" tabindex="-1" class:list={['outline-none', headerTheme === 'light' && 'pt-20']}>
+    <main
+      id="main"
+      tabindex="-1"
+      class:list={['outline-none', headerTheme === 'light' && 'pt-header']}
+    >
       <slot />
     </main>
     <Footer showCta={footerCta} />

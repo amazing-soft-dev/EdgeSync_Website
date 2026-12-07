@@ -82,7 +82,7 @@ export default function MobileMenu({ links, cta }: Props) {
         id="mobile-menu-panel"
         aria-label="Main menu"
         hidden={!open}
-        className="bg-ink-900 text-paper-50 fixed inset-x-0 top-20 bottom-0 overflow-y-auto px-4 pt-6 pb-10"
+        className="bg-ink-900 text-paper-50 top-header fixed inset-x-0 bottom-0 overflow-y-auto px-4 pt-6 pb-10"
       >
         <ul className="flex flex-col gap-1">
           {links.map((link) => (

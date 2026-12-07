@@ -1,6 +1,6 @@
 ---
 import { site } from '../config/site';
-import { headerLinks } from '../lib/site';
+import { bannerFor, headerLinks } from '../lib/site';
 import MobileMenu from './MobileMenu';
 import HeaderScroll from './HeaderScroll';
 import Button from './Button.astro';
@@ -13,6 +13,7 @@ interface Props {
 const { theme = 'dark' } = Astro.props;
 const overHero = theme === 'dark';
 const links = headerLinks(site);
+const banner = bannerFor(site);
 const current = Astro.url.pathname;
 ---
 
@@ -23,14 +24,23 @@ const current = Astro.url.pathname;
   data-solid={String(!overHero)}
   data-hidden="false"
   class:list={[
-    'fixed inset-x-0 top-0 z-50 h-20 transition-[transform,background-color] duration-300 ease-(--ease-out-soft)',
+    'fixed inset-x-0 top-0 z-50 h-header transition-[transform,background-color] duration-300 ease-(--ease-out-soft)',
     'data-[hidden=true]:-translate-y-full',
     theme === 'dark'
       ? 'text-paper-50 data-[solid=true]:bg-ink-900'
       : 'border-b border-(--hairline) bg-(--surface) text-(--on-surface)',
   ]}
 >
-  <div class="container-page flex h-full items-center justify-between gap-6">
+  {banner && (
+    <a
+      href={banner.href}
+      data-testid="top-banner"
+      class="text-ui bg-accent text-ink-900 block h-10 truncate px-(--gutter) text-center leading-10 font-medium hover:underline"
+    >
+      {banner.text} <span aria-hidden="true">&nbsp;→</span>
+    </a>
+  )}
+  <div class="container-page flex h-20 items-center justify-between gap-6">
     <a
       href="/"
       aria-label="EdgeSync"

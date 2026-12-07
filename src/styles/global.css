@@ -116,6 +116,11 @@
     }
   }
 
+  /* The optional top banner (spec A3) adds a 2.5rem row above the 5rem header. */
+  :root[data-banner] {
+    --spacing-header: 7.5rem;
+  }
+
   html {
     scroll-padding-top: var(--spacing-header);
     -webkit-text-size-adjust: 100%;
