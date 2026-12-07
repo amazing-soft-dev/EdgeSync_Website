@@ -4,6 +4,12 @@
   "compatibility_date": "2026-12-01",
   // The Astro Cloudflare adapter fills in `main` and the static assets directory at build time.
   // Deploy with `npx wrangler deploy` (Cloudflare Workers Builds: build `npm run build`).
+  // Form endpoints (/api/apply, /api/contact) read two bindings:
+  // - FORM_WEBHOOK_URL: a secret, set with `npx wrangler secret put FORM_WEBHOOK_URL`. Until it is
+  //   set, the endpoints answer 503 and the forms show an "email us" fallback.
+  // - FORM_RATE_LIMIT (optional): a KV namespace, so the 5-per-10-minutes limit holds across
+  //   Worker instances. Without it the limit is kept in memory, per instance. To add it:
+  //   "kv_namespaces": [{ "binding": "FORM_RATE_LIMIT", "id": "<namespace id>" }]
   "assets": {
     // Unknown URLs get the custom 404 page with HTTP status 404 (test list R20).
     "not_found_handling": "404-page",

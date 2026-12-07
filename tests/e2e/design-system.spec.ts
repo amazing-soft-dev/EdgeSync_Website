@@ -8,6 +8,8 @@ const PAGES = [
   '/defense',
   '/industrial',
   '/about',
+  '/thanks',
+  '/form-error',
   '/this-page-does-not-exist',
 ];
 
