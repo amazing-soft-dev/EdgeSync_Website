@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.5.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.4.0...v0.5.0) (2026-12-07)
+
+
+### Features
+
+* **api:** add Cloudflare form endpoints with rate limiting ([d21e681](https://github.com/amazing-soft-dev/edge-sync/commit/d21e681ad1213aa0c11f84b7122526d4363fec0baad0ad914d30518150db6ca8)), closes [#8](https://github.com/amazing-soft-dev/edge-sync/issues/8)
+* **forms:** add shared form validation with honeypot and length limits ([c37808e](https://github.com/amazing-soft-dev/edge-sync/commit/c37808e988bdbd4a52516dd0ace942e5f34bc42cfd6de49d26acaa4fe6543fe6))
+* **forms:** add shared form validation with honeypot and length limits ([77d2c6f](https://github.com/amazing-soft-dev/edge-sync/commit/77d2c6f13250660e9650a7afd9173f5c82b9dc468bcbff09a217390bc7fc1bb8)), closes [#8](https://github.com/amazing-soft-dev/edge-sync/issues/8)
+* **pages:** add design partners page and application form ([9e83bd1](https://github.com/amazing-soft-dev/edge-sync/commit/9e83bd16228e2b63f62212a5813c14937e8533a60bde13d44ba46d2ae613769e)), closes [#8](https://github.com/amazing-soft-dev/edge-sync/issues/8)
+
+
+### Bug Fixes
+
+* **api:** send form posts to the Worker for browser navigations ([1fff8ea](https://github.com/amazing-soft-dev/edge-sync/commit/1fff8ea0f0d262ac36d7f2246c988e5e9af24fea94d04a66e07ba4973ca52927)), closes [#8](https://github.com/amazing-soft-dev/edge-sync/issues/8)
+
 ## [0.4.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.3.0...v0.4.0) (2026-12-07)
 
 
