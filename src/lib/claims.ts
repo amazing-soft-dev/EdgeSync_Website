@@ -13,7 +13,7 @@ export const claimSchema = z
     /** Routes that show this claim. */
     pages: z.array(z.string().startsWith('/')).min(1),
     status: z.enum(STATUSES),
-    evidence: z.string().url().nullable(),
+    evidence: z.url().nullable(),
     owner: z.string().min(1),
     /** Next review date. YAML loaders read 2027-01-06 as a date, so both forms are accepted. */
     review: z.coerce.date(),
