@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.6.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.5.0...v0.6.0) (2026-12-07)
+
+
+### Features
+
+* **art:** add dark photo backgrounds and page imagery ([d608ce5](https://github.com/amazing-soft-dev/edge-sync/commit/d608ce5d3a311f2b163f34a9b2e3eb67bb09d9ce5f823eaa2e9fad63c565b8bd))
+* **ui:** add scroll reveal and hover states ([e32a653](https://github.com/amazing-soft-dev/edge-sync/commit/e32a653648b33eadb7ddd1d99119741e5af8f4969a3434205ad4b65afd857148)), closes [#31](https://github.com/amazing-soft-dev/edge-sync/issues/31)
+* **ui:** style the code sample as a macOS terminal window ([8b65790](https://github.com/amazing-soft-dev/edge-sync/commit/8b657909bb2ddaf835b657672790d2bd928551a6ded3c07f13afeaaf83eade0f)), closes [#31](https://github.com/amazing-soft-dev/edge-sync/issues/31)
+
+
+### Bug Fixes
+
+* **art:** darken the phone photo overlay ([7e5e4cb](https://github.com/amazing-soft-dev/edge-sync/commit/7e5e4cb54fafed32974064e3c460590621e30b8a382c8f35cdb3ba2a024ba5ab))
+* **design:** apply design review findings ([7cb9d75](https://github.com/amazing-soft-dev/edge-sync/commit/7cb9d75989008e277ff9b57227d28c39df7a734ef1246ba921a5fad12b264471)), closes [#31](https://github.com/amazing-soft-dev/edge-sync/issues/31)
+
 ## [0.5.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.4.0...v0.5.0) (2026-12-07)
 
 
