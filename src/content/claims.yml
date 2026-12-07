@@ -64,7 +64,7 @@
 # B4: capabilities (home page). Status follows the closest B7 row.
 - id: cap-local-first
   claim: Local-first by default
-  pages: [/]
+  pages: [/, /industrial]
   status: In development
   evidence: null
   owner: Engineering
@@ -129,7 +129,7 @@
   review: 2027-01-06
 - id: arch-hub
   claim: Hub beside your PostgreSQL
-  pages: [/how-it-works]
+  pages: [/how-it-works, /industrial]
   status: In development
   evidence: null
   owner: Engineering
@@ -375,7 +375,7 @@
 
 # C3: defense. Security posture with honest statuses; Iron Bank is roadmap, not scheduled.
 - id: def-airgap-install
-  claim: "Air-gapped install, licensing and updates"
+  claim: 'Air-gapped install, licensing and updates'
   pages: [/defense]
   status: Planned
   evidence: null
@@ -424,3 +424,33 @@
   owner: Engineering
   review: 2027-01-06
   roadmap: true
+
+# C4: industrial.
+- id: ind-mqtt-bridge
+  claim: MQTT bridge
+  pages: [/industrial]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: ind-on-prem
+  claim: 'On-premises, no cloud required'
+  pages: [/industrial]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: ind-edge-gateway
+  claim: Agent on an edge gateway
+  pages: [/industrial]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: ind-arm64
+  claim: ARM64 builds
+  pages: [/industrial]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
