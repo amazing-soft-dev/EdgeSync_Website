@@ -1,0 +1,32 @@
+{
+  "root": "https://northridge.framer.media/",
+  "generator": "Framer bc64f0a",
+  "counts": { "found": 24, "visited": 10, "skipped": 14, "skipReason": "CMS detail pages beyond 1-2 per template; external links not opened" },
+  "pages": [
+    { "url": "/", "type": "page", "status": 200, "visited": true, "height1440": 7956, "sections": ["Hero (3-slide)", "Welcome/About + stats", "Expertise (3 service cards)", "Approach (accordion list + case card)", "Testimonial (full-bleed)", "Insights (3 posts)", "Footer CTA + footer"] },
+    { "url": "/services", "type": "page", "status": 200, "visited": true, "height1440": 5357 },
+    { "url": "/services/m-a-advisory", "type": "cms-detail", "status": 200, "visited": true, "height1440": 5056, "template": "service" },
+    { "url": "/services/performance", "type": "cms-detail", "visited": false, "template": "service" },
+    { "url": "/services/growth", "type": "cms-detail", "visited": false, "template": "service" },
+    { "url": "/about", "type": "page", "status": 200, "visited": true, "height1440": 7186, "sections": ["Hero", "About + stats", "Team (4 portraits)", "Careers", "Blog"] },
+    { "url": "/case-studies", "type": "page", "status": 200, "visited": true, "height1440": 2788, "note": "logo marquee" },
+    { "url": "/case-studies/westbridge", "type": "cms-detail", "visited": false },
+    { "url": "/case-studies/gantry", "type": "cms-detail", "visited": false },
+    { "url": "/case-studies/greythorne", "type": "cms-detail", "visited": false },
+    { "url": "/case-studies/53-capital", "type": "cms-detail", "visited": false },
+    { "url": "/blog", "type": "page", "status": 200, "visited": true, "height1440": 2946, "note": "featured post + grid, 7 posts" },
+    { "url": "/blog/m-a-market-report-2026", "type": "cms-detail", "status": 200, "visited": true, "height1440": 5961, "template": "article" },
+    { "url": "/blog/why-most-market-entry-strategies-fail", "type": "cms-detail", "visited": false },
+    { "url": "/blog/the-integration-problem-no-one-talks-about", "type": "cms-detail", "visited": false },
+    { "url": "/blog/revenue-growth-is-not-a-strategy", "type": "cms-detail", "visited": false },
+    { "url": "/blog/why-your-value-creation-plan-wont-work", "type": "cms-detail", "visited": false },
+    { "url": "/blog/the-difference-between-strategy-and-planning", "type": "cms-detail", "visited": false },
+    { "url": "/blog/the-problem-with-best-practices", "type": "cms-detail", "visited": false },
+    { "url": "/contact", "type": "page", "status": 200, "visited": true, "height1440": 2078, "note": "no form; call/email/office cards" },
+    { "url": "/legal/privacy", "type": "page", "visited": false },
+    { "url": "/legal/terms", "type": "page", "visited": false },
+    { "url": "/this-page-does-not-exist-xyz", "type": "404", "status": 404, "visited": true, "note": "custom 404: big serif '404', short line, button" }
+  ],
+  "external": ["https://www.linkedin.com/", "https://youtube.com", "https://x.com", "https://framer.link/sq1XDbH (template store)", "https://www.framer.com"],
+  "placeholders": ["Footer social links point at generic site roots", "Contact details are dummy (+1 234 567 890, info@email.com)"]
+}
