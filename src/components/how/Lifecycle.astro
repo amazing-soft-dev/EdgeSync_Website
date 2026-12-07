@@ -1,0 +1,71 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import StatusLabel from '../StatusLabel.astro';
+import { loadClaims } from '../../lib/register';
+
+/** C1 §2: capture → outbox → transfer → validate → reconcile → ack → audit. */
+const steps = [
+  {
+    id: 'life-capture',
+    body: 'Your app writes its change and an EdgeSync event in one local SQLite transaction. Either both are saved or neither is.',
+  },
+  {
+    id: 'life-outbox',
+    body: 'The event waits on disk, in order, with a stable ID and its priority class. A crash or restart loses nothing that was committed.',
+  },
+  {
+    id: 'life-transfer',
+    body: 'When any link appears, the agent sends pending events, directly or through a relay. The highest priority goes first, in batches sized for the link.',
+  },
+  {
+    id: 'life-validate',
+    body: "The receiver checks the node's identity, its authorization for that dataset, the event's signature and its schema version. Duplicates are recognized and skipped.",
+  },
+  {
+    id: 'life-reconcile',
+    body: 'If someone else changed the same data concurrently, the policy you declared for that data type decides the outcome, or sends it to review.',
+  },
+  {
+    id: 'life-ack',
+    body: 'A durable acknowledgement moves the checkpoint forward. An interrupted transfer resumes from there instead of starting over.',
+  },
+  {
+    id: 'life-audit',
+    body: 'Every apply, rejection, conflict and resolution is recorded and can be queried, on the hub and on the edge.',
+  },
+];
+const claims = await loadClaims(steps.map((s) => s.id));
+---
+
+<section id="lifecycle" aria-labelledby="lifecycle-heading" class="band-grey section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="02 · Lifecycle"
+      id="lifecycle-heading"
+      title="The lifecycle of a change."
+    />
+    <p class="text-body-lg mt-10 max-w-[44rem]">
+      One change, from the moment your app writes it to the moment it's reconciled everywhere. Each
+      step's label shows its least-finished part.
+    </p>
+
+    <ol class="mt-14 border-b border-(--hairline) md:mt-20">
+      {steps.map((step, i) => (
+        <li
+          data-claim={step.id}
+          class="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-3 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr_1.6fr_8.5rem] md:items-baseline md:gap-x-10"
+        >
+          <span aria-hidden="true" class="text-ui text-(--link) font-mono">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
+          <p class="text-body-lg muted col-start-2 max-w-[38rem] md:col-start-auto">{step.body}</p>
+          <StatusLabel
+            status={claims[i].status}
+            class="col-start-2 justify-self-start md:col-start-auto md:justify-self-end"
+          />
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,0 +1,84 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import StatusLabel from '../StatusLabel.astro';
+import { loadClaims } from '../../lib/register';
+
+/** C1 §7: single site, hub-and-spoke, multi-tier relay, fully air-gapped. */
+const topologies = [
+  {
+    id: 'topo-single-site',
+    body: 'Edge nodes and the hub share one site network. The simplest start, and the shape of our two-node prototype.',
+    nodes: ['E', 'E', 'H'],
+  },
+  {
+    id: 'topo-hub-spoke',
+    body: 'Many edges sync with one hub over whatever links they have. Each edge receives only the data it is authorized for.',
+    nodes: ['E', 'E', 'E', 'H'],
+  },
+  {
+    id: 'topo-multi-tier',
+    body: 'Edge to site hub to regional hub, with relays holding data at each hop. A site hub acts as an edge toward its own upstream.',
+    nodes: ['E', 'R', 'H', 'H'],
+  },
+  {
+    id: 'topo-air-gapped',
+    body: 'Install, licensing, updates and management with no internet. When there is no link at all, signed, encrypted bundles can be carried by hand and imported like any other sync.',
+    nodes: ['E', '▭', 'H'],
+  },
+];
+const claims = await loadClaims(topologies.map((t) => t.id));
+---
+
+<section
+  id="deployment-topologies"
+  aria-labelledby="topologies-heading"
+  class="band-light section-pad"
+>
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="07 · Deployment topologies"
+      id="topologies-heading"
+      title="Deployment topologies, from one site to fully air-gapped."
+    />
+    <p class="text-body-lg mt-10 max-w-[44rem]">
+      The agent is one process next to your app, and the hub runs beside your PostgreSQL. Relays are
+      optional. The same engine covers each of these shapes.
+    </p>
+
+    <ul class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-2">
+      {topologies.map((t, i) => (
+        <li
+          data-claim={t.id}
+          class="flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-6 md:odd:border-r md:odd:pl-0 md:even:pr-0"
+        >
+          <div aria-hidden="true" class="flex items-center gap-2 font-mono text-[0.75rem]">
+            {t.nodes.map((n, j) => (
+              <>
+                {j > 0 && <span class="text-(--link)">—</span>}
+                <span
+                  class:list={[
+                    'flex size-8 items-center justify-center border',
+                    n === 'H'
+                      ? 'border-current bg-(--on-surface) text-(--surface)'
+                      : 'border-current',
+                  ]}
+                >
+                  {n}
+                </span>
+              </>
+            ))}
+          </div>
+          <div class="flex flex-wrap items-baseline justify-between gap-3">
+            <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
+            <StatusLabel status={claims[i].status} />
+          </div>
+          <p class="text-body muted">{t.body}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="text-ui muted mt-6">
+      Key: <span class="font-mono">E</span> edge node, <span class="font-mono">R</span> relay,
+      <span class="font-mono">H</span> hub, <span class="font-mono">▭</span> bundle carried by hand.
+    </p>
+  </div>
+</section>

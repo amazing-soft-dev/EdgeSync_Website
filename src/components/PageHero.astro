@@ -1,0 +1,28 @@
+---
+/**
+ * Opening band for inner pages: a dark band the dark header overlays, with an eyebrow, the
+ * page's h1 and a lede. Extra content (links, a contents list) goes in the default slot.
+ */
+interface Props {
+  eyebrow: string;
+  title: string;
+  id?: string;
+}
+
+const { eyebrow, title, id = 'page-heading' } = Astro.props;
+---
+
+<section aria-labelledby={id} class="band-dark">
+  <div class="container-page pt-header">
+    <div class="pt-16 pb-20 md:pt-24 md:pb-28">
+      <p class="eyebrow muted">{eyebrow}</p>
+      <h1 id={id} class="text-h1 mt-6 max-w-[44rem] md:text-[3.5rem]">
+        {title}
+      </h1>
+      <div class="text-body-lg mt-6 max-w-[40rem] text-paper-50/85">
+        <slot name="lede" />
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>

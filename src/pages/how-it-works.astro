@@ -1,0 +1,62 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Architecture from '../components/how/Architecture.astro';
+import Lifecycle from '../components/how/Lifecycle.astro';
+import ConsistencyModel from '../components/how/ConsistencyModel.astro';
+import ConflictPolicies from '../components/how/ConflictPolicies.astro';
+import PriorityBandwidth from '../components/how/PriorityBandwidth.astro';
+import SecurityModel from '../components/how/SecurityModel.astro';
+import Topologies from '../components/how/Topologies.astro';
+import TestMethodology from '../components/how/TestMethodology.astro';
+
+/** Spec C1: the page a tech lead forwards to the team. Every capability carries a status. */
+const contents = [
+  ['#architecture', 'Architecture'],
+  ['#lifecycle', 'Lifecycle of a change'],
+  ['#consistency-model', 'Consistency model'],
+  ['#conflict-policies', 'Conflict policies'],
+  ['#priority-and-bandwidth', 'Priority and bandwidth'],
+  ['#security-model', 'Security model'],
+  ['#deployment-topologies', 'Deployment topologies'],
+  ['#test-methodology', 'Test methodology'],
+];
+---
+
+<BaseLayout
+  title="How EdgeSync Works | Architecture, Consistency Model & Conflict Policies"
+  description="How EdgeSync syncs data across disconnected networks: architecture, the lifecycle of a change, its consistency guarantees and non-guarantees, conflict policies, priority classes, security model, topologies and test methodology."
+>
+  <PageHero eyebrow="How it works" title="How EdgeSync keeps data moving when networks don't.">
+    <Fragment slot="lede">
+      The architecture, the guarantees and the limits, in one place. Every capability on this page
+      carries a status label, because EdgeSync is pre-release and we'd rather you knew exactly what
+      exists.
+    </Fragment>
+    <nav aria-labelledby="contents-heading" class="mt-14 border-t border-(--hairline) pt-5">
+      <h2 id="contents-heading" class="eyebrow muted">
+        On this page
+      </h2>
+      <ol class="mt-5 grid gap-x-10 sm:grid-cols-2 lg:grid-cols-4">
+        {contents.map(([href, label], i) => (
+          <li>
+            <a href={href} class="text-ui group flex min-h-11 items-center gap-3">
+              <span aria-hidden="true" class="text-accent font-mono">
+                {String(i + 1).padStart(2, '0')}
+              </span>
+              <span class="underline-offset-4 group-hover:underline">{label}</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  </PageHero>
+  <Architecture />
+  <Lifecycle />
+  <ConsistencyModel />
+  <ConflictPolicies />
+  <PriorityBandwidth />
+  <SecurityModel />
+  <Topologies />
+  <TestMethodology />
+</BaseLayout>

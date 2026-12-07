@@ -17,6 +17,12 @@ export const claimSchema = z
     owner: z.string().min(1),
     /** Next review date. YAML loaders read 2027-01-06 as a date, so both forms are accepted. */
     review: z.coerce.date(),
+    /** Shows "Roadmap" instead of Planned: intended, but not yet scheduled (spec C3, Iron Bank). */
+    roadmap: z.boolean().optional(),
+  })
+  .refine((row) => !row.roadmap || row.status === 'Planned', {
+    message: 'Only Planned claims can be marked roadmap',
+    path: ['roadmap'],
   })
   .refine(
     (row) => row.evidence !== null || row.status === 'Planned' || row.status === 'In development',

@@ -1,0 +1,135 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import StatusLabel from '../StatusLabel.astro';
+import { claimMap } from '../../lib/register';
+
+/**
+ * C1 §3: the guarantees G1–G9 and the non-guarantees N1–N6 from the protocol spec, in plain
+ * words. These are the only consistency claims the site makes; never add to them here.
+ */
+const guarantees = [
+  {
+    id: 'g1-durability',
+    rule: 'An event committed locally is never lost by EdgeSync.',
+    when: "The disk isn't destroyed or corrupted.",
+  },
+  {
+    id: 'g2-no-duplicate-effects',
+    rule: "An event's business effect is applied at most once per replica.",
+    when: 'On every path (direct, relay or carried by hand) and through every retry.',
+  },
+  {
+    id: 'g3-convergence',
+    rule: 'Replicas that have received the same events for a dataset hold identical state for it.',
+    when: 'No conflicts are waiting for review.',
+  },
+  {
+    id: 'g4-conflicts-kept',
+    rule: 'Every concurrent update is resolved by policy, with an audit record, or queued for review.',
+    when: 'Always.',
+  },
+  {
+    id: 'g5-causal-order',
+    rule: 'Events from one node are applied in the order it wrote them. Changes to the same record are never reordered, and no event is applied before the events it depends on.',
+    when: 'Always.',
+  },
+  {
+    id: 'g6-integrity',
+    rule: 'Tampered, truncated, unsigned or wrongly signed events are rejected and audited.',
+    when: "The signing key hasn't been compromised.",
+  },
+  {
+    id: 'g7-authorization',
+    rule: 'No node applies, sends or receives data outside its authorized scope.',
+    when: 'Its policy and certificate are valid.',
+  },
+  {
+    id: 'g8-resumability',
+    rule: 'An interrupted transfer resumes from the last durable checkpoint, without re-sending acknowledged data.',
+    when: 'The checkpoint is still inside the retention window. Otherwise the node takes a fresh snapshot.',
+  },
+  {
+    id: 'g9-control-plane-independence',
+    rule: 'Sync continues while the control plane is unreachable.',
+    when: "Cached policy and certificates haven't expired.",
+  },
+];
+
+const nonGuarantees = [
+  'No exactly-once delivery. Duplicate deliveries happen; idempotent apply (G2) makes them harmless.',
+  'No single global order across nodes, and no linearizability across replicas.',
+  'No limit on how stale data gets during a partition. Replicas converge after the link returns.',
+  'No automatic answer for conflicts you set to manual review. Until someone decides, edges see a provisional value.',
+  'No protection for data your app writes without going through EdgeSync.',
+  "No confidentiality from the hub, except for fields you encrypt end to end, which the hub can't read or use in policies.",
+];
+
+const c = await claimMap(['protocol-spec', ...guarantees.map((g) => g.id)]);
+---
+
+<section id="consistency-model" aria-labelledby="consistency-heading" class="band-dark section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="03 · Consistency model"
+      id="consistency-heading"
+      title="Consistency model: what we guarantee, and what we don't."
+    />
+    <div class="mt-10 grid gap-6 md:grid-cols-[1.6fr_1fr] md:items-start md:gap-16">
+      <p class="text-body-lg max-w-[44rem]">
+        Delivery is at least once and apply is idempotent. These nine guarantees are the only
+        consistency claims we make. Each one is written into our protocol spec with its conditions,
+        and each will be checked by named tests before its label moves to Tested.
+      </p>
+      <div
+        data-claim="protocol-spec"
+        class="flex flex-wrap items-center gap-3 border-t border-(--hairline) pt-4 md:justify-self-end"
+      >
+        <span class="text-ui">{c['protocol-spec'].claim}</span>
+        <StatusLabel status={c['protocol-spec'].status} />
+      </div>
+    </div>
+
+    <h3 class="eyebrow muted mt-16 md:mt-20">What we guarantee</h3>
+    <ol class="mt-5 border-b border-(--hairline)">
+      {guarantees.map((g, i) => (
+        <li
+          data-claim={g.id}
+          class="grid grid-cols-[3rem_1fr] gap-x-4 gap-y-2 border-t border-(--hairline) py-6 md:grid-cols-[4rem_1fr_1.6fr_8.5rem] md:items-baseline md:gap-x-10"
+        >
+          <span class="text-ui text-accent font-mono">G{i + 1}</span>
+          <h4 class="text-h5 font-sans font-medium">{c[g.id].claim}</h4>
+          <div class="col-start-2 md:col-start-auto">
+            <p class="text-body-lg max-w-[38rem]">{g.rule}</p>
+            <p class="text-ui muted mt-2">
+              <span class="font-medium">Holds when:</span> {g.when}
+            </p>
+          </div>
+          <StatusLabel
+            status={c[g.id].status}
+            class="col-start-2 justify-self-start md:col-start-auto md:justify-self-end"
+          />
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-16 grid gap-8 md:mt-20 md:grid-cols-[1fr_1.6fr] md:gap-16">
+      <div>
+        <h3 id="non-guarantees" class="text-h4">
+          What we don't guarantee
+        </h3>
+        <p class="text-body-lg muted mt-4 max-w-[24rem]">
+          Anyone who promises these across unreliable networks is promising too much. We say so up
+          front.
+        </p>
+      </div>
+      <ol aria-labelledby="non-guarantees" data-non-guarantees class="border-b border-(--hairline)">
+        {nonGuarantees.map((text, i) => (
+          <li class="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-(--hairline) py-5">
+            <span class="text-ui muted font-mono">N{i + 1}</span>
+            <p class="text-body-lg">{text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </div>
+</section>

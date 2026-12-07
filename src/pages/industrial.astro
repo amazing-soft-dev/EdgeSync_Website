@@ -1,0 +1,185 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ClaimRows from '../components/ClaimRows.astro';
+import Button from '../components/Button.astro';
+import { site } from '../config/site';
+
+/**
+ * Spec C4. The page ends on its own design-partner call to action, so the footer band is off.
+ * Workflows illustrate how EdgeSync is designed to work; capability statuses live in the rows.
+ */
+const failures = [
+  ['Apps stall or lose input', 'when the link to the central system drops.'],
+  ['Readings pile up on site,', 'then a bulk upload competes with operational traffic.'],
+  ['Two crews update the same work order offline,', 'and one update silently wins.'],
+  ['Nobody can show an auditor', 'which change was applied, when, and why.'],
+];
+
+const workflows = [
+  {
+    name: 'Work orders',
+    body: "Crews open, update and close work orders on site. A technician's status change and a planner's new due date merge field by field; overlapping edits go to review.",
+    policy: 'Field merge, then review',
+  },
+  {
+    name: 'Inspections',
+    body: 'Checklists, findings and photos save locally. Photos travel as chunked, resumable transfers, below anything operational.',
+    policy: 'Bulk class for photos',
+  },
+  {
+    name: 'Meter readings',
+    body: "Readings are append-only events, so they don't conflict. They're held durably and sent in order when the WAN returns.",
+    policy: 'Append-only, in order',
+  },
+  {
+    name: 'Maintenance logs',
+    body: 'Parts used and hours logged adjust shared counts through a rule on the hub, which can reject an adjustment that would take stock below zero.',
+    policy: 'Domain rule',
+  },
+];
+
+const integration = [
+  {
+    id: 'cap-local-first',
+    body: 'Field apps read and write a local SQLite store, so they keep working with the WAN down.',
+  },
+  {
+    id: 'arch-hub',
+    body: 'Reconciled data lands in PostgreSQL, where your MES, historian and reporting tools can read it.',
+  },
+  {
+    id: 'ind-mqtt-bridge',
+    body: 'For estates built around MQTT brokers: carry device messages into synced data, and back.',
+  },
+];
+
+const deployment = [
+  {
+    id: 'ind-on-prem',
+    body: 'The hub and control plane run in your plant or data center. Nothing depends on a vendor cloud.',
+  },
+  {
+    id: 'ind-edge-gateway',
+    body: 'The agent is one process, small enough for the industrial PCs and gateways already on site.',
+  },
+  {
+    id: 'ind-arm64',
+    body: 'Builds for the ARM64 hardware common at the edge, alongside x86-64.',
+  },
+];
+---
+
+<BaseLayout
+  title="EdgeSync for Industrial & Energy | Offline-First Sync for Plants, Substations and Field Sites"
+  description="EdgeSync keeps work orders, inspections, meter readings and maintenance logs working at plants, substations, rigs, vessels and depots with weak WAN links, and syncs them when the link allows."
+  footerCta={false}
+>
+  <PageHero
+    eyebrow="Industrial and energy"
+    title="Field data that keeps working when the WAN doesn't."
+  >
+    <Fragment slot="lede">
+      Plants, substations, rigs, vessels and depots run on links that are slow, shared or down.
+      EdgeSync keeps work orders, inspections and readings usable on site and syncs them to the
+      enterprise when the WAN allows.
+    </Fragment>
+  </PageHero>
+
+  <section id="problem" aria-labelledby="problem-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="The problem"
+        id="problem-heading"
+        title="The problem: sites that can't count on the WAN."
+      />
+      <div class="mt-14 grid gap-10 md:mt-20 md:grid-cols-[1fr_1.25fr] md:gap-16">
+        <p class="text-body-lg max-w-[28rem]">
+          The work happens where the network is weakest. When field systems depend on a round trip
+          to the enterprise, the same things go wrong:
+        </p>
+        <ul class="border-b border-(--hairline)">
+          {failures.map(([lead, rest]) => (
+            <li class="text-body-lg border-t border-(--hairline) py-4">
+              <strong class="font-medium">{lead}</strong> {rest}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="workflows" aria-labelledby="workflows-heading" class="band-grey section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Example workflows"
+        id="workflows-heading"
+        title="Example workflows that keep running offline."
+      />
+      <ul class="mt-14 grid border-t border-(--hairline) md:mt-20 md:grid-cols-2">
+        {workflows.map((flow) => (
+          <li class="flex flex-col gap-4 border-b border-(--hairline) py-8 md:px-8 md:odd:border-r md:odd:pl-0 md:even:pr-0">
+            <h3 class="text-h5 font-sans font-medium">{flow.name}</h3>
+            <p class="text-body-lg muted">{flow.body}</p>
+            <p class="text-ui mt-auto font-mono">
+              <span class="muted">Policy:</span> {flow.policy}
+            </p>
+          </li>
+        ))}
+      </ul>
+      <p class="text-ui muted mt-6 max-w-[44rem]">
+        These examples show how EdgeSync is designed to work. See{' '}
+        <a href="/how-it-works" class="prose-link">
+          how it works
+        </a>{' '}
+        for the status of each capability.
+      </p>
+    </div>
+  </section>
+
+  <section id="integration" aria-labelledby="integration-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Integration"
+        id="integration-heading"
+        title="Integration: beside your MES, historians and MQTT brokers."
+      />
+      <p class="text-body-lg mt-10 max-w-[44rem]">
+        EdgeSync doesn't replace them. Brokers move messages and historians store time series;
+        EdgeSync syncs your application's relational data, with conflict handling and an audit
+        trail, and sits alongside both.
+      </p>
+      <ClaimRows items={integration} class="mt-14 md:mt-20" />
+    </div>
+  </section>
+
+  <section id="deployment" aria-labelledby="deployment-heading" class="band-grey section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Deployment"
+        id="deployment-heading"
+        title="Deployment: on-prem, at the edge gateway, on ARM64."
+      />
+      <ClaimRows items={deployment} class="mt-14 md:mt-20" />
+    </div>
+  </section>
+
+  <section id="cta" aria-labelledby="cta-heading" class="band-dark section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Design partners"
+        id="cta-heading"
+        title="Have a site that can't count on the WAN?"
+      />
+      <p class="text-body-lg mt-10 max-w-[40rem]">
+        We're looking for 3–5 engineering teams with a real, near-term disconnected-operations
+        problem. Design partners get early builds, direct access to the engineers and a say in the
+        roadmap.
+      </p>
+      <Button href={site.cta.href} class="mt-10">
+        {site.cta.label}
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

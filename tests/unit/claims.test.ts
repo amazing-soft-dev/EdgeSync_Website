@@ -77,4 +77,15 @@ describe('claims register (test list R6)', () => {
   it('rejects a status outside the allowed four', () => {
     expect(claimSchema.safeParse({ ...valid, status: 'Done' }).success).toBe(false);
   });
+
+  // Spec C3 shows Iron Bank as "Roadmap": a Planned claim that isn't scheduled yet.
+  it('allows the roadmap flag only on Planned claims', () => {
+    expect(claimSchema.safeParse({ ...valid, roadmap: true }).success).toBe(true);
+    expect(
+      claimSchema.safeParse({ ...valid, status: 'In development', roadmap: true }).success,
+    ).toBe(false);
+    expect(
+      claimSchema.safeParse({ ...valid, status: 'In development', roadmap: false }).success,
+    ).toBe(true);
+  });
 });
