@@ -41,27 +41,9 @@ const items: Item[] = [
     ],
   },
   {
-    q: 'Do I need to run any extra infrastructure?',
-    a: [
-      'No. The EdgeSync agent is a single process next to your app, and the hub runs beside your PostgreSQL. Relays are optional.',
-    ],
-  },
-  {
-    q: 'Do you guarantee exactly-once delivery?',
-    a: [
-      'No one honestly can across unreliable networks. EdgeSync guarantees at-least-once delivery with idempotent apply, so a duplicate never produces a second effect. We document exactly which failure scenarios are covered.',
-    ],
-  },
-  {
     q: 'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
     a: [
       "No. EdgeSync is pre-release. It's designed to deploy inside your accredited boundary and to help you meet NIST SP 800-171 controls. We'll publish our security posture as we earn it.",
-    ],
-  },
-  {
-    q: 'Can I send you our requirements?',
-    a: [
-      "Yes, but not through the web form. Don't submit classified information, CUI or export-controlled data there. We'll set up an appropriate channel on a call.",
     ],
   },
 ];

@@ -5,14 +5,11 @@ const QUESTIONS = [
   'Is it open source?',
   'Does it need a cloud connection?',
   'How is EdgeSync different from a message broker such as Kafka or MQTT?',
-  'Do I need to run any extra infrastructure?',
-  'Do you guarantee exactly-once delivery?',
   'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
-  'Can I send you our requirements?',
 ];
 
 test.describe('FAQ (spec B10)', () => {
-  test('lists the eight B10 questions in order, all closed once the script runs', async ({
+  test('lists the five kept B10 questions in order, all closed once the script runs', async ({
     page,
   }) => {
     await page.goto('/');
@@ -59,13 +56,9 @@ test.describe('FAQ (spec B10)', () => {
     await expect(
       page.locator('#faq-a-1').getByRole('link', { name: 'status table' }),
     ).toHaveAttribute('href', '#status');
-    await page.locator('#faq-q-6').click();
-    await expect(page.locator('#faq-a-6')).toHaveText(
-      'No one honestly can across unreliable networks. EdgeSync guarantees at-least-once delivery with idempotent apply, so a duplicate never produces a second effect. We document exactly which failure scenarios are covered.',
-    );
-    await page.locator('#faq-q-8').click();
-    await expect(page.locator('#faq-a-8')).toHaveText(
-      "Yes, but not through the web form. Don't submit classified information, CUI or export-controlled data there. We'll set up an appropriate channel on a call.",
+    await page.locator('#faq-q-5').click();
+    await expect(page.locator('#faq-a-5')).toHaveText(
+      "No. EdgeSync is pre-release. It's designed to deploy inside your accredited boundary and to help you meet NIST SP 800-171 controls. We'll publish our security posture as we earn it.",
     );
   });
 

@@ -40,25 +40,18 @@ test.describe('status table and design partner program (spec B7, B8)', () => {
       expect(['Planned', 'In development', 'Tested', 'Released']).toContain(s);
   });
 
-  test('describes the program word for word and links to the application', async ({ page }) => {
+  test('teases the program and links to the application', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#design-partners');
     await expect(section.locator('h2')).toHaveText('Help shape EdgeSync and get it first.');
     await expect(section).toContainText(
       "We're looking for 3–5 engineering teams with a real, near-term disconnected-operations problem.",
     );
-    await expect(section.locator('h3')).toHaveText(['What you get', 'What we ask', 'Length']);
-    await expect(section.locator('ul').first().locator('li')).toHaveText([
-      'early builds and direct access to the engineers;',
-      'a real say in the roadmap and the conflict-policy model;',
-      'design-partner pricing locked in for your first commercial term.',
-    ]);
-    await expect(section.locator('ul').nth(1).locator('li')).toHaveText([
-      'a 30-minute call every two weeks;',
-      'running a build against a representative, non-sensitive dataset;',
-      'honest feedback, and a go/no-go decision at the end.',
-    ]);
-    await expect(section).toContainText('about 6 months');
+    // The full terms moved to /design-partners (design review); the home page keeps a teaser.
+    await expect(section.locator('h3')).toHaveCount(0);
+    await expect(section).toContainText(
+      'About 6 months of early builds and direct access to the engineers, ending in a go/no-go decision.',
+    );
     await expect(section.getByRole('link', { name: 'Apply as a design partner' })).toHaveAttribute(
       'href',
       '/design-partners',

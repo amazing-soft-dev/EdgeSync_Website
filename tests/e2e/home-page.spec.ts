@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('home page as a whole (test list R4, R10, R12, R13)', () => {
   // T19 (B9 Founders is left out until there are verifiable facts)
-  test('orders its sections B1 to B11', async ({ page }) => {
+  test('orders its sections B1 to B11, without B5 (cut by the design review)', async ({ page }) => {
     await page.goto('/');
     const ids = await page.locator('main > section').evaluateAll((els) => els.map((el) => el.id));
     expect(ids).toEqual([
@@ -10,7 +10,6 @@ test.describe('home page as a whole (test list R4, R10, R12, R13)', () => {
       'problem',
       'how-it-works',
       'capabilities',
-      'why',
       'use-cases',
       'status',
       'design-partners',

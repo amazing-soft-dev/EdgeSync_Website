@@ -11,7 +11,7 @@
 - R1: Only the MVP routes in A2 exist. Phase-2 pages (/pricing, /customers, /compare, /changelog, /status, /trust, /careers, /community) are not built.
 - R2: The header shows, in order: EdgeSync · How it works · Defense · Industrial · Docs · Blog · GitHub icon · [Apply as a design partner] (A3).
 - R3: The footer has the Product / Solutions / Company / Legal groups, the tagline and the disclaimer, word for word (A3). Identifiers appear only once they are registered.
-- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts.
+- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts. After the 2026-12-07 design review, B5 (Why EdgeSync) is cut, B3 keeps three condensed steps, B8 is a teaser that links to /design-partners, and B10 keeps five questions.
 - R5: The hero shows the B1 eyebrow, headline, subhead, two CTAs and the small text word for word. The primary CTA goes to /design-partners and the secondary to /how-it-works.
 - R6: Public copy makes no unsupported claim: no "trusted by", fake logos, invented metrics, certification badges, or ATO/IL/FedRAMP/CMMC/FIPS-validated/Iron Bank claims. Statuses use only Planned → In development → Tested → Released (A1, B7, G1).
 - R7: Public copy never names third-party or open-source components, forks or internal architecture choices (v0.4 rule).
@@ -55,7 +55,7 @@
 | T16 | R3 | any page | read the footer tagline | "EdgeSync: offline-first sync for applications that can't count on the network." | example | component | low | todo |
 | T17 | R3 | config `identifiers` is empty | render the footer | no UEI, CAGE, NAICS or capability-statement text appears | decision-table | component | medium | todo |
 | T18 | R3 | config `identifiers` = {uei:"ABC123DEF456"} | render the footer | "UEI ABC123DEF456" appears, and CAGE/NAICS are absent | decision-table | component | low | todo |
-| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","why","use-cases","status","design-partners","faq","cta"] | example | e2e | high | todo |
+| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","use-cases","status","design-partners","faq","cta"] | example | e2e | high | todo |
 | T20 | R4 | `founders` content collection is empty | build home | no Founders section and no "[true, specific experience]" placeholder text in the HTML | decision-table | integration | high | todo |
 | T21 | R4 | `founders` has 1 entry with name, role, bio and a link | build home | a Founders section appears between Design partners and FAQ with that one person | decision-table | integration | medium | todo |
 | T22 | R5 | home page | read the hero eyebrow and h1 | eyebrow "Offline-first sync engine · Air-gap ready", h1 "Keep data moving when networks don't." | example | e2e | high | todo |

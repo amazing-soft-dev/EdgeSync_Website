@@ -2,31 +2,22 @@
 import SectionHeading from '../SectionHeading.astro';
 import CodeCard from '../CodeCard.astro';
 
-/** Spec B3. The code sample is the B1 snippet. */
+/**
+ * Spec B3, condensed to three steps by the design review; the full lifecycle is on
+ * /how-it-works. The code sample is the B1 snippet.
+ */
 const steps = [
   [
     'Write locally.',
     'Your app commits its change and an EdgeSync event in the same SQLite transaction. Either both are saved or neither is.',
   ],
   [
-    'Hold durably.',
-    'Events stay on disk, ordered and prioritized, for as long as the link is down.',
+    'Sync when a link appears.',
+    "Events wait on disk, then go highest priority first, compressed and resumable. The receiver checks each node's identity, authorization and payload, and discards duplicates.",
   ],
   [
-    'Sync when possible.',
-    'When a link appears, the agent pushes and pulls changes. The highest-priority changes go first, compressed and resumable.',
-  ],
-  [
-    'Verify everything.',
-    "The receiver checks the node's identity, its authorization for that dataset, payload integrity and schema version. Duplicates are discarded safely.",
-  ],
-  [
-    'Reconcile explicitly.',
-    'Concurrent changes are detected and handled by the policy you declared for that data type: merge the fields, apply a domain rule, or send it to review.',
-  ],
-  [
-    'Audit and resume.',
-    'Every apply, rejection and resolution is recorded. An interrupted transfer resumes from the last checkpoint instead of starting over.',
+    'Reconcile and audit.',
+    'Concurrent changes follow the policy you declared for that data type, or go to review. Every apply, rejection and resolution is recorded.',
   ],
 ];
 
@@ -43,7 +34,7 @@ tx.Commit() // durable locally — syncs when a link is available
     <SectionHeading
       eyebrow="How it works"
       id="how-heading"
-      title="From local write to verified sync in six steps."
+      title="From local write to verified sync in three steps."
     />
 
     <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1.2fr_1fr] lg:gap-16">

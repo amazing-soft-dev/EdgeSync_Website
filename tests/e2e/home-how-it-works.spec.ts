@@ -1,25 +1,22 @@
 import { expect, test } from '@playwright/test';
 
 test.describe('how it works section (spec B3)', () => {
-  test('shows the six steps in order, word for word', async ({ page }) => {
+  test('shows the three condensed steps in order, word for word', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#how-it-works');
     await expect(section.getByRole('heading', { level: 2 })).toHaveText(
-      'From local write to verified sync in six steps.',
+      'From local write to verified sync in three steps.',
     );
     await expect(section.locator('ol > li h3')).toHaveText([
       'Write locally.',
-      'Hold durably.',
-      'Sync when possible.',
-      'Verify everything.',
-      'Reconcile explicitly.',
-      'Audit and resume.',
+      'Sync when a link appears.',
+      'Reconcile and audit.',
     ]);
     await expect(section.locator('ol > li p').first()).toHaveText(
       'Your app commits its change and an EdgeSync event in the same SQLite transaction. Either both are saved or neither is.',
     );
     await expect(section.locator('ol > li p').last()).toHaveText(
-      'Every apply, rejection and resolution is recorded. An interrupted transfer resumes from the last checkpoint instead of starting over.',
+      'Concurrent changes follow the policy you declared for that data type, or go to review. Every apply, rejection and resolution is recorded.',
     );
   });
 
