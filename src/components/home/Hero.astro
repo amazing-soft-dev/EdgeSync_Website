@@ -1,5 +1,6 @@
 ---
 import Button from '../Button.astro';
+import BgPhoto from '../BgPhoto.astro';
 import HeroSlider, { type Slide } from './HeroSlider';
 import { site } from '../../config/site';
 
@@ -20,7 +21,12 @@ const slides: Slide[] = [
 ];
 ---
 
-<section id="hero" aria-labelledby="hero-heading" class="band-dark">
+<section
+  id="hero"
+  aria-labelledby="hero-heading"
+  class="band-dark relative isolate overflow-hidden"
+>
+  <BgPhoto name="hero" position="62% 55%" eager />
   <HeroSlider client:load slides={slides}>
     <p class="eyebrow muted">Offline-first sync engine · Air-gap ready</p>
     <h1 id="hero-heading" class="text-h1 mt-6 max-w-[34rem] md:text-[3.5rem]">

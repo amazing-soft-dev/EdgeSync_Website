@@ -14,8 +14,10 @@
 
 - Northridge-derived system: warm neutral dark/light bands, square corners, no shadows, serif
   display (Hedvig Letters Serif) over a geometric sans (TASA Orbiter), one accent (signal amber).
-- Imagery is real diagrams and UI or terminal captures drawn in-house. No stock photos, soldiers,
-  camouflage or globe-with-lines clichés (spec Part E).
+- Imagery: in-house diagrams and terminal captures, plus licensed dark photos (Navy ships, maritime,
+  industrial) behind the dark bands, under a dark overlay (owner, 2026-12-07; supersedes spec Part E's
+  no-stock rule). Still no soldiers, camouflage, government imagery (DVIDS, navy.mil) or
+  globe-with-lines clichés. Sources and licences: `docs/photo-credits.md`.
 - Every capability shows a status label from the claims register (`src/content/claims.yml`).
 - Motion is quiet and respects `prefers-reduced-motion`; pages must work with JavaScript off.
 

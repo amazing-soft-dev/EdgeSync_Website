@@ -1,6 +1,7 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import Button from '../Button.astro';
+import BgPhoto from '../BgPhoto.astro';
 import { site } from '../../config/site';
 
 /**
@@ -9,7 +10,12 @@ import { site } from '../../config/site';
  */
 ---
 
-<section id="design-partners" aria-labelledby="partners-heading" class="band-dark section-pad">
+<section
+  id="design-partners"
+  aria-labelledby="partners-heading"
+  class="band-dark section-pad relative isolate overflow-hidden"
+>
+  <BgPhoto name="partners" position="center 35%" shade="medium" />
   <div class="container-page">
     <SectionHeading
       eyebrow="Design partner program"

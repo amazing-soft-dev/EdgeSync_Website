@@ -1,23 +1,25 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
-import UseCaseArt from './UseCaseArt.astro';
 
-/** Spec B6. */
+/** Spec B6. Each card opens with a dark photo of its environment (sources: docs/photo-credits.md). */
 const cases = [
   {
-    kind: 'defense',
+    photo: 'defense',
+    alt: 'An aircraft carrier across a bay at sunset',
     title: 'Defense software integrators.',
     body: 'C2, logistics and maintenance apps that keep working through DDIL.',
     href: '/defense',
   },
   {
-    kind: 'industrial',
+    photo: 'industrial',
+    alt: 'Wind turbines against a dusk sky',
     title: 'Industrial and energy.',
     body: 'Work orders, readings and inspections at sites with weak WAN links.',
     href: '/industrial',
   },
   {
-    kind: 'maritime',
+    photo: 'maritime',
+    alt: 'Cargo ships anchored at sea at night',
     title: 'Maritime and transportation.',
     body: 'Vessels keep records local and reconcile in port or over SATCOM.',
   },
@@ -38,7 +40,18 @@ const cases = [
     >
       {cases.map((c) => (
         <li class="hover-card group relative flex flex-col overflow-hidden border border-(--hairline) bg-(--surface)">
-          <UseCaseArt kind={c.kind} />
+          <div class="bg-ink-900 relative aspect-[16/10] overflow-hidden">
+            <img
+              src={`/images/photos/${c.photo}-960.webp`}
+              alt={c.alt}
+              width="960"
+              height="600"
+              loading="lazy"
+              decoding="async"
+              class="size-full object-cover opacity-80"
+            />
+            <div class="absolute inset-0 bg-gradient-to-t from-ink-900/70 to-transparent"></div>
+          </div>
           <div class="flex flex-1 flex-col p-6 md:p-7">
             <h3 class="text-h5 font-sans font-medium">
               {'href' in c ? (

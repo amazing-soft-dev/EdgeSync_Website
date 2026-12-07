@@ -34,6 +34,7 @@
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
 - R25: Interactive elements give hover and focus feedback, and sections reveal on scroll only when JavaScript runs and motion is allowed; with either off, everything is visible (design review 2026-12-07).
 - R26: The home code sample sits in a macOS-style terminal window (owner, 2026-12-07).
+- R27: Dark bands carry a licensed Navy, maritime or industrial photo under a dark overlay; decorative photos are hidden from assistive tech and card photos have alt text (owner, 2026-12-07).
 
 ## Cases
 
@@ -171,11 +172,14 @@
 | T130 | R25, R12 | home with JavaScript off | load the page | no element has a reveal state | decision-table | e2e | high | todo |
 | T131 | R25 | home capability row 3 | hover it | its amber rule and tint are drawn (::before opacity 1) | example | e2e | low | todo |
 | T132 | R26 | home how-it-works section | read the code window | three window dots and the title "inventory.go" | example | e2e | low | todo |
+| T133 | R27 | home, inner pages with a photo hero | load each page | the hero band has a loaded photo (natural width > 0) inside an aria-hidden wrapper | example | e2e | medium | todo |
+| T134 | R27 | home use-case cards | read each card | each card opens with a loaded photo that has non-empty alt text | example | e2e | low | todo |
+| T135 | R27 | every photo hero at 1440×900 and 390×844 | hide the text, then sample the background behind the lede | white text on the brightest sampled pixel (95th percentile) is at least 4.5:1 | boundary | e2e | high | todo |
 
 ## Coverage
 
 - Endpoint rate limit (R24): both sides of the 5-per-10-minutes limit (T122, T123); 4 of 4 failure partitions (invalid body, unconfigured, upstream error, wrong method).
-- Rules: 24 of 24 have at least one case, and each has a refusal or failure case where one exists (R6, R7, R8, R9, R18, R19, R20 have explicit failures).
+- Rules: 27 of 27 have at least one case, and each has a refusal or failure case where one exists (R6, R7, R8, R9, R18, R19, R20 have explicit failures).
 - Form (R8): 5 of 5 partitions (empty, invalid email, valid, over-length, bot), 6 of 6 boundaries (0/500/501 chars, whitespace name, 809/810 is layout), 4 of 4 submit transitions (idle → sending → success | error, plus double submit).
 - Breakpoints (R12): both sides of 810 and 1200, plus 320 as the minimum.
 - Hero carousel (R13): 5 of 5 transitions (auto-advance, wrap, pause, focus-pause, manual select), plus reduced motion and no-JS.
