@@ -2,6 +2,7 @@
 import '../styles/global.css';
 import Seo from '../components/Seo.astro';
 import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
 
 interface Props {
   title: string;
@@ -10,9 +11,11 @@ interface Props {
   noindex?: boolean;
   /** 'dark' when the page opens on a dark hero the header overlays; 'light' otherwise. */
   headerTheme?: 'dark' | 'light';
+  /** Show the footer's closing call-to-action band. Pages with their own final CTA turn it off. */
+  footerCta?: boolean;
 }
 
-const { headerTheme = 'dark', ...props } = Astro.props;
+const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
 ---
 
 <!doctype html>
@@ -34,6 +37,6 @@ const { headerTheme = 'dark', ...props } = Astro.props;
     <main id="main" tabindex="-1" class:list={['outline-none', headerTheme === 'light' && 'pt-20']}>
       <slot />
     </main>
-    <slot name="footer" />
+    <Footer showCta={footerCta} />
   </body>
 </html>

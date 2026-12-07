@@ -1,0 +1,117 @@
+---
+import { site } from '../config/site';
+import { footerGroups, footerIdentifiers, isExternal } from '../lib/site';
+
+interface Props {
+  /** The closing call-to-action band (spec B11). The home page has its own, so it turns this off. */
+  showCta?: boolean;
+}
+
+const { showCta = true } = Astro.props;
+const groups = footerGroups(site);
+const identifiers = footerIdentifiers(site);
+const capabilityStatement = site.identifiers.capabilityStatementUrl;
+const year = new Date().getFullYear();
+---
+
+<footer class="band-dark" aria-labelledby="footer-heading">
+  <h2 id="footer-heading" class="sr-only">
+    Site footer
+  </h2>
+
+  {showCta && (
+    <section aria-labelledby="footer-cta-heading" class="border-b border-(--hairline)">
+      <div class="container-page flex flex-col gap-8 py-16 md:flex-row md:items-end md:justify-between md:py-20">
+        <div class="max-w-xl">
+          <h2 id="footer-cta-heading" class="text-h4">
+            Have a disconnected-operations problem?
+          </h2>
+          <p class="text-body-lg muted mt-4">
+            Tell us about it. We'll reply within two business days.
+          </p>
+        </div>
+        <div class="flex flex-col items-start gap-4 md:items-end">
+          <a
+            href={site.cta.href}
+            class="text-ui bg-paper-50 text-ink-850 inline-flex h-12 items-center px-5 font-medium"
+          >
+            {site.cta.label}
+          </a>
+          {site.bookingUrl && (
+            <a href={site.bookingUrl} class="prose-link text-ui">
+              or Book a 30-minute technical call →
+            </a>
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <div class="container-page grid gap-12 pt-16 pb-10 md:grid-cols-[1fr_2fr] md:pt-20">
+    <div class="flex flex-col gap-4">
+      <a
+        href="/"
+        aria-label="EdgeSync home"
+        class="flex min-h-11 w-fit items-center text-[1.0625rem] font-medium tracking-[0.18em] uppercase"
+      >
+        EdgeSync
+      </a>
+      <p data-testid="footer-tagline" class="text-body muted max-w-xs">
+        {site.tagline}
+      </p>
+    </div>
+
+    <nav aria-label="Footer">
+      <ul class="grid grid-cols-2 gap-y-10 md:grid-cols-4">
+        {groups.map((group) => (
+          <li class="border-l border-(--hairline) pl-5">
+            <h3 class="eyebrow text-stone-300">{group.heading}</h3>
+            <ul class="mt-4 flex flex-col">
+              {group.links.map((link) => (
+                <li>
+                  <a
+                    href={link.href}
+                    {...(isExternal(link.href)
+                      ? { target: '_blank', rel: 'noopener noreferrer' }
+                      : {})}
+                    class="text-body inline-flex min-h-9 items-center opacity-90 transition-opacity hover:opacity-100 hover:underline"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="container-page flex flex-col gap-6 border-t border-(--hairline) pt-8 pb-10">
+    {(identifiers.length > 0 || capabilityStatement) && (
+      <p data-testid="footer-identifiers" class="text-ui muted flex flex-wrap gap-x-6 gap-y-2">
+        {identifiers.map((line) => (
+          <span>{line}</span>
+        ))}
+        {capabilityStatement && (
+          <a href={capabilityStatement} class="prose-link">
+            Capability statement (PDF)
+          </a>
+        )}
+      </p>
+    )}
+    <p data-testid="footer-disclaimer" class="text-ui muted max-w-3xl">
+      {site.disclaimer}
+    </p>
+    <p class="text-ui muted">
+      © {year} {site.name}
+    </p>
+  </div>
+
+  <p
+    aria-hidden="true"
+    class="font-display container-page pb-6 text-[clamp(4.5rem,18vw,16rem)] leading-none tracking-[-0.04em] text-paper-50/90 select-none"
+  >
+    EdgeSync
+  </p>
+</footer>
