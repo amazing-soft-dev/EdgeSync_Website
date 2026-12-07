@@ -11,3 +11,5 @@ CHANGELOG.md
 .release-please-manifest.json
 .github
 release-please-config.json
+test-results
+playwright-report

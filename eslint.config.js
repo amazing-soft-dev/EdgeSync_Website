@@ -13,6 +13,8 @@ export default [
       'edgesync_document_pack_docs/',
       '.claude/',
       'docs/audit/',
+      'test-results/',
+      'playwright-report/',
     ],
   },
   js.configs.recommended,

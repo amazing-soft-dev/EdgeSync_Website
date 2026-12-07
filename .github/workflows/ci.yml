@@ -79,6 +79,9 @@ jobs:
       - run: npm run build
       - name: Assert the static site was built
         run: test -f dist/client/index.html
+      - run: npx playwright install --with-deps chromium
+      - name: End-to-end and accessibility tests against the build
+        run: npx playwright test
 
   ci-passed:
     name: CI passed
