@@ -8,10 +8,12 @@ import { loadClaims } from '../lib/register';
  */
 interface Props {
   items: { id: string; body: string }[];
+  /** Title and status on one line, copy underneath: for lists set in half-width columns. */
+  compact?: boolean;
   class?: string;
 }
 
-const { items, class: className } = Astro.props;
+const { items, compact = false, class: className } = Astro.props;
 const claims = await loadClaims(items.map((item) => item.id));
 ---
 
@@ -19,14 +21,21 @@ const claims = await loadClaims(items.map((item) => item.id));
   {items.map((item, i) => (
     <li
       data-claim={item.id}
-      class="grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10"
+      class:list={[
+        'claim-row grid gap-3 border-t border-(--hairline) py-6',
+        compact
+          ? 'grid-cols-[1fr_auto] items-baseline gap-x-6'
+          : 'md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10',
+      ]}
     >
       <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
-      <p class="text-body-lg muted max-w-[38rem]">{item.body}</p>
+      <p class:list={['text-body-lg muted max-w-[38rem]', compact && 'col-span-2 row-start-2']}>
+        {item.body}
+      </p>
       <StatusLabel
         status={claims[i].status}
         roadmap={claims[i].roadmap}
-        class="justify-self-start md:justify-self-end"
+        class:list={[compact ? 'justify-self-end' : 'justify-self-start md:justify-self-end']}
       />
     </li>
   ))}

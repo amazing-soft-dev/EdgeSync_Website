@@ -17,12 +17,6 @@ const stack = [
   { label: 'Networks and radios', note: 'MANET, SATCOM, LTE, LAN' },
 ];
 
-const is = [
-  'A sync and reconciliation layer between your application, its local store and the systems it reports to.',
-  'One process next to your app at the edge, and a hub beside your PostgreSQL.',
-  'Deployed and run inside your security boundary, by your team.',
-];
-
 const isNot = [
   'Not a cross-domain solution (CDS). It never creates a path between enclaves, never bypasses a cross-domain guard, and never assigns or raises classification markings.',
   "Not an orchestrator. It doesn't schedule workloads, containers or GPUs.",
@@ -140,15 +134,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
           </figcaption>
         </figure>
 
-        <div class="grid min-w-0 gap-12 sm:grid-cols-2 lg:gap-10">
-          <div>
-            <h3 class="text-h5 font-sans font-medium">EdgeSync is</h3>
-            <ul class="dash-list mt-5 grid gap-4">
-              {is.map((text) => (
-                <li class="text-body-lg flex gap-3">{text}</li>
-              ))}
-            </ul>
-          </div>
+        <div class="min-w-0">
           <div data-testid="fit-not">
             <h3 class="text-h5 font-sans font-medium">EdgeSync is not</h3>
             <ul class="dash-list mt-5 grid gap-4">
@@ -162,40 +148,33 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
     </div>
   </section>
 
-  <section id="deployment" aria-labelledby="deployment-heading" class="band-grey section-pad">
+  <section id="boundary" aria-labelledby="boundary-heading" class="band-dark section-pad">
     <div class="container-page">
       <SectionHeading
-        eyebrow="Deployment"
-        id="deployment-heading"
-        title="Runs inside your boundary."
+        eyebrow="Deployment and security"
+        id="boundary-heading"
+        title="Runs inside your boundary, with honest statuses."
       />
       <p class="text-body-lg mt-10 max-w-[44rem]">
-        No phone-home and no SaaS dependency, by design. Everything EdgeSync needs to install, run,
-        update and manage ships with it and runs on infrastructure you control.
+        No phone-home and no SaaS dependency. Until a label says Released, treat it as a plan, not a
+        feature.
       </p>
-      <ClaimRows items={deployment} class="mt-14 md:mt-20" />
-    </div>
-  </section>
-
-  <section id="security-posture" aria-labelledby="posture-heading" class="band-dark section-pad">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Security posture"
-        id="posture-heading"
-        title="Security posture, with honest statuses."
-      />
-      <p class="text-body-lg mt-10 max-w-[44rem]">
-        We'll publish our security posture as we earn it. Until a label says Released, treat it as a
-        plan, not a feature.
-      </p>
-      <ClaimRows items={posture} class="mt-14 md:mt-20" />
+      <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-2 lg:gap-16">
+        <div id="deployment">
+          <p class="eyebrow muted">Deployment</p>
+          <ClaimRows items={deployment} compact class="mt-4" />
+        </div>
+        <div id="security-posture">
+          <p class="eyebrow muted">Security posture</p>
+          <ClaimRows items={posture} compact class="mt-4" />
+        </div>
+      </div>
       <p data-testid="nist-line" class="text-statement font-display mt-16 max-w-[46rem] md:mt-20">
         Designed to help customers meet NIST SP 800-171 controls: audit, access control and FIPS
         crypto.
       </p>
       <p class="text-ui muted mt-4 max-w-[46rem]">
-        A library doesn't make an organization compliant on its own. EdgeSync is meant to support
-        the controls your accreditation already requires.
+        A library doesn't make an organization compliant on its own.
       </p>
     </div>
   </section>

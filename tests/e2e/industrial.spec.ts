@@ -6,14 +6,13 @@ test.describe('industrial page (spec C4)', () => {
   });
 
   // T102
-  test('has the problem, example workflows, integration and deployment sections', async ({
+  test('has the problem, example workflows, and integration and deployment sections', async ({
     page,
   }) => {
     await expect(page.locator('main section[id] h2')).toHaveText([
       "The problem: sites that can't count on the WAN.",
       'Example workflows that keep running offline.',
-      'Integration: beside your MES, historians and MQTT brokers.',
-      'Deployment: on-prem, at the edge gateway, on ARM64.',
+      'Beside your MES, historians and brokers, on your own hardware.',
       "Have a site that can't count on the WAN?",
     ]);
     await expect(page.locator('#workflows h3')).toHaveText([

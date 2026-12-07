@@ -141,27 +141,24 @@ const deployment = [
   <section id="integration" aria-labelledby="integration-heading" class="band-light section-pad">
     <div class="container-page">
       <SectionHeading
-        eyebrow="Integration"
+        eyebrow="Integration and deployment"
         id="integration-heading"
-        title="Integration: beside your MES, historians and MQTT brokers."
+        title="Beside your MES, historians and brokers, on your own hardware."
       />
       <p class="text-body-lg mt-10 max-w-[44rem]">
-        EdgeSync doesn't replace them. Brokers move messages and historians store time series;
-        EdgeSync syncs your application's relational data, with conflict handling and an audit
-        trail, and sits alongside both.
+        EdgeSync doesn't replace them: it syncs your application's relational data, with conflict
+        handling and an audit trail, and runs on-prem with no vendor cloud.
       </p>
-      <ClaimRows items={integration} class="mt-14 md:mt-20" />
-    </div>
-  </section>
-
-  <section id="deployment" aria-labelledby="deployment-heading" class="band-grey section-pad">
-    <div class="container-page">
-      <SectionHeading
-        eyebrow="Deployment"
-        id="deployment-heading"
-        title="Deployment: on-prem, at the edge gateway, on ARM64."
-      />
-      <ClaimRows items={deployment} class="mt-14 md:mt-20" />
+      <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-2 lg:gap-16">
+        <div>
+          <p class="eyebrow muted">Integration</p>
+          <ClaimRows items={integration} compact class="mt-4" />
+        </div>
+        <div id="deployment">
+          <p class="eyebrow muted">Deployment</p>
+          <ClaimRows items={deployment} compact class="mt-4" />
+        </div>
+      </div>
     </div>
   </section>
 

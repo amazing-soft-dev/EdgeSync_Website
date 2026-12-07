@@ -15,8 +15,7 @@ test.describe('defense page (spec C3)', () => {
     );
     await expect(page.locator('main section[id] h2')).toHaveText([
       "Where EdgeSync fits in your stack, and where it doesn't.",
-      'Runs inside your boundary.',
-      'Security posture, with honest statuses.',
+      'Runs inside your boundary, with honest statuses.',
       'How to work with us.',
     ]);
   });
