@@ -1,0 +1,19 @@
+---
+/** Northridge eyebrow + title block: an eyebrow over a 1px hairline, then the h2. */
+interface Props {
+  eyebrow: string;
+  title: string;
+  /** id for the h2, so the section can be aria-labelledby it. */
+  id: string;
+  class?: string;
+}
+
+const { eyebrow, title, id, class: className } = Astro.props;
+---
+
+<div class:list={['border-t border-(--hairline) pt-5', className]}>
+  <p class="eyebrow muted">{eyebrow}</p>
+  <h2 id={id} class="text-h2 mt-8 max-w-[52rem] md:mt-10">
+    {title}
+  </h2>
+</div>

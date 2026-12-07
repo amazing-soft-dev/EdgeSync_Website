@@ -1,0 +1,113 @@
+# Claims register (spec G1). Every capability the public site shows needs a row here.
+# Allowed statuses, in order: Planned, In development, Tested, Released.
+# Only release notes move a status, one stage at a time. Tested and Released need evidence.
+# Review monthly and before every proposal.
+
+# B7: what exists today (shown on the home page status table, in this order)
+- id: protocol-spec
+  claim: Protocol & consistency-model spec
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: transport-relays
+  claim: Store-and-forward transport and relays
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: two-node-prototype
+  claim: Two-node prototype (outbox, checkpoints, dedupe)
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: simulation-harness
+  claim: Deterministic simulation & DDIL fault harness
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: conflict-policies
+  claim: Conflict policies + review queue
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: identity-authorization
+  claim: mTLS identity, authorization, signed envelopes
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: airgapped-control-plane
+  claim: Air-gapped control plane
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: supply-chain
+  claim: FIPS build, SBOM, signed releases
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+
+# B4: capabilities (home page). Status follows the closest B7 row.
+- id: cap-local-first
+  claim: Local-first by default
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-outbox-inbox
+  claim: Durable outbox and inbox
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-conflict-policies
+  claim: Declared conflict policies
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-priority-transfer
+  claim: Priority-aware transfer
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-relays
+  claim: Store-and-forward relays
+  pages: [/]
+  status: In development
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-security
+  claim: Security in the design
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06
+- id: cap-operable-offline
+  claim: Operable offline
+  pages: [/]
+  status: Planned
+  evidence: null
+  owner: Engineering
+  review: 2027-01-06

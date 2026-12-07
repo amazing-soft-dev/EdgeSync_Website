@@ -1,0 +1,43 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import WordReveal from '../WordReveal.astro';
+
+/** Spec B2. */
+const failures = [
+  ['The app stops', "when it can't reach the central service."],
+  ['Changes vanish', 'when a node restarts mid-transfer.'],
+  ['Retries duplicate', 'orders, work items and inventory counts.'],
+  ['Concurrent edits overwrite each other,', 'and nobody can tell which one won or why.'],
+  // A no-break space keeps "64 kbps" on one line.
+  ['Bulk transfers starve', 'mission traffic on a 64 kbps link.'],
+];
+---
+
+<section id="problem" aria-labelledby="problem-heading" class="band-light section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="The problem"
+      id="problem-heading"
+      title="Your app works at the hub. The mission happens at the edge."
+    />
+
+    <div class="mt-14 grid gap-10 md:mt-20 md:grid-cols-[1fr_1.25fr] md:gap-16">
+      <p class="text-body-lg max-w-[28rem]">
+        Ships, vehicles, forward sites, substations and plants lose connectivity for minutes or days
+        at a time. Teams that build sync themselves keep running into the same failures:
+      </p>
+      <ul class="border-b border-(--hairline)">
+        {failures.map(([lead, rest]) => (
+          <li class="text-body-lg border-t border-(--hairline) py-4">
+            <strong class="font-medium">{lead}</strong> {rest}
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <WordReveal
+      class="mt-20 max-w-[58rem] md:mt-28"
+      text="A message broker moves bytes. It doesn't reconcile data. EdgeSync is built for that missing layer."
+    />
+  </div>
+</section>

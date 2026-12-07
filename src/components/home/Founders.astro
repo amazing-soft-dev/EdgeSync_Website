@@ -1,0 +1,37 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import { founders, foundersHeading } from '../../config/founders';
+import { visibleFounders } from '../../lib/founders';
+
+/** Spec B9. Renders nothing until there is at least one verifiable founder entry. */
+const people = visibleFounders(founders);
+---
+
+{people.length > 0 && (
+  <section id="founders" aria-labelledby="founders-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Founders"
+        id="founders-heading"
+        title={foundersHeading ?? 'Founders'}
+      />
+      <ul class="mt-14 grid gap-10 md:mt-20 md:grid-cols-2 lg:grid-cols-3">
+        {people.map((person) => (
+          <li class="border-t border-(--hairline) pt-6">
+            <h3 class="text-h5 font-sans font-medium">{person.name}</h3>
+            <p class="text-ui muted mt-1">{person.role}</p>
+            <p class="text-body-lg mt-4">{person.bio}</p>
+            <a
+              href={person.link}
+              rel="noopener noreferrer"
+              target="_blank"
+              class="prose-link text-ui mt-4 inline-block"
+            >
+              Profile<span class="sr-only"> of {person.name} (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+)}
