@@ -1,0 +1,31 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+import { site } from '../config/site';
+
+/** Where a form posted without JavaScript lands when the submission didn't go through. */
+---
+
+<BaseLayout
+  title="Couldn't send | EdgeSync"
+  description="Your message didn't reach EdgeSync."
+  headerTheme="light"
+  footerCta={false}
+  noindex
+>
+  <section class="band-light flex min-h-[70svh] items-center">
+    <div class="container-page flex flex-col items-center py-24 text-center">
+      <h1 class="text-h2">Couldn't send. Please try again or email us.</h1>
+      <p class="text-body-lg muted mt-6 max-w-md">
+        Go back to keep what you typed, or write to us at{' '}
+        <span data-testid="fallback-email" class="font-medium text-(--on-surface)">
+          {site.contact.general}
+        </span>
+        .
+      </p>
+      <Button href="/" tone="dark" class="mt-10">
+        Back to home
+      </Button>
+    </div>
+  </section>
+</BaseLayout>
