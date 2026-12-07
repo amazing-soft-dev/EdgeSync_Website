@@ -1,0 +1,38 @@
+---
+import { buttonClass, type ButtonTone } from '../lib/button';
+import ButtonArrow from './ButtonArrow.astro';
+
+interface Props {
+  /** Resting color: 'light' for dark bands, 'dark' for light bands. */
+  tone?: ButtonTone;
+  /** Show the sliding arrow (default true). */
+  arrow?: boolean;
+  /** Renders a link when set, otherwise a button. */
+  href?: string;
+  type?: 'button' | 'submit' | 'reset';
+  disabled?: boolean;
+  class?: string;
+}
+
+const {
+  tone = 'light',
+  arrow = true,
+  href,
+  type = 'button',
+  disabled,
+  class: className,
+} = Astro.props;
+const classes = [buttonClass(tone), className];
+---
+
+{href ? (
+  <a href={href} class:list={classes}>
+    <slot />
+    {arrow && <ButtonArrow />}
+  </a>
+) : (
+  <button type={type} disabled={disabled} class:list={classes}>
+    <slot />
+    {arrow && <ButtonArrow />}
+  </button>
+)}

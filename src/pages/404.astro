@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Button from '../components/Button.astro';
+---
+
+<BaseLayout
+  title="Page not found | EdgeSync"
+  description="This page doesn't exist. Head back to the EdgeSync home page."
+  headerTheme="light"
+  noindex
+>
+  <section class="band-light flex min-h-[70svh] items-center">
+    <div class="container-page flex flex-col items-center py-24 text-center">
+      <h1>
+        <span class="font-display text-stat block">404</span>
+        <span class="text-h4 mt-4 block">This page doesn't exist.</span>
+      </h1>
+      <p class="text-body-lg muted mt-6 max-w-md">
+        It may have moved, or the address may be mistyped.
+      </p>
+      <Button href="/" tone="dark" class="mt-10">
+        Back to home
+      </Button>
+    </div>
+  </section>
+</BaseLayout>
