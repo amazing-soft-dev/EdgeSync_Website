@@ -1,0 +1,150 @@
+---
+/**
+ * Spec B10. Answers render open, so they read fine without JavaScript. The script turns each
+ * question into an independent toggle and closes the answers with hidden="until-found", so
+ * find-in-page still reveals a closed answer.
+ */
+interface Item {
+  q: string;
+  a: string[];
+  list?: string[];
+  statusLink?: boolean;
+}
+
+const items: Item[] = [
+  {
+    q: 'Is EdgeSync available today?',
+    a: ["Not yet. We're building the prototype with design partners. See the status table above."],
+    statusLink: true,
+  },
+  {
+    q: 'Is it open source?',
+    a: [
+      'We plan to release the core engine, wire protocol and SDKs under Apache-2.0. Enterprise features will be commercial: the control plane, review UI and hardened builds.',
+    ],
+  },
+  {
+    q: 'Does it need a cloud connection?',
+    a: ['No. Install, licensing, updates and management are designed to work fully air-gapped.'],
+  },
+  {
+    q: 'How is EdgeSync different from a message broker such as Kafka or MQTT?',
+    a: [
+      "Brokers move messages. They don't know about your database. EdgeSync syncs data, not just messages:",
+    ],
+    list: [
+      'transactional capture in SQLite;',
+      'idempotent apply into SQLite and PostgreSQL;',
+      'conflict detection with declared policies;',
+      'a review queue and audit trail;',
+      'priority scheduling for thin links.',
+    ],
+  },
+  {
+    q: 'Do I need to run any extra infrastructure?',
+    a: [
+      'No. The EdgeSync agent is a single process next to your app, and the hub runs beside your PostgreSQL. Relays are optional.',
+    ],
+  },
+  {
+    q: 'Do you guarantee exactly-once delivery?',
+    a: [
+      'No one honestly can across unreliable networks. EdgeSync guarantees at-least-once delivery with idempotent apply, so a duplicate never produces a second effect. We document exactly which failure scenarios are covered.',
+    ],
+  },
+  {
+    q: 'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
+    a: [
+      "No. EdgeSync is pre-release. It's designed to deploy inside your accredited boundary and to help you meet NIST SP 800-171 controls. We'll publish our security posture as we earn it.",
+    ],
+  },
+  {
+    q: 'Can I send you our requirements?',
+    a: [
+      "Yes, but not through the web form. Don't submit classified information, CUI or export-controlled data there. We'll set up an appropriate channel on a call.",
+    ],
+  },
+];
+---
+
+<section id="faq" aria-labelledby="faq-heading" class="band-light section-pad">
+  <div class="container-page grid gap-12 md:grid-cols-[1fr_1.8fr] md:gap-16">
+    <div class="border-t border-(--hairline) pt-5">
+      <p class="eyebrow muted">FAQ</p>
+      <h2 id="faq-heading" class="text-h2 mt-8 md:mt-10">
+        Frequently asked questions
+      </h2>
+    </div>
+
+    <div data-faq class="border-b border-(--hairline)">
+      {items.map((item, i) => (
+        <div data-faq-item class="border-t border-(--hairline)">
+          <h3 class="text-h6 font-sans font-medium">
+            <button
+              type="button"
+              id={`faq-q-${i + 1}`}
+              aria-expanded="true"
+              aria-controls={`faq-a-${i + 1}`}
+              class="group flex min-h-16 w-full items-center justify-between gap-6 py-5 text-left"
+            >
+              <span>{item.q}</span>
+              <span aria-hidden="true" class="relative size-4 shrink-0">
+                <span class="absolute top-1/2 left-0 h-px w-4 bg-current" />
+                <span class="absolute top-0 left-1/2 h-4 w-px bg-current transition-transform duration-300 group-aria-expanded:rotate-90 group-aria-expanded:opacity-0" />
+              </span>
+            </button>
+          </h3>
+          <div
+            id={`faq-a-${i + 1}`}
+            role="region"
+            aria-labelledby={`faq-q-${i + 1}`}
+            data-faq-panel
+            class="text-body-lg muted max-w-[44rem] pb-6"
+          >
+            {item.a.map((p) =>
+              item.statusLink ? (
+                <p>
+                  {p.replace('See the status table above.', '')}
+                  See the{' '}
+                  <a href="#status" class="prose-link">
+                    status table
+                  </a>{' '}
+                  above.
+                </p>
+              ) : (
+                <p>{p}</p>
+              ),
+            )}
+            {item.list && (
+              <ul class="dash-list mt-3 grid gap-1">
+                {item.list.map((li) => (
+                  <li class="flex gap-3">{li}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-faq]');
+  if (root) {
+    for (const item of root.querySelectorAll<HTMLElement>('[data-faq-item]')) {
+      const button = item.querySelector<HTMLButtonElement>('button[aria-controls]');
+      const panel = item.querySelector<HTMLElement>('[data-faq-panel]');
+      if (!button || !panel) continue;
+      const set = (open: boolean) => {
+        button.setAttribute('aria-expanded', String(open));
+        if (open) panel.removeAttribute('hidden');
+        else panel.setAttribute('hidden', 'until-found');
+      };
+      set(false);
+      button.addEventListener('click', () => set(button.getAttribute('aria-expanded') !== 'true'));
+      panel.addEventListener('beforematch', () => set(true));
+    }
+    root.dataset.faqReady = 'true';
+  }
+</script>

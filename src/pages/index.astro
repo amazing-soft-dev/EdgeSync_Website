@@ -8,9 +8,14 @@ import WhyEdgeSync from '../components/home/WhyEdgeSync.astro';
 import UseCases from '../components/home/UseCases.astro';
 import StatusTable from '../components/home/StatusTable.astro';
 import DesignPartners from '../components/home/DesignPartners.astro';
+import Faq from '../components/home/Faq.astro';
+import FinalCta from '../components/home/FinalCta.astro';
 ---
 
-<BaseLayout title="EdgeSync | Offline-First Sync Engine for Edge & DDIL Applications">
+<BaseLayout
+  title="EdgeSync | Offline-First Sync Engine for Edge & DDIL Applications"
+  footerCta={false}
+>
   <Hero />
   <Problem />
   <HowItWorks />
@@ -19,4 +24,6 @@ import DesignPartners from '../components/home/DesignPartners.astro';
   <UseCases />
   <StatusTable />
   <DesignPartners />
+  <Faq />
+  <FinalCta />
 </BaseLayout>

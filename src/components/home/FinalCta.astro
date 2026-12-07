@@ -1,0 +1,32 @@
+---
+import Button from '../Button.astro';
+import { site } from '../../config/site';
+
+/** Spec B11. The booking link stays hidden until a booking URL is set (test list Q7). */
+---
+
+<section id="cta" aria-labelledby="cta-heading" class="band-dark pt-24 md:pt-32">
+  <!-- The hairline under the CTA separates it from the footer that follows. -->
+  <div class="container-page">
+    <div class="border-b border-(--hairline) pb-20 md:pb-28">
+      <h2 id="cta-heading" class="text-h2 max-w-[48rem]">
+        {site.closing.heading}
+      </h2>
+      <p class="text-body-lg muted mt-6 max-w-[32rem]">{site.closing.body}</p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <Button href={site.cta.href}>{site.cta.label}</Button>
+        {site.bookingUrl && (
+          <a
+            href={site.bookingUrl}
+            class="text-ui group inline-flex min-h-11 items-center gap-2 font-medium"
+          >
+            <span class="underline-offset-4 group-hover:underline">
+              or Book a 30-minute technical call
+            </span>
+            <span aria-hidden="true">→</span>
+          </a>
+        )}
+      </div>
+    </div>
+  </div>
+</section>
