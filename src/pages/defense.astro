@@ -1,0 +1,245 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import ClaimRows from '../components/ClaimRows.astro';
+import { site } from '../config/site';
+
+/**
+ * Spec C3. Naming: "DoD" only (spec C3 naming note, test T99). Imagery: none beyond diagrams.
+ * No flags, seals, weapons, camouflage, fake C2 screens or unearned badges (test T100).
+ * The public-sector contact form (C3 §7) arrives with the forms work in issue #8.
+ */
+const stack = [
+  { label: 'Your mission application', note: 'C2, logistics, maintenance, tasking' },
+  { label: 'EdgeSync', note: 'Sync, reconciliation and audit', ours: true },
+  { label: 'Local and hub databases', note: 'SQLite at the edge, PostgreSQL at the hub' },
+  { label: 'Networks and radios', note: 'MANET, SATCOM, LTE, LAN' },
+];
+
+const is = [
+  'A sync and reconciliation layer between your application, its local store and the systems it reports to.',
+  'One process next to your app at the edge, and a hub beside your PostgreSQL.',
+  'Deployed and run inside your security boundary, by your team.',
+];
+
+const isNot = [
+  'Not a cross-domain solution (CDS). It never creates a path between enclaves, never bypasses a cross-domain guard, and never assigns or raises classification markings.',
+  "Not an orchestrator. It doesn't schedule workloads, containers or GPUs.",
+  'Not a network or a radio. It uses whatever links you have.',
+  'Not your system of record. Your data stays in your databases.',
+];
+
+const deployment = [
+  {
+    id: 'def-airgap-install',
+    body: 'Install, licensing, updates and management work with no internet connection.',
+  },
+  {
+    id: 'def-zarf',
+    body: 'Packaged for disconnected Kubernetes delivery, so it moves across the air gap like the rest of your stack.',
+  },
+  {
+    id: 'def-k8s',
+    body: 'Runs on the Kubernetes distributions common in government environments, or as plain containers.',
+  },
+];
+
+const posture = [
+  {
+    id: 'def-fips-build',
+    body: 'A build that uses only FIPS 140-3 approved algorithms through a validated cryptographic module.',
+  },
+  {
+    id: 'def-sbom-signed',
+    body: 'A software bill of materials with every release, and signatures you can verify offline.',
+  },
+  {
+    id: 'def-stig-guide',
+    body: 'A hardening guide aligned to STIG practice for the agent, hub and control plane.',
+  },
+  {
+    id: 'def-iron-bank',
+    body: 'Hardened container images in Iron Bank. On the roadmap, not yet scheduled.',
+  },
+];
+
+const paths = [
+  [
+    'Evaluation license',
+    'Evaluate builds in your own lab against representative, non-sensitive data, as they become available.',
+  ],
+  [
+    'Design-partner program',
+    'Early builds, direct access to the engineers and a say in the roadmap, for 3–5 teams.',
+  ],
+  [
+    'SBIR/STTR',
+    'Reauthorized through Sep 30, 2031. We welcome topics where DDIL data sync is the gap.',
+  ],
+  [
+    'OTA through consortia or teaming',
+    "As a subcontractor or teaming partner on a prime's prototype agreement.",
+  ],
+  ['CSO marketplaces', "Tradewinds and Platform One, once we're awardable."],
+];
+
+const { uei, cage, naics, capabilityStatementUrl } = site.identifiers;
+const identifiers = [
+  ['UEI', uei],
+  ['CAGE', cage],
+  ['NAICS', naics],
+].filter(([, value]) => value);
+const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl);
+---
+
+<BaseLayout
+  title="EdgeSync for Defense | Offline-First Data Sync for DDIL Mission Applications"
+  description="EdgeSync keeps mission applications working through disconnected, degraded, intermittent and low-bandwidth (DDIL) networks. Runs inside your boundary, air-gapped, with declared conflict policies and an audit trail."
+>
+  <PageHero eyebrow="Defense" title="Keep mission applications working through DDIL.">
+    <Fragment slot="lede">
+      <p>
+        DDIL means disconnected, degraded, intermittent or low-bandwidth: MANET radios that drop in
+        and out, SATCOM windows measured in minutes, and partitions that last hours. EdgeSync keeps
+        your application's data usable on the node and reconciles it, with an audit trail, when a
+        link returns.
+      </p>
+      <p class="text-ui muted mt-6">
+        For software integrators building for DoD programs. EdgeSync is pre-release; every
+        capability below carries its status.
+      </p>
+    </Fragment>
+  </PageHero>
+
+  <section id="fit" aria-labelledby="fit-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Fit"
+        id="fit-heading"
+        title="Where EdgeSync fits in your stack, and where it doesn't."
+      />
+      <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
+        <figure aria-labelledby="stack-caption" class="min-w-0">
+          <ol class="grid gap-2">
+            {stack.map((layer) => (
+              <li
+                class:list={[
+                  'grid gap-1 border p-5',
+                  layer.ours ? 'band-dark border-transparent' : 'border-(--on-surface)',
+                ]}
+              >
+                <span class="text-h6 font-medium">{layer.label}</span>
+                <span class="text-ui muted">{layer.note}</span>
+              </li>
+            ))}
+          </ol>
+          <figcaption id="stack-caption" class="text-ui muted mt-4">
+            Where EdgeSync sits: between your application and its data, above the network. It works
+            with whatever links exist and doesn't replace them.
+          </figcaption>
+        </figure>
+
+        <div class="grid min-w-0 gap-12 sm:grid-cols-2 lg:gap-10">
+          <div>
+            <h3 class="text-h5 font-sans font-medium">EdgeSync is</h3>
+            <ul class="dash-list mt-5 grid gap-4">
+              {is.map((text) => (
+                <li class="text-body-lg flex gap-3">{text}</li>
+              ))}
+            </ul>
+          </div>
+          <div data-testid="fit-not">
+            <h3 class="text-h5 font-sans font-medium">EdgeSync is not</h3>
+            <ul class="dash-list mt-5 grid gap-4">
+              {isNot.map((text) => (
+                <li class="text-body-lg flex gap-3">{text}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="deployment" aria-labelledby="deployment-heading" class="band-grey section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Deployment"
+        id="deployment-heading"
+        title="Runs inside your boundary."
+      />
+      <p class="text-body-lg mt-10 max-w-[44rem]">
+        No phone-home and no SaaS dependency, by design. Everything EdgeSync needs to install, run,
+        update and manage ships with it and runs on infrastructure you control.
+      </p>
+      <ClaimRows items={deployment} class="mt-14 md:mt-20" />
+    </div>
+  </section>
+
+  <section id="security-posture" aria-labelledby="posture-heading" class="band-dark section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Security posture"
+        id="posture-heading"
+        title="Security posture, with honest statuses."
+      />
+      <p class="text-body-lg mt-10 max-w-[44rem]">
+        We'll publish our security posture as we earn it. Until a label says Released, treat it as a
+        plan, not a feature.
+      </p>
+      <ClaimRows items={posture} class="mt-14 md:mt-20" />
+      <p data-testid="nist-line" class="text-statement font-display mt-16 max-w-[46rem] md:mt-20">
+        Designed to help customers meet NIST SP 800-171 controls: audit, access control and FIPS
+        crypto.
+      </p>
+      <p class="text-ui muted mt-4 max-w-[46rem]">
+        A library doesn't make an organization compliant on its own. EdgeSync is meant to support
+        the controls your accreditation already requires.
+      </p>
+    </div>
+  </section>
+
+  <section id="work-with-us" aria-labelledby="work-heading" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading eyebrow="Engagement" id="work-heading" title="How to work with us." />
+      <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+        {paths.map(([name, body]) => (
+          <li class="grid gap-2 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
+            <h3 class="text-h5 font-sans font-medium">
+              {name === 'Design-partner program' ? (
+                <a href={site.cta.href} class="prose-link">
+                  {name}
+                </a>
+              ) : (
+                name
+              )}
+            </h3>
+            <p class="text-body-lg muted max-w-[38rem]">{body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {showIdentifiers && (
+    <section id="identifiers" aria-labelledby="identifiers-heading" class="band-grey section-pad">
+      <div class="container-page">
+        <SectionHeading eyebrow="Identifiers" id="identifiers-heading" title="Registration." />
+        <dl class="mt-14 grid gap-6 sm:grid-cols-3 md:mt-20">
+          {identifiers.map(([label, value]) => (
+            <div class="border-t border-(--hairline) pt-4">
+              <dt class="eyebrow muted">{label}</dt>
+              <dd class="text-h5 mt-2 font-mono">{value}</dd>
+            </div>
+          ))}
+        </dl>
+        {capabilityStatementUrl && (
+          <a href={capabilityStatementUrl} class="prose-link text-ui mt-10 inline-block">
+            Capability statement (PDF)
+          </a>
+        )}
+      </div>
+    </section>
+  )}
+</BaseLayout>

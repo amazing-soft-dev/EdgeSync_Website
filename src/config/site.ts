@@ -23,6 +23,8 @@ export interface SiteConfig {
   banner: { enabled: boolean; text: string; href: string };
   contact: { general: string; security: string; privacy: string };
   bookingUrl: string | null;
+  /** Where the company is based (spec C6, about page). Hidden while null. */
+  location: string | null;
 }
 
 export const site: SiteConfig = {
@@ -95,4 +97,6 @@ export const site: SiteConfig = {
     privacy: 'privacy@edgesync.example',
   },
   bookingUrl: null,
+  // A verifiable U.S. city and state, once confirmed (spec C6). Nothing is shown until then.
+  location: null,
 };

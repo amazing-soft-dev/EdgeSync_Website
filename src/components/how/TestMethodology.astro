@@ -1,0 +1,74 @@
+---
+import SectionHeading from '../SectionHeading.astro';
+import ClaimRows from '../ClaimRows.astro';
+
+/**
+ * C1 §8. The methodology goes up before any benchmark numbers do. A result only gets published
+ * with its fault profile, seed and raw data, so anyone can rerun it.
+ */
+const items = [
+  {
+    id: 'simulation-harness',
+    body: 'In simulation, one seed controls message order, latency, loss, duplication, partitions, clock drift, crash points and disk faults. The same seed on the same commit replays the identical run, so a failure found once can be replayed until it is fixed.',
+  },
+  {
+    id: 'test-fault-profiles',
+    body: 'Each profile is defined once and drives the simulator and the real-network tests alike. Every bug we find becomes a permanent regression seed.',
+  },
+  {
+    id: 'test-published-runs',
+    body: 'Every result we publish comes with its profile, seed, commit and raw data, so you can reproduce it on your own hardware.',
+  },
+];
+
+const profiles = [
+  ['SATCOM (GEO)', '600 ms round trip ±50 ms, 64 kbps, 20% loss'],
+  [
+    'MANET',
+    '150 ms ±100 ms, 500 kbps shared, 5% loss, 10% reordered, a 30-second outage every 5 minutes',
+  ],
+  ['Narrowband window', '2.4 kbps, available 10 minutes per hour'],
+  ['Partitions', '1 minute, 6 hours and 72 hours, with writes continuing on every side'],
+  ['Flapping link', 'Up 5–30 seconds, down 5–60 seconds, for an hour'],
+  ['Asymmetric partition', 'One direction delivers while acknowledgements are lost'],
+  ['Duplicates and reordering', '5% duplicated, 25% reordered, 2% delayed past the retry timeout'],
+  ['Clock skew', '±10 minutes per node, a 1-hour jump forward and a 30-minute jump back'],
+  ['Crash points', 'Process kill or power loss at every step of the sync path'],
+  ['Corruption', 'Bit flips, truncated messages and bad signatures'],
+];
+---
+
+<section id="test-methodology" aria-labelledby="testing-heading" class="band-grey section-pad">
+  <div class="container-page">
+    <SectionHeading
+      eyebrow="08 · Test methodology"
+      id="testing-heading"
+      title="Test methodology: evidence before numbers."
+    />
+    <p class="text-body-lg mt-10 max-w-[44rem]">
+      Sync bugs hide in timing. We test with deterministic simulation and a library of DDIL fault
+      profiles, and we're publishing how we test before we publish any results.
+    </p>
+
+    <ClaimRows items={items} class="mt-14 md:mt-20" />
+
+    <div class="mt-16 grid gap-8 md:mt-20 md:grid-cols-[1fr_1.6fr] md:gap-16">
+      <div>
+        <h3 id="profiles-heading" class="text-h4">
+          Some of the fault profiles
+        </h3>
+        <p class="text-body-lg muted mt-4 max-w-[24rem]">
+          Each guarantee is tested under the profiles that could break it.
+        </p>
+      </div>
+      <dl class="border-b border-(--hairline)">
+        {profiles.map(([name, detail]) => (
+          <div class="grid gap-1 border-t border-(--hairline) py-4 sm:grid-cols-[12rem_1fr] sm:gap-6">
+            <dt class="text-body font-medium">{name}</dt>
+            <dd class="text-body muted">{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

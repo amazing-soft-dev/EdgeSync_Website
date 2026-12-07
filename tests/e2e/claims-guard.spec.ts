@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync, statSync } from 'node:fs';
-import { join } from 'node:path';
+import { join, relative, sep } from 'node:path';
 import { expect, test } from '@playwright/test';
+import { parse } from 'yaml';
 
 /** Every built HTML page (Playwright runs after `astro build`). */
 function htmlFiles(dir = 'dist/client'): string[] {
@@ -55,6 +56,28 @@ test.describe('claims guard (test list R6)', () => {
       }
     }
     expect(hits).toEqual([]);
+  });
+
+  // Every capability a page shows has a register row that lists that page (spec G1).
+  test('backs every data-claim on a page with a register row for that page', () => {
+    const rows = parse(readFileSync('src/content/claims.yml', 'utf8')) as {
+      id: string;
+      pages: string[];
+    }[];
+    const byId = new Map(rows.map((row) => [row.id, row]));
+    const problems: string[] = [];
+    for (const file of files) {
+      // dist/client/how-it-works/index.html → /how-it-works
+      const path = relative('dist/client', file).split(sep).join('/');
+      const route = '/' + path.replace(/(^|\/)index\.html$/, '').replace(/\.html$/, '');
+      for (const [, id] of readFileSync(file, 'utf8').matchAll(/data-claim="([^"]+)"/g)) {
+        const row = byId.get(id);
+        if (!row) problems.push(`${route}: ${id} has no register row`);
+        else if (!row.pages.includes(route))
+          problems.push(`${route}: ${id} doesn't list this page`);
+      }
+    }
+    expect(problems).toEqual([]);
   });
 
   // T32

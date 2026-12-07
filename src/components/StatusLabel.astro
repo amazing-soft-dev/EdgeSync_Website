@@ -3,30 +3,35 @@ import type { Status } from '../lib/status';
 
 /**
  * A claim's status as a small square chip. Planned is quiet, In development uses the accent
- * outline, Tested and Released are filled. Colors follow the band (the --link token flips on
+ * outline, Tested and Released are filled. A roadmap claim (Planned, not yet scheduled) shows
+ * "Roadmap" with a dashed outline. Colors follow the band (the --link token flips on
  * dark bands), so every variant keeps its contrast.
  */
 interface Props {
   status: Status;
+  /** Show "Roadmap" instead of Planned (the register's roadmap flag). */
+  roadmap?: boolean;
   class?: string;
 }
 
-const { status, class: className } = Astro.props;
+const { status, roadmap = false, class: className } = Astro.props;
+const label = roadmap ? 'Roadmap' : status;
 const tone = {
+  Roadmap: 'border-dashed border-(--hairline) muted',
   Planned: 'border-(--hairline) muted',
   'In development': 'border-current text-(--link)',
   Tested: 'border-(--link) bg-(--link) text-(--surface)',
   Released: 'border-(--link) bg-(--link) text-(--surface)',
-}[status];
+}[label];
 ---
 
 <span
-  data-status={status}
+  data-status={label}
   class:list={[
     'text-ui inline-flex h-7 shrink-0 items-center border px-2.5 font-mono text-[0.75rem] whitespace-nowrap',
     tone,
     className,
   ]}
 >
-  {status}
+  {label}
 </span>
