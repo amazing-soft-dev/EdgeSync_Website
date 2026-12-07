@@ -1,6 +1,7 @@
 ---
 import { site } from '../config/site';
 import { footerGroups, footerIdentifiers, isExternal } from '../lib/site';
+import Button from './Button.astro';
 
 interface Props {
   /** The closing call-to-action band (spec B11). The home page has its own, so it turns this off. */
@@ -31,12 +32,7 @@ const year = new Date().getFullYear();
           </p>
         </div>
         <div class="flex flex-col items-start gap-4 md:items-end">
-          <a
-            href={site.cta.href}
-            class="text-ui bg-paper-50 text-ink-850 inline-flex h-12 items-center px-5 font-medium"
-          >
-            {site.cta.label}
-          </a>
+          <Button href={site.cta.href}>{site.cta.label}</Button>
           {site.bookingUrl && (
             <a href={site.bookingUrl} class="prose-link text-ui">
               or Book a 30-minute technical call →

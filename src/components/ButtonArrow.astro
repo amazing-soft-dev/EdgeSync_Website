@@ -1,0 +1,28 @@
+---
+/** The ↗ arrow inside Button: on hover it slides out up-right while a copy slides in from bottom-left. */
+const path = 'M4 12 12 4M5.5 4H12v6.5';
+const svg =
+  'absolute inset-0 size-4 fill-none stroke-current stroke-[1.5] transition-transform duration-300 ease-(--ease-out-soft)';
+---
+
+<span aria-hidden="true" class="relative block size-4 overflow-hidden">
+  <svg
+    viewBox="0 0 16 16"
+    class:list={[
+      svg,
+      'group-hover/button:translate-x-full group-hover/button:-translate-y-full group-focus-visible/button:translate-x-full group-focus-visible/button:-translate-y-full',
+    ]}
+  >
+    <path d={path}></path>
+  </svg>
+  <svg
+    viewBox="0 0 16 16"
+    data-arrow-copy
+    class:list={[
+      svg,
+      '-translate-x-full translate-y-full group-hover/button:translate-0 group-focus-visible/button:translate-0',
+    ]}
+  >
+    <path d={path}></path>
+  </svg>
+</span>

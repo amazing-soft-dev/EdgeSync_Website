@@ -3,6 +3,7 @@ import { site } from '../config/site';
 import { headerLinks } from '../lib/site';
 import MobileMenu from './MobileMenu';
 import HeaderScroll from './HeaderScroll';
+import Button from './Button.astro';
 
 interface Props {
   /** 'dark': transparent over a dark hero, solid ink once scrolled. 'light': solid paper. */
@@ -63,15 +64,11 @@ const current = Astro.url.pathname;
     </nav>
 
     <div class="flex items-center gap-2">
-      <a
-        href={site.cta.href}
-        class:list={[
-          'text-ui hidden h-12 items-center px-5 font-medium md:inline-flex',
-          theme === 'dark' ? 'bg-paper-50 text-ink-850' : 'bg-ink-850 text-paper-50',
-        ]}
-      >
-        {site.cta.label}
-      </a>
+      <div class="hidden md:block">
+        <Button href={site.cta.href} tone={theme === 'dark' ? 'light' : 'dark'}>
+          {site.cta.label}
+        </Button>
+      </div>
       <MobileMenu client:media="(max-width: 809.98px)" links={links} cta={site.cta} />
     </div>
   </div>

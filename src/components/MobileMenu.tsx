@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { buttonClass } from '../lib/button';
 
 interface Link {
   label: string;
@@ -97,11 +98,7 @@ export default function MobileMenu({ links, cta }: Props) {
             </li>
           ))}
         </ul>
-        <a
-          href={cta.href}
-          onClick={() => close(false)}
-          className="text-ui bg-paper-50 text-ink-850 mt-10 inline-flex h-12 items-center px-5 font-medium"
-        >
+        <a href={cta.href} onClick={() => close(false)} className={`${buttonClass('light')} mt-10`}>
           {cta.label}
         </a>
       </nav>
