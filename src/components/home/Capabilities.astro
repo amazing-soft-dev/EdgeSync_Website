@@ -6,20 +6,13 @@ import { CAPABILITY_IDS, requireClaims } from '../../lib/claims';
 
 /** Spec B4. Titles and statuses come from the claims register; the copy is B4's. */
 const copy: Record<(typeof CAPABILITY_IDS)[number], string> = {
-  'cap-local-first':
-    'Reads and writes hit local SQLite. The hub is an optimization, not a dependency.',
-  'cap-outbox-inbox':
-    'Delivery is at least once and apply is idempotent. A replayed event never produces a second business effect.',
-  'cap-conflict-policies':
-    "Per data type: field merge, domain rule, CRDT where it's safe, last-write-wins only if you opt in, or human review. No silent overwrites.",
-  'cap-priority-transfer':
-    'Mission-critical events go before bulk data and telemetry. Transfers are chunked, compressed and resumable.',
-  'cap-relays':
-    'Data can hop edge to site to hub and is held safely at every step, so a partial path still makes progress.',
-  'cap-security':
-    'mTLS node identity, per-dataset authorization, signed event envelopes, FIPS 140-3-capable crypto.',
-  'cap-operable-offline':
-    'Status, audit and conflict queues are available locally and through the CLI. The control plane runs air-gapped.',
+  'cap-local-first': 'Reads and writes hit local SQLite. The hub is optional.',
+  'cap-outbox-inbox': 'At-least-once delivery, idempotent apply. No double effects.',
+  'cap-conflict-policies': 'Declared per data type. No silent overwrites.',
+  'cap-priority-transfer': 'Mission data first. Transfers resume where they stopped.',
+  'cap-relays': 'Data hops edge to site to hub, held safely at each step.',
+  'cap-security': 'Node identity, per-dataset authorization, signed events.',
+  'cap-operable-offline': 'Status, audit and conflicts stay visible with no network.',
 };
 
 const claims = (await getCollection('claims')).map((entry) => entry.data);
@@ -33,11 +26,11 @@ const capabilities = requireClaims(claims, CAPABILITY_IDS);
       id="capabilities-heading"
       title="Built for the failure cases, not the demo."
     />
-    <ul class="mt-14 border-b border-(--hairline) md:mt-20">
+    <ul data-reveal-stagger class="mt-14 border-b border-(--hairline) md:mt-20">
       {capabilities.map((cap) => (
         <li
           data-claim={cap.id}
-          class="grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10 md:py-7"
+          class="hover-row grid gap-3 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10 md:py-7"
         >
           <h3 class="text-h5 font-sans font-medium">{cap.claim}</h3>
           <p class="text-body-lg muted max-w-[38rem]">
@@ -47,8 +40,5 @@ const capabilities = requireClaims(claims, CAPABILITY_IDS);
         </li>
       ))}
     </ul>
-    <p class="text-ui muted mt-6">
-      Status labels follow our release notes: Planned, In development, Tested, Released.
-    </p>
   </div>
 </section>

@@ -35,7 +35,7 @@ export const SUCCESS = "Thanks. We'll reply within two business days.";
 export const FAILED = "Couldn't send. Please try again or email us.";
 
 const input =
-  'w-full border border-(--on-surface-subtle) bg-(--surface) px-4 text-body text-(--on-surface) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--link) aria-invalid:border-(--danger)';
+  'w-full border border-(--on-surface-subtle) bg-(--surface) px-4 text-[1rem] md:text-body text-(--on-surface) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--link) aria-invalid:border-(--danger)';
 
 export default function Form({
   kind,

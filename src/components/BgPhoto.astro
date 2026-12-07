@@ -1,0 +1,49 @@
+---
+/**
+ * A full-bleed photo behind a dark band, under a dark gradient so text stays readable (owner
+ * request, 2026-12-07: simple dark backgrounds with Navy, maritime and industrial photos).
+ * Photos live in public/images/photos as <name>-960.webp and <name>-1920.webp; sources and
+ * licences are in docs/photo-credits.md. Decorative by default (empty alt).
+ *
+ * Place it as the first child of a `relative isolate overflow-hidden` section.
+ */
+interface Props {
+  name: string;
+  alt?: string;
+  /** CSS object-position, e.g. "center 30%". */
+  position?: string;
+  /** How dark the overlay is: "strong" behind body copy, "medium" behind a headline only. */
+  shade?: 'strong' | 'medium';
+  /** Above-the-fold photos load eagerly. */
+  eager?: boolean;
+}
+
+const { name, alt = '', position = 'center', shade = 'strong', eager = false } = Astro.props;
+const base = `/images/photos/${name}`;
+---
+
+<div aria-hidden={alt ? undefined : 'true'} class="pointer-events-none absolute inset-0 -z-10">
+  <img
+    src={`${base}-1920.webp`}
+    srcset={`${base}-960.webp 960w, ${base}-1920.webp 1920w`}
+    sizes="100vw"
+    alt={alt}
+    width="1920"
+    height="1080"
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+    decoding="async"
+    class="bg-photo size-full object-cover"
+    style={`object-position: ${position}`}
+  />
+  <div
+    class:list={[
+      'absolute inset-0',
+      shade === 'strong'
+        ? 'bg-[linear-gradient(90deg,rgb(10_11_13/0.94)_0%,rgb(10_11_13/0.82)_45%,rgb(10_11_13/0.6)_100%)]'
+        : 'bg-[linear-gradient(90deg,rgb(10_11_13/0.85)_0%,rgb(10_11_13/0.6)_55%,rgb(10_11_13/0.35)_100%)]',
+      'max-md:bg-none max-md:bg-[rgb(10_11_13/0.85)]',
+    ]}
+  ></div>
+  <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-900 to-transparent"></div>
+</div>

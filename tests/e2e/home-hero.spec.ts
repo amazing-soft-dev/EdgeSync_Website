@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 
 const SUBHEAD =
-  'EdgeSync is an embeddable sync engine for apps that run where links are disconnected, degraded or intermittent. Your app writes to local SQLite and keeps working. EdgeSync syncs the changes when a link returns. Every conflict is either resolved by a policy you declare or queued for a human to review.';
+  'An embeddable sync engine for apps on disconnected networks. Your app writes locally and keeps working; EdgeSync syncs when a link returns.';
 
 const hero = (page: Page) => page.locator('#hero');
 const slider = (page: Page) => page.locator('[data-slide]');
@@ -28,11 +28,11 @@ test.describe('hero copy (test list R5)', () => {
   });
 
   // T23
-  test('shows the B1 subhead and small text word for word', async ({ page }) => {
+  test('shows the shortened subhead and small text word for word', async ({ page }) => {
     await page.goto('/');
     await expect(page.getByTestId('hero-subhead')).toHaveText(SUBHEAD);
     await expect(page.getByTestId('hero-smallprint')).toHaveText(
-      'Pre-release. Built in the U.S. for defense integrators and commercial edge teams. Runs on-prem, at the edge and fully air-gapped.',
+      'Pre-release · Built in the U.S. · Runs on-prem, at the edge and air-gapped.',
     );
   });
 

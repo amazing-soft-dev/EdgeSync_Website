@@ -9,7 +9,7 @@ const register = parse(readFileSync('src/content/claims.yml', 'utf8')) as {
   status: string;
 }[];
 
-test.describe('capabilities, why EdgeSync and use cases (spec B4–B6)', () => {
+test.describe('capabilities and use cases (spec B4, B6)', () => {
   test('lists the seven B4 capabilities in order, each with its register status', async ({
     page,
   }) => {
@@ -27,7 +27,7 @@ test.describe('capabilities, why EdgeSync and use cases (spec B4–B6)', () => {
       await expect(rows.nth(i).locator('[data-status]')).toHaveText(claim.status);
     }
     await expect(rows.first().locator('p')).toHaveText(
-      'Reads and writes hit local SQLite. The hub is an optimization, not a dependency.',
+      'Reads and writes hit local SQLite. The hub is optional.',
     );
   });
 
@@ -39,36 +39,6 @@ test.describe('capabilities, why EdgeSync and use cases (spec B4–B6)', () => {
         (els) => new Set(els.map((el) => Math.round(el.getBoundingClientRect().left))).size,
       );
     expect(lefts).toBe(1);
-  });
-
-  test('compares the typical approach with EdgeSync on four rows, marking the planned one', async ({
-    page,
-  }) => {
-    await page.goto('/');
-    const table = page.locator('#why table');
-    await expect(page.locator('#why h2')).toHaveText('Sync you can explain to an accreditor.');
-    await expect(table.locator('thead th')).toHaveText(['Typical approach', 'EdgeSync']);
-    await expect(table.locator('tbody th')).toHaveText([
-      'Conflicts',
-      'Dependencies',
-      'Data model',
-      'Lock-in',
-    ]);
-    await expect(table.locator('tbody tr').last()).toContainText(
-      'Open wire protocol and Apache-2.0 core (planned)',
-    );
-  });
-
-  test('shows the comparison as a stacked list on phones', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    await expect(page.locator('#why table')).toBeHidden();
-    await expect(page.locator('#why dl dt')).toHaveText([
-      'Conflicts',
-      'Dependencies',
-      'Data model',
-      'Lock-in',
-    ]);
   });
 
   test('shows the three B6 use cases; Defense and Industrial link to their pages', async ({

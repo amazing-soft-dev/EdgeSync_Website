@@ -2,17 +2,23 @@
 /**
  * Opening band for inner pages: a dark band the dark header overlays, with an eyebrow, the
  * page's h1 and a lede. Extra content (links, a contents list) goes in the default slot.
+ * `photo` puts a dark photo behind the band (see BgPhoto).
  */
+import BgPhoto from './BgPhoto.astro';
+
 interface Props {
   eyebrow: string;
   title: string;
   id?: string;
+  photo?: string;
+  photoPosition?: string;
 }
 
-const { eyebrow, title, id = 'page-heading' } = Astro.props;
+const { eyebrow, title, id = 'page-heading', photo, photoPosition } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="band-dark">
+<section aria-labelledby={id} class="band-dark relative isolate overflow-hidden">
+  {photo && <BgPhoto name={photo} position={photoPosition} eager />}
   <div class="container-page pt-header">
     <div class="pt-16 pb-20 md:pt-24 md:pb-28">
       <p class="eyebrow muted">{eyebrow}</p>

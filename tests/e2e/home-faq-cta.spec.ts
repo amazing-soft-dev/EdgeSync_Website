@@ -3,16 +3,12 @@ import { expect, test } from '@playwright/test';
 const QUESTIONS = [
   'Is EdgeSync available today?',
   'Is it open source?',
-  'Does it need a cloud connection?',
   'How is EdgeSync different from a message broker such as Kafka or MQTT?',
-  'Do I need to run any extra infrastructure?',
-  'Do you guarantee exactly-once delivery?',
   'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
-  'Can I send you our requirements?',
 ];
 
 test.describe('FAQ (spec B10)', () => {
-  test('lists the eight B10 questions in order, all closed once the script runs', async ({
+  test('lists the four kept B10 questions in order, all closed once the script runs', async ({
     page,
   }) => {
     await page.goto('/');
@@ -31,41 +27,27 @@ test.describe('FAQ (spec B10)', () => {
     await page.goto('/');
     await expect(page.locator('[data-faq]')).toHaveAttribute('data-faq-ready', 'true');
     await page.locator('#faq-q-2').click();
-    await page.locator('#faq-q-4').focus();
+    await page.locator('#faq-q-3').focus();
     await page.keyboard.press('Enter');
-    await expect(page.locator('#faq-q-4')).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#faq-a-4')).toBeVisible();
-    await expect(page.locator('#faq-a-4 li')).toHaveText([
-      'transactional capture in SQLite;',
-      'idempotent apply into SQLite and PostgreSQL;',
-      'conflict detection with declared policies;',
-      'a review queue and audit trail;',
-      'priority scheduling for thin links.',
-    ]);
+    await expect(page.locator('#faq-q-3')).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.locator('#faq-a-3')).toContainText('Brokers move messages.');
     await expect(page.locator('#faq-q-2')).toHaveAttribute('aria-expanded', 'true');
     await expect(page.locator('#faq-q-1')).toHaveAttribute('aria-expanded', 'false');
     await page.keyboard.press('Space');
-    await expect(page.locator('#faq-q-4')).toHaveAttribute('aria-expanded', 'false');
+    await expect(page.locator('#faq-q-3')).toHaveAttribute('aria-expanded', 'false');
     await expect(page.locator('#faq-q-2')).toHaveAttribute('aria-expanded', 'true');
   });
 
-  test('keeps the answers word for word', async ({ page }) => {
+  test('keeps the short answers word for word', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('[data-faq]')).toHaveAttribute('data-faq-ready', 'true');
     await page.locator('#faq-q-1').click();
     await expect(page.locator('#faq-a-1')).toHaveText(
-      "Not yet. We're building the prototype with design partners. See the status table above.",
+      "Not yet. We're building the prototype with design partners.",
     );
-    await expect(
-      page.locator('#faq-a-1').getByRole('link', { name: 'status table' }),
-    ).toHaveAttribute('href', '#status');
-    await page.locator('#faq-q-6').click();
-    await expect(page.locator('#faq-a-6')).toHaveText(
-      'No one honestly can across unreliable networks. EdgeSync guarantees at-least-once delivery with idempotent apply, so a duplicate never produces a second effect. We document exactly which failure scenarios are covered.',
-    );
-    await page.locator('#faq-q-8').click();
-    await expect(page.locator('#faq-a-8')).toHaveText(
-      "Yes, but not through the web form. Don't submit classified information, CUI or export-controlled data there. We'll set up an appropriate channel on a call.",
+    await page.locator('#faq-q-4').click();
+    await expect(page.locator('#faq-a-4')).toHaveText(
+      "No. It's pre-release, designed to deploy inside your accredited boundary.",
     );
   });
 

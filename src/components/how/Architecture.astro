@@ -13,28 +13,17 @@ const nodes = [
   {
     id: 'arch-edge-agent',
     name: 'Edge node',
-    items: [
-      'Your app reads and writes local SQLite.',
-      'The agent keeps the outbox, inbox and checkpoints.',
-      'Status, audit and conflicts stay visible offline.',
-    ],
+    items: ['Local SQLite, outbox and inbox.', 'Works fully offline.'],
   },
   {
     id: 'arch-relay',
     name: 'Relay',
-    items: [
-      "Holds signed events it can't read or change.",
-      'Forwards them when the next link is up.',
-    ],
+    items: ["Forwards signed events it can't read."],
   },
   {
     id: 'arch-hub',
     name: 'Hub',
-    items: [
-      'Validates, orders and reconciles each dataset.',
-      'Applies results to your PostgreSQL.',
-      "Sends each edge only what it's authorized for.",
-    ],
+    items: ['Reconciles into your PostgreSQL.', 'Sends each edge only its own data.'],
   },
 ];
 const control = c['airgapped-control-plane'];
@@ -43,14 +32,13 @@ const control = c['airgapped-control-plane'];
 <section id="architecture" aria-labelledby="architecture-heading" class="band-light section-pad">
   <div class="container-page">
     <SectionHeading
-      eyebrow="01 · Architecture"
+      eyebrow="Architecture"
       id="architecture-heading"
       title="Architecture: edge, hub and control plane."
     />
     <p class="text-body-lg mt-10 max-w-[44rem]">
-      Edges propose changes. The hub that owns a dataset orders, validates and reconciles them, then
-      sends the result back out. Data and control travel separately, so sync keeps running while the
-      control plane is out of reach.
+      Edges propose changes; the hub that owns the data reconciles them. Control travels separately,
+      so sync keeps running while the control plane is out of reach.
     </p>
 
     <figure class="mt-14 md:mt-20" aria-labelledby="architecture-caption">
@@ -70,7 +58,7 @@ const control = c['airgapped-control-plane'];
             <li
               data-claim={node.id}
               class:list={[
-                'flex flex-col border border-(--on-surface) p-5 md:p-6',
+                'hover-card flex flex-col border border-(--on-surface) p-5 md:p-6',
                 node.id === 'arch-relay' && 'border-dashed',
               ]}
             >
@@ -89,10 +77,6 @@ const control = c['airgapped-control-plane'];
         ))}
       </ol>
 
-      <p class="text-ui muted mt-4 font-mono">
-        Signed events · resumable transfer · highest priority first
-      </p>
-
       <div aria-hidden="true" class="my-6 border-t border-dashed border-(--hairline)"></div>
 
       <p class="eyebrow muted mb-4">Control plane</p>
@@ -105,19 +89,14 @@ const control = c['airgapped-control-plane'];
           <StatusLabel status={control.status} class="md:mt-3" />
         </div>
         <ul class="dash-list grid gap-2 sm:grid-cols-2">
-          <li class="text-body flex gap-3">Registers nodes and issues their identities.</li>
-          <li class="text-body flex gap-3">Distributes signed policy: who may sync what.</li>
-          <li class="text-body flex gap-3">Revokes and retires nodes.</li>
-          <li class="text-body flex gap-3">
-            Runs air-gapped. Edges and hubs keep syncing on cached policy while it's unreachable.
-          </li>
+          <li class="text-body flex gap-3">Issues node identities and signed policy.</li>
+          <li class="text-body flex gap-3">Runs air-gapped.</li>
         </ul>
       </div>
 
       <figcaption id="architecture-caption" class="text-ui muted mt-6 max-w-[44rem]">
-        EdgeSync architecture. Edge nodes sync with the hub that owns their data, directly or
-        through optional relays. The control plane manages identity and policy for both, on a
-        separate path.
+        Edge nodes sync with their hub directly or through optional relays; the control plane
+        manages identity and policy on a separate path.
       </figcaption>
     </figure>
   </div>

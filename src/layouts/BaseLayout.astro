@@ -44,5 +44,9 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
       <slot />
     </main>
     <Footer showCta={footerCta} />
+    <script>
+      import { initReveal } from '../lib/reveal';
+      initReveal();
+    </script>
   </body>
 </html>

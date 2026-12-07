@@ -2,40 +2,17 @@
 import SectionHeading from '../SectionHeading.astro';
 import ClaimRows from '../ClaimRows.astro';
 
-/** C1 §5: the QoS classes and link profiles, at the level an integrator plans around. */
-const classes = [
-  ['0', 'Control', 'Policy, revocations, conflict resolutions', 'Always first. Never dropped.'],
-  ['1', 'Mission', 'Data types you declare mission-critical', 'Goes ahead of classes 2–4.'],
-  ['2', 'Normal', 'Every other data change', 'The default.'],
-  ['3', 'Bulk', 'Files, attachments, snapshots', 'Yields to classes 0–2. Never dropped.'],
-  [
-    '4',
-    'Telemetry',
-    'Metrics, logs, traces',
-    'Capped share of disk and link. Oldest dropped first.',
-  ],
-];
-
-const profiles = [
-  ['LAN', '10 Mbps or more, under 10 ms', 'Large batches, fewer acknowledgements'],
-  ['LTE', '1–50 Mbps, 50–150 ms', 'Medium batches'],
-  ['MANET', '50 kbps–2 Mbps, lossy, flapping', 'Small batches, an acknowledgement for each'],
-  ['SATCOM', '9.6–512 kbps, 500–800 ms round trip', 'Small batches, long timeouts'],
-];
-
+/** C1 §5, at the level an integrator plans around. */
 const items = [
   {
     id: 'cap-priority-transfer',
-    body: 'Strict priority within the link budget, with aging: anything waiting too long moves up a class, so bulk data still makes progress on a link that is always busy.',
+    body: 'Five classes, from control to telemetry. Waiting data moves up, so bulk still flows.',
   },
   {
     id: 'qos-link-profiles',
-    body: "The agent measures round-trip time and throughput and picks a profile, with hysteresis so it doesn't flap. Operators can pin one.",
+    body: 'The agent measures the link (LAN, LTE, MANET, SATCOM) and sizes batches to fit.',
   },
-  {
-    id: 'qos-resume',
-    body: 'Transfers are chunked and checkpointed. A link that drops at 90% picks up at 90%.',
-  },
+  { id: 'qos-resume', body: 'A transfer that drops at 90% resumes at 90%.' },
 ];
 ---
 
@@ -46,78 +23,13 @@ const items = [
 >
   <div class="container-page">
     <SectionHeading
-      eyebrow="05 · Priority and bandwidth"
+      eyebrow="Priority and bandwidth"
       id="priority-heading"
       title="Priority and bandwidth on thin links."
     />
-    <p class="text-body-lg mt-10 max-w-[44rem]">
-      On a 64&nbsp;kbps link, a photo upload shouldn't hold up a mission-critical update. Every
-      event carries a priority class, and the agent shapes its traffic to the link it's on.
+    <p class="text-body-lg mt-10 max-w-[40rem]">
+      On a 64&nbsp;kbps link, a photo upload shouldn't hold up a mission-critical update.
     </p>
-
-    <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1.25fr_1fr] lg:gap-16">
-      <div class="min-w-0">
-        <table class="w-full border-collapse text-left">
-          <caption class="text-h5 mb-5 text-left font-medium">Priority classes</caption>
-          <thead>
-            <tr class="eyebrow muted">
-              <th scope="col" class="pb-3 pr-4 font-bold">
-                Class
-              </th>
-              <th scope="col" class="pb-3 pr-4 font-bold">
-                Carries
-              </th>
-              <th scope="col" class="pb-3 font-bold">
-                Rule
-              </th>
-            </tr>
-          </thead>
-          <tbody class="border-b border-(--hairline)">
-            {classes.map(([n, name, carries, rule]) => (
-              <tr class="border-t border-(--hairline) align-baseline">
-                <th scope="row" class="text-body py-4 pr-4 font-medium whitespace-nowrap">
-                  <span class="muted font-mono">{n}</span> {name}
-                </th>
-                <td class="text-body muted py-4 pr-4">{carries}</td>
-                <td class="text-body py-4">{rule}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="min-w-0">
-        <table class="w-full border-collapse text-left">
-          <caption class="text-h5 mb-5 text-left font-medium">Link profiles</caption>
-          <thead>
-            <tr class="eyebrow muted">
-              <th scope="col" class="pb-3 pr-4 font-bold">
-                Profile
-              </th>
-              <th scope="col" class="pb-3 pr-4 font-bold">
-                Typical link
-              </th>
-              <th scope="col" class="pb-3 font-bold">
-                Behavior
-              </th>
-            </tr>
-          </thead>
-          <tbody class="border-b border-(--hairline)">
-            {profiles.map(([name, link, behavior]) => (
-              <tr class="border-t border-(--hairline) align-baseline">
-                <th scope="row" class="text-body py-4 pr-4 font-medium">
-                  {name}
-                </th>
-                <td class="text-body muted py-4 pr-4">{link}</td>
-                <td class="text-body py-4">{behavior}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-        <p class="text-ui muted mt-4">Initial defaults, to be tuned against our fault profiles.</p>
-      </div>
-    </div>
-
-    <ClaimRows items={items} class="mt-16 md:mt-20" />
+    <ClaimRows items={items} class="mt-12" />
   </div>
 </section>
