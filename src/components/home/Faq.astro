@@ -99,29 +99,32 @@ const items: Item[] = [
             role="region"
             aria-labelledby={`faq-q-${i + 1}`}
             data-faq-panel
-            class="text-body-lg muted max-w-[44rem] pb-6"
+            class="text-body-lg muted max-w-[44rem]"
           >
-            {item.a.map((p) =>
-              item.statusLink ? (
-                <p>
-                  {p.replace('See the status table above.', '')}
-                  See the{' '}
-                  <a href="#status" class="prose-link">
-                    status table
-                  </a>{' '}
-                  above.
-                </p>
-              ) : (
-                <p>{p}</p>
-              ),
-            )}
-            {item.list && (
-              <ul class="dash-list mt-3 grid gap-1">
-                {item.list.map((li) => (
-                  <li class="flex gap-3">{li}</li>
-                ))}
-              </ul>
-            )}
+            {/* Padding lives on this inner box, so a closed (until-found) panel takes no space. */}
+            <div class="pb-6">
+              {item.a.map((p) =>
+                item.statusLink ? (
+                  <p>
+                    {p.replace('See the status table above.', '')}
+                    See the{' '}
+                    <a href="#status" class="prose-link">
+                      status table
+                    </a>{' '}
+                    above.
+                  </p>
+                ) : (
+                  <p>{p}</p>
+                ),
+              )}
+              {item.list && (
+                <ul class="dash-list mt-3 grid gap-1">
+                  {item.list.map((li) => (
+                    <li class="flex gap-3">{li}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
           </div>
         </div>
       ))}
