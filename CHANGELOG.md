@@ -1,5 +1,26 @@
 # Changelog
 
+## [0.3.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.2.0...v0.3.0) (2026-12-07)
+
+
+### Features
+
+* **content:** add claims register and status validator ([892e424](https://github.com/amazing-soft-dev/edge-sync/commit/892e424e2dfbe562b64b484bcc309b2e9f2f104e45b8cc92daddacf83e2172ce))
+* **content:** add claims register and status validator ([86daff7](https://github.com/amazing-soft-dev/edge-sync/commit/86daff75c0ac196ed915f3b4452ff20164ff6a55ad1930b852dd260388f9774c)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add capabilities, why EdgeSync and use cases ([ddc7bc5](https://github.com/amazing-soft-dev/edge-sync/commit/ddc7bc597e5ad60a9c4fe8f6665a3d314e2253c999f2387be837be048f7e5bfb)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add FAQ accordion and final CTA ([fb51096](https://github.com/amazing-soft-dev/edge-sync/commit/fb5109615cedde49849b142a249033956305acc557933ea3244028208413352d)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add founders section that stays out until verified ([d1fc7ff](https://github.com/amazing-soft-dev/edge-sync/commit/d1fc7ff7eb9db24c49239e68530dfdcde6b1bc05f9e04659ff943b5993e640ed)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add hero with partition slider and pause control ([26522f5](https://github.com/amazing-soft-dev/edge-sync/commit/26522f5fb59366ab008af320912912063fe1bf49bb126a23f803b31487758ce0)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add how-it-works steps and code card ([4ad0b0c](https://github.com/amazing-soft-dev/edge-sync/commit/4ad0b0c3d7ef27e134415620fc00c14be480790796bc3f9b5fd239f30efe4094)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add problem statement with scroll word reveal ([e00fa01](https://github.com/amazing-soft-dev/edge-sync/commit/e00fa019699569e204268aea0a0e70422b10303e39b56c23b6b2a713507a92f8)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** add status table and design partner program ([1314d7e](https://github.com/amazing-soft-dev/edge-sync/commit/1314d7e8a47df701e3163f0e177e3d0658459e47612dfe4a4e255ce21059de12)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+
+
+### Bug Fixes
+
+* **header:** wait for the mobile menu to hydrate before tapping it ([fecdfcc](https://github.com/amazing-soft-dev/edge-sync/commit/fecdfcc90c3e18272753d140e1f49a7a129843d5ccf9c15fe18ca6a39ab8e12b)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+* **home:** collapse closed FAQ answers fully and add FAQ checks ([19a4be5](https://github.com/amazing-soft-dev/edge-sync/commit/19a4be57ac873f4a008b25d77d4bda2030a0b57c59a462ea89dcbf54b0ffbbd6)), closes [#6](https://github.com/amazing-soft-dev/edge-sync/issues/6)
+
 ## [0.2.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.1.0...v0.2.0) (2026-12-07)
 
 
