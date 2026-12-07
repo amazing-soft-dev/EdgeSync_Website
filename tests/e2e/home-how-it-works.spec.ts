@@ -54,3 +54,11 @@ test('never makes the page scroll sideways at 320px', async ({ page }) => {
     true,
   );
 });
+
+// T132
+test('shows the code sample in a macOS-style window', async ({ page }) => {
+  await page.goto('/');
+  const win = page.locator('#how-it-works .mac-window');
+  await expect(win.locator('span.rounded-full')).toHaveCount(3);
+  await expect(win).toContainText('inventory.go');
+});

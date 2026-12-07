@@ -32,6 +32,7 @@
 - R22: The optional top banner (A3) is off until the prototype exists.
 - R23: /how-it-works (C1) has the 8 sections, and every capability on it carries a status label. After the 2026-12-07 design review, §2 Lifecycle is cut (the architecture and the home steps cover it), leaving 7 sections. On 2026-12-07 the owner asked for the page to be much shorter: Test methodology is cut too, leaving 6 sections, and the non-guarantees list keeps 3 items.
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
+- R26: The home code sample sits in a macOS-style terminal window (owner, 2026-12-07).
 
 ## Cases
 
@@ -164,6 +165,7 @@
 | T125 | R24, R7 | the webhook returns 500 | POST a valid submission | the Worker returns 502; neither the response body nor the logs contain the webhook URL | security | integration | high | todo |
 | T126 | R24 | `public/_headers` deployed with `wrangler pages dev ./dist` | GET / | the response has `Strict-Transport-Security` (max-age ≥ 31536000), `Content-Security-Policy` with `default-src 'self'` and no `unsafe-eval`, `X-Content-Type-Options: nosniff` and `Referrer-Policy: strict-origin-when-cross-origin` | security | integration | high | todo |
 | T127 | R24 | `GET /api/apply` | the Worker handles it | 405 with `Allow: POST` | partition | integration | low | todo |
+| T132 | R26 | home how-it-works section | read the code window | three window dots and the title "inventory.go" | example | e2e | low | todo |
 
 ## Coverage
 
