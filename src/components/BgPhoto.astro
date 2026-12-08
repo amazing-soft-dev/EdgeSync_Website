@@ -45,7 +45,6 @@ const base = `/images/photos/${name}`;
       muted
       loop
       playsinline
-      autoplay
       preload="metadata"
       poster={`${base}-960.webp`}
     >
@@ -64,3 +63,12 @@ const base = `/images/photos/${name}`;
   ></div>
   <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-900 to-transparent"></div>
 </div>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!motion.matches) {
+    for (const film of document.querySelectorAll<HTMLVideoElement>('video.bg-film')) {
+      void film.play();
+    }
+  }
+</script>
