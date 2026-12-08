@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.7.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.6.0...v0.7.0) (2026-12-08)
+
+
+### Features
+
+* **site:** publish three openings and the missing public pages ([97f0f76](https://github.com/amazing-soft-dev/edge-sync/commit/97f0f76012588ed2288a33f652232bbbc21d90a5a27228bfea48f3ca1ed87429))
+* **site:** publish three openings and the missing public pages ([bee7a2d](https://github.com/amazing-soft-dev/edge-sync/commit/bee7a2dccfa8e07c294263c0957cb4b72f11409401e05628a43397d51d5d90dc)), closes [#33](https://github.com/amazing-soft-dev/edge-sync/issues/33)
+
 ## [0.6.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.5.0...v0.6.0) (2026-12-07)
 
 
