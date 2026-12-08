@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.9.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.8.1...v0.9.0) (2026-12-08)
+
+
+### Features
+
+* **site:** polish the hero, code window, and defense stack ([b4200f8](https://github.com/edgesynce/EdgeSync_Website/commit/b4200f880f67efdd0e4882bf66f9ef19736023a6e0643577320b000b8f83e9a9))
+* **site:** polish the hero, code window, and defense stack ([fcf0c66](https://github.com/edgesynce/EdgeSync_Website/commit/fcf0c66a0ab25a61adb0e5c38df1974b8eb6d424f1d39c8cd142d9a278f91eaa)), closes [#49](https://github.com/edgesynce/EdgeSync_Website/issues/49)
+
+
+### Bug Fixes
+
+* **home:** mark the opening hero frame as the decorative photo ([09a77a2](https://github.com/edgesynce/EdgeSync_Website/commit/09a77a22ff7fb6ab8baaa971c8b45a829e3f8d4bc160f61dcbf50c691c5d7d36)), closes [#49](https://github.com/edgesynce/EdgeSync_Website/issues/49)
+
 ## [0.8.1](https://github.com/edgesynce/EdgeSync_Website/compare/v0.8.0...v0.8.1) (2026-12-08)
 
 
