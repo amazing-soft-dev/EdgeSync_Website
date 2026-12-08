@@ -45,7 +45,6 @@ const base = `/images/photos/${name}`;
       muted
       loop
       playsinline
-      autoplay
       preload="metadata"
       poster={`${base}-960.webp`}
     >
@@ -57,10 +56,19 @@ const base = `/images/photos/${name}`;
     class:list={[
       'absolute inset-0',
       shade === 'strong'
-        ? 'bg-[linear-gradient(90deg,rgb(10_11_13/0.94)_0%,rgb(10_11_13/0.82)_45%,rgb(10_11_13/0.6)_100%)]'
-        : 'bg-[linear-gradient(90deg,rgb(10_11_13/0.85)_0%,rgb(10_11_13/0.6)_55%,rgb(10_11_13/0.35)_100%)]',
-      'max-md:bg-none max-md:bg-[rgb(10_11_13/0.85)]',
+        ? 'bg-[linear-gradient(90deg,rgb(10_11_13/0.78)_0%,rgb(10_11_13/0.46)_46%,rgb(10_11_13/0.28)_100%)]'
+        : 'bg-[linear-gradient(90deg,rgb(10_11_13/0.7)_0%,rgb(10_11_13/0.4)_50%,rgb(10_11_13/0.22)_100%)]',
     ]}
   ></div>
   <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-900 to-transparent"></div>
 </div>
+
+<script>
+  const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+  if (!motion.matches && connection?.saveData !== true) {
+    for (const film of document.querySelectorAll<HTMLVideoElement>('video.bg-film')) {
+      void film.play();
+    }
+  }
+</script>
