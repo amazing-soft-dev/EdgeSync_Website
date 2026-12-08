@@ -1,0 +1,25 @@
+import { expect, test } from '@playwright/test';
+
+/** Alive presence T12. Titles sit on the photographs. */
+
+test.describe('use-case tiles', () => {
+  test('T12: use-case titles sit on the photos', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const cards = page.locator('[data-use-cases] li');
+    await expect(cards).toHaveCount(3);
+    for (const card of await cards.all()) {
+      const img = card.locator('img');
+      const title = card.locator('h3');
+      const imgBox = await img.boundingBox();
+      const titleBox = await title.boundingBox();
+      expect(imgBox).not.toBeNull();
+      expect(titleBox).not.toBeNull();
+      const mid = titleBox!.y + titleBox!.height / 2;
+      expect(mid).toBeGreaterThanOrEqual(imgBox!.y);
+      expect(mid).toBeLessThanOrEqual(imgBox!.y + imgBox!.height);
+      expect((await img.getAttribute('alt'))?.trim()).toBeTruthy();
+      await expect(card.locator('video')).toHaveCount(0);
+    }
+  });
+});
