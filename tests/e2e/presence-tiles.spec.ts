@@ -23,3 +23,13 @@ test.describe('use-case tiles', () => {
     }
   });
 });
+
+test.describe('still pages', () => {
+  for (const path of ['/about', '/roles']) {
+    test(`T12: ${path} has no video`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.locator('video')).toHaveCount(0);
+      await expect(page.locator('main > section img.bg-photo')).toBeVisible();
+    });
+  }
+});
