@@ -104,7 +104,7 @@ export default function HeroSlider({ slides, children }: Props) {
       }}
       className="container-page flex min-h-svh flex-col pt-28 pb-8 md:pt-32"
     >
-      <div className="flex flex-1 items-center">
+      <div className="flex flex-1 items-end pb-4">
         <div>{children}</div>
       </div>
 
