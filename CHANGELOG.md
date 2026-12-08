@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.11.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.10.0...v0.11.0) (2026-12-08)
+
+
+### Features
+
+* **media:** weight the scrim under the headline ([499b41c](https://github.com/edgesynce/EdgeSync_Website/commit/499b41c52fb4ec0afd7e9e992e06302e9b28a347abff2a76c51bfbd9baa9ed62)), closes [#55](https://github.com/edgesynce/EdgeSync_Website/issues/55)
+* **pages:** point how-it-works at the console poster ([d908e2e](https://github.com/edgesynce/EdgeSync_Website/commit/d908e2e3ca67bfecd979d82cfd386b1b5b311596ef25d4ef5d002c6190485eaa)), closes [#55](https://github.com/edgesynce/EdgeSync_Website/issues/55)
+* **pages:** retire the circuit-board hero photo ([95f3ac6](https://github.com/edgesynce/EdgeSync_Website/commit/95f3ac6566d0af96f288a0dd3174df638fff1de2591560c3819c46deae128ded)), closes [#55](https://github.com/edgesynce/EdgeSync_Website/issues/55)
+
 ## [0.10.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.9.0...v0.10.0) (2026-12-08)
 
 
