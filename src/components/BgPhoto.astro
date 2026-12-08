@@ -1,9 +1,9 @@
 ---
 /**
- * A full-bleed photo behind a dark band, under a dark gradient so text stays readable (owner
- * request, 2026-12-07: simple dark backgrounds with Navy, maritime and industrial photos).
- * Photos live in public/images/photos as <name>-960.webp and <name>-1920.webp; sources and
- * licences are in docs/photo-credits.md. Decorative by default (empty alt).
+ * A full-bleed photo behind a dark band, under a gradient so text stays readable.
+ * Photos live in public/images/photos as <name>-960.webp and <name>-1920.webp.
+ * An optional film lives at public/videos/<video>.mp4 and plays over the still.
+ * Decorative by default (empty alt).
  *
  * Place it as the first child of a `relative isolate overflow-hidden` section.
  */
@@ -16,9 +16,11 @@ interface Props {
   shade?: 'strong' | 'medium';
   /** Above-the-fold photos load eagerly. */
   eager?: boolean;
+  /** Same-origin film name, without the extension. The still remains the poster. */
+  video?: string;
 }
 
-const { name, alt = '', position = 'center', shade = 'strong', eager = false } = Astro.props;
+const { name, alt = '', position = 'center', shade = 'strong', eager = false, video } = Astro.props;
 const base = `/images/photos/${name}`;
 ---
 
@@ -36,7 +38,22 @@ const base = `/images/photos/${name}`;
     class="bg-photo size-full object-cover"
     style={`object-position: ${position}`}
   />
+  {video && (
+    <video
+      class="bg-film absolute inset-0 size-full object-cover"
+      style={`object-position: ${position}`}
+      muted
+      loop
+      playsinline
+      autoplay
+      preload="metadata"
+      poster={`${base}-960.webp`}
+    >
+      <source src={`/videos/${video}.mp4`} type="video/mp4" />
+    </video>
+  )}
   <div
+    data-scrim
     class:list={[
       'absolute inset-0',
       shade === 'strong'
