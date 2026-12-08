@@ -1,0 +1,34 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Form from '../components/forms/Form';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Contact | EdgeSync"
+  description="Write to EdgeSync. Do not send classified or controlled information through this form."
+  headerTheme="light"
+>
+  <section class="band-light section-pad">
+    <div class="container-page grid max-w-3xl gap-8 pt-header">
+      <div class="mt-16">
+        <p class="eyebrow muted">Contact</p>
+        <h1 class="text-h1 mt-6">Contact</h1>
+        <p class="text-body-lg mt-6">
+          Email us at{' '}
+          <a class="prose-link" href={`mailto:${site.contact.general}`}>
+            {site.contact.general}
+          </a>
+          .
+        </p>
+      </div>
+      <Form
+        client:load
+        kind="contact"
+        action="/api/contact"
+        submitLabel="Send"
+        fallbackEmail={site.contact.general}
+      />
+    </div>
+  </section>
+</BaseLayout>

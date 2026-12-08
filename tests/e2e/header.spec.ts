@@ -2,8 +2,15 @@ import { expect, test } from '@playwright/test';
 import { site } from '../../src/config/site';
 import { headerLinks } from '../../src/lib/site';
 
-const expectedNames = ['EdgeSync', ...headerLinks(site).map((l) => l.label), site.cta.label];
-const expectedHrefs = ['/', ...headerLinks(site).map((l) => l.href), site.cta.href];
+const tabNames = ['EdgeSync', ...headerLinks(site).map((l) => l.label), site.cta.label];
+const barLinks = headerLinks(site).filter((link) => link.href);
+const expectedNames = ['EdgeSync', ...barLinks.map((l) => l.label), site.cta.label];
+const expectedHrefs = ['/', ...barLinks.map((l) => l.href), site.cta.href];
+const panelCount =
+  headerLinks(site).reduce(
+    (count, link) => count + (link.children?.length ?? (link.href ? 1 : 0)),
+    0,
+  ) + 1;
 
 test.describe('header at desktop width', () => {
   // T4, T5
@@ -23,7 +30,7 @@ test.describe('header at desktop width', () => {
   test('Tab visits every header link in order with a visible focus ring', async ({ page }) => {
     await page.goto('/');
     await page.keyboard.press('Tab'); // skip link
-    for (const name of expectedNames) {
+    for (const name of tabNames) {
       await page.keyboard.press('Tab');
       const focused = page.locator(':focus');
       await expect(focused).toHaveAccessibleName(name);
@@ -76,20 +83,19 @@ test.describe('header at phone width', () => {
     await page.goto('/');
     await expect(page.locator('#site-header a:visible')).toHaveCount(1);
     await expect(page.locator('#site-header a:visible')).toHaveAccessibleName('EdgeSync');
-    await expect(page.getByRole('button', { name: 'Menu' })).toHaveAttribute(
-      'aria-expanded',
-      'false',
-    );
+    await expect(
+      page.locator('#site-header').getByRole('button', { name: 'Menu' }),
+    ).toHaveAttribute('aria-expanded', 'false');
   });
 
   // T8, T9 in the real browser
   test('opens the menu and closes it with Escape', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('[data-menu-ready]')).toHaveAttribute('data-menu-ready', 'true');
-    const button = page.getByRole('button', { name: 'Menu' });
+    const button = page.locator('#site-header').getByRole('button', { name: 'Menu' });
     await button.click();
     await expect(button).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.locator('#mobile-menu-panel a')).toHaveCount(expectedNames.length - 1);
+    await expect(page.locator('#mobile-menu-panel a')).toHaveCount(panelCount);
     await page.keyboard.press('Escape');
     await expect(button).toHaveAttribute('aria-expanded', 'false');
     await expect(button).toBeFocused();
@@ -105,9 +111,13 @@ for (const [width, mobile] of [
     // T11, T12
     test(mobile ? 'uses the mobile header' : 'uses the inline links', async ({ page }) => {
       await page.goto('/');
-      await expect(page.getByRole('button', { name: 'Menu' })).toBeVisible({ visible: mobile });
+      await expect(page.locator('#site-header').getByRole('button', { name: 'Menu' })).toBeVisible({
+        visible: mobile,
+      });
       await expect(
-        page.locator('#site-header nav[aria-label="Main"] a[href="/defense"]'),
+        page
+          .locator('#site-header nav[aria-label="Main"]')
+          .getByRole('button', { name: 'Solutions' }),
       ).toBeVisible({
         visible: !mobile,
       });

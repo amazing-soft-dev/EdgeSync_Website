@@ -1,14 +1,15 @@
-import type { NavLink, SiteConfig } from '../config/site';
+import type { NavItem, NavLink, SiteConfig } from '../config/site';
 
-export interface HeaderLink extends NavLink {
+export interface HeaderLink extends NavItem {
   /** Icon-only links render an aria-hidden icon and carry the label as their accessible name. */
   iconOnly?: boolean;
   external?: boolean;
+  children?: NavLink[];
 }
 
-/** Header links in spec order: How it works · Defense · Industrial · Docs · Blog · GitHub icon. */
+/** Header links: How it works · Solutions · Docs · Blog · GitHub icon. */
 export function headerLinks(config: SiteConfig): HeaderLink[] {
-  const links: HeaderLink[] = [...config.nav];
+  const links: HeaderLink[] = config.nav.map((item) => ({ ...item }));
   if (config.github.enabled) {
     links.push({ label: 'GitHub', href: config.github.url, iconOnly: true, external: true });
   }

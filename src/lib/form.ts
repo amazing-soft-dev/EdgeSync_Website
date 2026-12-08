@@ -4,21 +4,6 @@
  * turns them into messages with `errorMessage`, and the API returns the codes as they are.
  */
 
-export const ROLES = [
-  'Engineer',
-  'Tech lead/architect',
-  'Program/product',
-  'Security',
-  'Other',
-] as const;
-
-export const ENVIRONMENTS = [
-  'Defense/DDIL',
-  'Industrial/energy',
-  'Maritime/transport',
-  'Other',
-] as const;
-
 /** Hidden field that people never see or fill. Anything in it marks the submission as a bot. */
 export const HONEYPOT = 'company_website';
 
@@ -42,42 +27,6 @@ export interface Field {
 const consent: Field = { name: 'consent', label: 'Consent', type: 'checkbox', required: true };
 
 export const FORMS = {
-  /** Design partner application (spec C2). */
-  apply: [
-    { name: 'name', label: 'Name', type: 'text', required: true, max: 200, autocomplete: 'name' },
-    {
-      name: 'email',
-      label: 'Work email',
-      type: 'email',
-      required: true,
-      max: 254,
-      autocomplete: 'email',
-    },
-    {
-      name: 'organization',
-      label: 'Organization',
-      type: 'text',
-      required: true,
-      max: 200,
-      autocomplete: 'organization',
-    },
-    { name: 'role', label: 'Role', type: 'select', required: false, options: ROLES },
-    {
-      name: 'environment',
-      label: 'Environment',
-      type: 'select',
-      required: false,
-      options: ENVIRONMENTS,
-    },
-    {
-      name: 'description',
-      label: 'Short description',
-      type: 'textarea',
-      required: false,
-      max: 500,
-    },
-    consent,
-  ],
   /** General contact (spec C7). */
   contact: [
     { name: 'name', label: 'Name', type: 'text', required: true, max: 200, autocomplete: 'name' },

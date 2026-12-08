@@ -1,10 +1,10 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ClaimRows from '../components/ClaimRows.astro';
-import Button from '../components/Button.astro';
-import { site } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ClaimRows from '../../components/ClaimRows.astro';
+import Button from '../../components/Button.astro';
+import { site } from '../../config/site';
 
 /**
  * Spec C4. The page ends on its own design-partner call to action, so the footer band is off.
@@ -168,12 +168,12 @@ const deployment = [
   <section id="cta" aria-labelledby="cta-heading" class="band-dark section-pad">
     <div class="container-page">
       <SectionHeading
-        eyebrow="Design partners"
+        eyebrow="Open roles"
         id="cta-heading"
         title="Have a site that can't count on the WAN?"
       />
       <p class="text-body-lg mt-10 max-w-[40rem]">
-        Design partners get early builds and a say in the roadmap.
+        We're hiring the team that will build the prototype. See the open roles.
       </p>
       <Button href={site.cta.href} class="mt-10">
         {site.cta.label}

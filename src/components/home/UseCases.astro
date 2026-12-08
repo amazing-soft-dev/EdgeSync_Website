@@ -8,20 +8,21 @@ const cases = [
     alt: 'An aircraft carrier across a bay at sunset',
     title: 'Defense software integrators.',
     body: 'C2, logistics and maintenance apps that keep working through DDIL.',
-    href: '/defense',
+    href: '/solutions/defense',
   },
   {
     photo: 'industrial',
     alt: 'Wind turbines against a dusk sky',
     title: 'Industrial and energy.',
     body: 'Work orders, readings and inspections at sites with weak WAN links.',
-    href: '/industrial',
+    href: '/solutions/industrial',
   },
   {
     photo: 'maritime',
     alt: 'Cargo ships anchored at sea at night',
     title: 'Maritime and transportation.',
     body: 'Vessels keep records local and reconcile in port or over SATCOM.',
+    href: '/solutions/maritime',
   },
 ] as const;
 ---
@@ -54,24 +55,18 @@ const cases = [
           </div>
           <div class="flex flex-1 flex-col p-6 md:p-7">
             <h3 class="text-h5 font-sans font-medium">
-              {'href' in c ? (
-                <a href={c.href} class="link-sweep after:absolute after:inset-0">
-                  {c.title}
-                </a>
-              ) : (
-                c.title
-              )}
+              <a href={c.href} class="link-sweep after:absolute after:inset-0">
+                {c.title}
+              </a>
             </h3>
             <p class="text-body-lg muted mt-3 flex-1">{c.body}</p>
-            {'href' in c && (
-              <span
-                aria-hidden="true"
-                class="text-ui mt-6 inline-flex items-center gap-2 font-medium"
-              >
-                Learn more
-                <span class="transition-transform group-hover:translate-x-1">→</span>
-              </span>
-            )}
+            <span
+              aria-hidden="true"
+              class="text-ui mt-6 inline-flex items-center gap-2 font-medium"
+            >
+              Learn more
+              <span class="transition-transform group-hover:translate-x-1">→</span>
+            </span>
           </div>
         </li>
       ))}

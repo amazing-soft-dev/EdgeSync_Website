@@ -2,38 +2,30 @@
 import SectionHeading from '../SectionHeading.astro';
 import Button from '../Button.astro';
 import BgPhoto from '../BgPhoto.astro';
+import { openings } from '../../config/roles';
 import { site } from '../../config/site';
-
-/**
- * Spec B8 as a teaser (design review): the pitch and the program length, then the button. The
- * full terms, timeline and application live on /design-partners.
- */
 ---
 
 <section
-  id="design-partners"
+  id="roles"
   aria-labelledby="partners-heading"
   class="band-dark section-pad relative isolate overflow-hidden"
 >
   <BgPhoto name="partners" position="center 35%" shade="medium" />
   <div class="container-page">
-    <SectionHeading
-      eyebrow="Design partner program"
-      id="partners-heading"
-      title="Help shape EdgeSync and get it first."
-    />
-    <div
-      class="mt-10 grid gap-10 md:mt-14 md:grid-cols-[1.6fr_1fr] md:items-end md:gap-16"
-      data-reveal
-    >
-      <p class="text-statement font-display max-w-[46rem]">
-        We're looking for <strong class="text-accent font-normal">3–5 engineering teams</strong>{' '}
-        with a real, near-term disconnected-operations problem.
-      </p>
-      <div class="grid gap-6 md:justify-items-end">
-        <p class="text-body-lg muted md:text-right">About 6 months of early builds.</p>
-        <Button href={site.cta.href}>{site.cta.label}</Button>
-      </div>
-    </div>
+    <SectionHeading eyebrow="Open roles" id="partners-heading" title="See the open roles." />
+    <ul class="mt-10 grid gap-6 md:grid-cols-3" data-reveal>
+      {openings.map((role) => (
+        <li>
+          <a href={`/roles/${role.id}`} class="hover-card block h-full border border-white/15 p-6">
+            <h3 class="text-h5 font-sans font-medium">{role.title}</h3>
+            <p class="text-body mt-3 text-paper-50/80">{role.summary}</p>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <Button href={site.cta.href} class="mt-10">
+      {site.cta.label}
+    </Button>
   </div>
 </section>

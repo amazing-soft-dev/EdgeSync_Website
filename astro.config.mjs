@@ -11,6 +11,11 @@ const site = process.env.SITE_URL ?? 'http://localhost:4321';
 export default defineConfig({
   site,
   output: 'static',
+  redirects: {
+    '/design-partners': '/roles',
+    '/defense': '/solutions/defense',
+    '/industrial': '/solutions/industrial',
+  },
   // No KV sessions and no Cloudflare Images binding: images are optimized at build time.
   session: false,
   adapter: cloudflare({ imageService: 'compile' }),

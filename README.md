@@ -108,7 +108,7 @@ To check the build without deploying, run `npm run build && npx wrangler deploy 
 
 ### Form settings
 
-The form endpoints (`/api/apply` and `/api/contact`) read two runtime settings of the Worker. They are not build variables.
+The form endpoint (`/api/contact`) reads two runtime settings of the Worker. They are not build variables.
 
 - **`FORM_WEBHOOK_URL`** (secret, needed for forms to send): where valid submissions are posted as JSON. Set it under **Worker → Settings → Variables and secrets** as type _Secret_, or run `npx wrangler secret put FORM_WEBHOOK_URL`. Until it is set, the endpoints answer 503 and the forms show an "email us" message. The URL is never returned to visitors or written to logs.
 - **`FORM_RATE_LIMIT`** (KV namespace, optional): keeps the limit of 5 submissions per address per 10 minutes across Worker instances. Without it, each instance keeps its own count in memory. To add it, run:

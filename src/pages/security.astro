@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+---
+
+<BaseLayout
+  title="Security | EdgeSync"
+  description="How to report a vulnerability in EdgeSync."
+  headerTheme="light"
+>
+  <article class="band-light section-pad">
+    <div class="container-page max-w-3xl pt-header">
+      <p class="eyebrow muted mt-16">Security</p>
+      <h1 class="text-h1 mt-6">Security</h1>
+      <h2 class="text-h3 mt-10">Vulnerability disclosure</h2>
+      <p class="text-body-lg mt-6">
+        Report a vulnerability to {site.contact.security}. Give us a reasonable time to respond
+        before you publish details.
+      </p>
+      <p class="text-body-lg mt-6">
+        We will not pursue legal action against researchers who report vulnerabilities in good faith
+        and follow this policy.
+      </p>
+    </div>
+  </article>
+</BaseLayout>
