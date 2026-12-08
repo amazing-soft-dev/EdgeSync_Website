@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.11.0...v0.12.0) (2026-12-08)
+
+
+### Features
+
+* **home:** set the hero headline to display scale ([5db9d3b](https://github.com/edgesynce/EdgeSync_Website/commit/5db9d3bc3994653e6deeaa5acf1a52fccdfc9cc5430ec0bfb5d2bd43ee218b3c)), closes [#57](https://github.com/edgesynce/EdgeSync_Website/issues/57)
+
 ## [0.11.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.10.0...v0.11.0) (2026-12-08)
 
 
