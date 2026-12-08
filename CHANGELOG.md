@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.1](https://github.com/edgesynce/EdgeSync_Website/compare/v0.12.0...v0.12.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **home:** use the link sweep on the booking call ([4c019a5](https://github.com/edgesynce/EdgeSync_Website/commit/4c019a5e2a46881534d38b0b6704def904f725b0b511a318f9c21ad753c50785))
+* **home:** use the link sweep on the booking call ([925f1f4](https://github.com/edgesynce/EdgeSync_Website/commit/925f1f426cf05868fcd86ee2cc2b0a3a1e8e576232a2b18f48c87984616f292c))
+
 ## [0.12.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.11.0...v0.12.0) (2026-12-08)
 
 
