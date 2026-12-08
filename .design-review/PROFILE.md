@@ -15,9 +15,12 @@
 - Northridge-derived system: warm neutral dark/light bands, square corners, no shadows, serif
   display (Hedvig Letters Serif) over a geometric sans (TASA Orbiter), one accent (signal amber).
 - Imagery: in-house diagrams and terminal captures, plus licensed dark photos (Navy ships, maritime,
-  industrial) behind the dark bands, under a dark overlay (owner, 2026-12-07; supersedes spec Part E's
-  no-stock rule). Still no soldiers, camouflage, government imagery (DVIDS, navy.mil) or
-  globe-with-lines clichés. Sources and licences: `docs/photo-credits.md`.
+  industrial) behind the dark bands. The overlay is a left-to-right gradient, darker under the type
+  and lighter toward the subject, and a phone uses that same gradient (owner, 2026-12-08). Four
+  heroes play a same-origin film of a finished ship, a turbine field, or people at a console; the
+  poster stays when motion is reduced or the connection is saving data. Still no soldiers,
+  camouflage, government imagery (DVIDS, navy.mil), circuit-board heroes, or globe-with-lines
+  clichés. Sources and licences: `docs/photo-credits.md`.
 - Every capability shows a status label from the claims register (`src/content/claims.yml`).
 - Motion is quiet and respects `prefers-reduced-motion`; pages must work with JavaScript off.
 

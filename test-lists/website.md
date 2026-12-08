@@ -34,7 +34,7 @@
 - R24: On Cloudflare, the form endpoints check every submission again on the server, rate-limit each IP, and never expose the forwarding secret. Every response carries the security headers from Part F (HSTS, strict CSP, nosniff, Referrer-Policy).
 - R25: Interactive elements give hover and focus feedback, and sections reveal on scroll only when JavaScript runs and motion is allowed; with either off, everything is visible (design review 2026-12-07).
 - R26: The home code sample sits in a macOS-style terminal window (owner, 2026-12-07).
-- R27: Dark bands carry a licensed Navy, maritime or industrial photo under a dark overlay; decorative photos are hidden from assistive tech and card photos have alt text (owner, 2026-12-07).
+- R27: Dark bands carry a licensed Navy, maritime or industrial photo under a dark overlay; decorative photos are hidden from assistive tech and card photos have alt text (owner, 2026-12-07). Changed 2026-12-08: the overlay is a side gradient, the same on a phone, and the home how-it-works band is a plain dark band so paragraphs are not sitting on a photo.
 - R28: /legal/privacy, /legal/terms, /legal/accessibility, /security, /contact, and /blog/ each return 200, and every footer link to them resolves. Approved by Paul, 2026-12-07.
 - R29: Public text on those pages and on the team cards stays within docs 01, 02, and external/. A scan of the built HTML finds none of the confidential terms named in the plan (Bayou, PowerSync, NATS, JetStream, HLC, SPIFFE).
 - R30: /contact shows the CUI notice, a consent checkbox linking to /legal/privacy, and hello@edgesync.example as text. A no-JavaScript submit reaches the contact endpoint.
