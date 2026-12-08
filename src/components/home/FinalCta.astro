@@ -20,7 +20,9 @@ import { site } from '../../config/site';
       </h2>
       <p class="text-body-lg muted mt-6 max-w-[32rem]">{site.closing.body}</p>
       <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <Button href={site.cta.href}>{site.cta.label}</Button>
+        <Button href={site.cta.href} tone="signal">
+          {site.cta.label}
+        </Button>
         {site.bookingUrl && (
           <a
             href={site.bookingUrl}

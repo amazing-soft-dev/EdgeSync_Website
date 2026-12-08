@@ -17,6 +17,19 @@ async function openWithClock(page: Page) {
   await expect(slider(page)).toHaveAttribute('data-hero-ready', 'true');
 }
 
+test.describe('hero display scale', () => {
+  test('T11: the hero heading is between 72px and 100px', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/');
+    const size = await page
+      .locator('#hero-heading')
+      .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(size).toBeGreaterThanOrEqual(72);
+    expect(size).toBeLessThanOrEqual(100);
+    await expect(page.locator('#hero-heading')).toHaveText("Keep data moving when networks don't.");
+  });
+});
+
 test.describe('hero copy (test list R5)', () => {
   // T22
   test('shows the B1 eyebrow and headline', async ({ page }) => {

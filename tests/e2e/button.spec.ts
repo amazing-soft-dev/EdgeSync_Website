@@ -11,6 +11,29 @@ test.describe('button (test list R11, R13)', () => {
   const cta = (page: import('@playwright/test').Page) =>
     page.locator('#site-header').getByRole('link', { name: 'See open roles' });
 
+  test('T7: the hero button uses an amber fill', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('#hero').getByRole('link', { name: 'See open roles' });
+    const paint = await colors(button);
+    expect(paint.bg).toBe('rgb(232, 163, 61)');
+    expect(paint.fg).toBe('rgb(8, 8, 8)');
+  });
+
+  test('T8: the about header button stays paper or ink', async ({ page }) => {
+    await page.goto('/about');
+    const button = page.locator('#site-header').getByRole('link', { name: 'See open roles' });
+    const paint = await colors(button);
+    expect(paint.bg).not.toBe('rgb(232, 163, 61)');
+  });
+
+  test('T13: the closing button uses an amber fill', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('#cta').getByRole('link', { name: 'See open roles' });
+    const paint = await colors(button);
+    expect(paint.bg).toBe('rgb(232, 163, 61)');
+    expect(paint.fg).toBe('rgb(8, 8, 8)');
+  });
+
   // T69
   test('is square', async ({ page }) => {
     await page.goto('/');
