@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.8.1](https://github.com/edgesynce/EdgeSync_Website/compare/v0.8.0...v0.8.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** bump oxc-transform-react from 0.156.0 to 0.158.0 ([f145f41](https://github.com/edgesynce/EdgeSync_Website/commit/f145f41f79e03123a756591196aaef59fb0016cf6ac781ccc7fa0c2422645d60))
+
 ## [0.8.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.7.0...v0.8.0) (2026-12-08)
 
 
