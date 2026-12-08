@@ -26,6 +26,14 @@ test.describe('button (test list R11, R13)', () => {
     expect(paint.bg).not.toBe('rgb(232, 163, 61)');
   });
 
+  test('T13: the closing button uses an amber fill', async ({ page }) => {
+    await page.goto('/');
+    const button = page.locator('#cta').getByRole('link', { name: 'See open roles' });
+    const paint = await colors(button);
+    expect(paint.bg).toBe('rgb(232, 163, 61)');
+    expect(paint.fg).toBe('rgb(8, 8, 8)');
+  });
+
   // T69
   test('is square', async ({ page }) => {
     await page.goto('/');
