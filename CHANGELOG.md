@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.8.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.7.0...v0.8.0) (2026-12-08)
+
+
+### Features
+
+* **docs:** add the docs sidebar and the planned guides ([9a38825](https://github.com/amazing-soft-dev/edge-sync/commit/9a38825e2fa8c7886e3e8acb00abd1166e1023ab3d49986f62d1cb73c0cdf483))
+* **docs:** add the docs sidebar and the planned guides ([20799fd](https://github.com/amazing-soft-dev/edge-sync/commit/20799fd5e7ca07e5cba2f777fefa55066a6c1fba6bd911f6179f6a5e3f828fad)), closes [#9](https://github.com/amazing-soft-dev/edge-sync/issues/9)
+* **docs:** add the federal reference library ([e505d1e](https://github.com/amazing-soft-dev/edge-sync/commit/e505d1ebbfdf4dcef5a5e9c567c097ab4f639ccf6eadcfce1fd6b68551bc8373)), closes [#9](https://github.com/amazing-soft-dev/edge-sync/issues/9)
+* **seo:** add the sitemap, robots.txt, and the blog RSS feed ([6ea9d45](https://github.com/amazing-soft-dev/edge-sync/commit/6ea9d450b78cdd8ae03de4cfd2f8f833dc87a0b837fe61eee7a0bc13b985ddc9)), closes [#9](https://github.com/amazing-soft-dev/edge-sync/issues/9)
+
+
+### Bug Fixes
+
+* **docs:** drop the word certified from the federal library ([824f5b6](https://github.com/amazing-soft-dev/edge-sync/commit/824f5b6fe19b647fef125639a44223ffdbcd97b70cd279383d060eeaec5f8512)), closes [#9](https://github.com/amazing-soft-dev/edge-sync/issues/9)
+
 ## [0.7.0](https://github.com/amazing-soft-dev/edge-sync/compare/v0.6.0...v0.7.0) (2026-12-08)
 
 
