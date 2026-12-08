@@ -12,13 +12,15 @@ interface Props {
   id?: string;
   photo?: string;
   photoPosition?: string;
+  /** Same-origin film played over the photo. See BgPhoto. */
+  video?: string;
 }
 
-const { eyebrow, title, id = 'page-heading', photo, photoPosition } = Astro.props;
+const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Astro.props;
 ---
 
 <section aria-labelledby={id} class="band-dark relative isolate overflow-hidden">
-  {photo && <BgPhoto name={photo} position={photoPosition} eager />}
+  {photo && <BgPhoto name={photo} position={photoPosition} video={video} eager />}
   <div class="container-page pt-header">
     <div class="pt-16 pb-20 md:pt-24 md:pb-28">
       <p class="eyebrow muted">{eyebrow}</p>
