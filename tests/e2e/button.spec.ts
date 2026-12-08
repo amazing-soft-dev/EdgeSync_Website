@@ -19,6 +19,13 @@ test.describe('button (test list R11, R13)', () => {
     expect(paint.fg).toBe('rgb(8, 8, 8)');
   });
 
+  test('T8: the about header button stays paper or ink', async ({ page }) => {
+    await page.goto('/about');
+    const button = page.locator('#site-header').getByRole('link', { name: 'See open roles' });
+    const paint = await colors(button);
+    expect(paint.bg).not.toBe('rgb(232, 163, 61)');
+  });
+
   // T69
   test('is square', async ({ page }) => {
     await page.goto('/');
