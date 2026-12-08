@@ -13,3 +13,9 @@ updates:
       prefix: fix                     # runtime dependency bumps become patch releases
       prefix-development: build       # dev-only bumps don't trigger a release
       include: scope
+    ignore:
+      # @astrojs/react 7.1.9 and @vitejs/plugin-react 6.3.1 reject 0.157.0+.
+      # Drop this ignore once those peers accept a newer oxc-transform-react.
+      - dependency-name: oxc-transform-react
+        versions:
+          - ">= 0.157.0"
