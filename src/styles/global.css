@@ -173,10 +173,31 @@
     .bg-film {
       display: none !important;
     }
+
+    .bg-photo {
+      animation: none !important;
+    }
+  }
+}
+
+@keyframes photo-drift {
+  from {
+    transform: scale(1);
+  }
+  to {
+    transform: scale(1.06);
   }
 }
 
 @layer components {
+  .bg-photo {
+    animation: photo-drift 18s ease-in-out infinite alternate;
+  }
+
+  :has(> .bg-film) > .bg-photo {
+    animation-name: none;
+  }
+
   /* Full-width section bands (Northridge alternates dark, light and grey). */
   .band-dark {
     background: var(--color-ink-900);
