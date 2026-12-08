@@ -128,6 +128,7 @@ test('built pages do not contain confidential product terms', () => {
     'dist/client/about',
     'dist/client/roles',
     'dist/client/solutions',
+    'dist/client/docs',
   ];
   const hits: string[] = [];
   for (const root of roots) {

@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { docsPaths } from '../../src/config/docs';
 import { expectNoA11yViolations } from '../support/axe';
 
 /** Every page built so far. Later issues add their routes here. */
@@ -14,6 +15,7 @@ const PAGES = [
   '/security',
   '/legal/privacy',
   '/blog/',
+  ...docsPaths(),
   '/thanks',
   '/form-error',
   '/this-page-does-not-exist',

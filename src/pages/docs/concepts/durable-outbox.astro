@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Durable outbox"
+  description="Changes wait, in order, until a link can carry them."
+  planned
+>
+  <p>
+    The application saves its own record first. EdgeSync is designed to keep the change that must
+    sync, in order, until a link can carry it. A repeated delivery is recognized so it does not
+    apply twice.
+  </p>
+  <p>
+    The status of that behavior is on
+    <a class="prose-link" href="/how-it-works">
+      How it works
+    </a>
+    . This page does not move it.
+  </p>
+</DocsLayout>
