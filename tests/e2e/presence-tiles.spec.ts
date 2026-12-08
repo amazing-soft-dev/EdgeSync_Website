@@ -45,3 +45,28 @@ test.describe('still pages', () => {
     });
   }
 });
+
+test.describe('still photo motion', () => {
+  test('T15: still photos drift only when motion is allowed', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/about');
+    const allowed = await page
+      .locator('main > section img.bg-photo')
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(allowed).toBe('photo-drift');
+
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await page.goto('/about');
+    const reduced = await page
+      .locator('main > section img.bg-photo')
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(reduced).toBe('none');
+
+    await page.emulateMedia({ reducedMotion: 'no-preference' });
+    await page.goto('/solutions/defense');
+    const filmed = await page
+      .locator('main > section img.bg-photo')
+      .evaluate((el) => getComputedStyle(el).animationName);
+    expect(filmed).toBe('none');
+  });
+});
