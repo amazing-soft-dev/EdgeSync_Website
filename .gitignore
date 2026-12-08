@@ -167,3 +167,6 @@ playwright-report/
 
 # senior-design-review outputs (screenshots, reports)
 .design-review/runs/
+.hover.mjs
+.shot.mjs
+.design-review/PROFILE.md
