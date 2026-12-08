@@ -41,9 +41,7 @@ test.describe('capabilities and use cases (spec B4, B6)', () => {
     expect(lefts).toBe(1);
   });
 
-  test('shows the three B6 use cases; Defense and Industrial link to their pages', async ({
-    page,
-  }) => {
+  test('shows the three use cases, each linking to its page', async ({ page }) => {
     await page.goto('/');
     const section = page.locator('#use-cases');
     await expect(section.locator('h3')).toHaveText([
@@ -53,12 +51,15 @@ test.describe('capabilities and use cases (spec B4, B6)', () => {
     ]);
     await expect(
       section.getByRole('link', { name: 'Defense software integrators.' }),
-    ).toHaveAttribute('href', '/defense');
+    ).toHaveAttribute('href', '/solutions/defense');
     await expect(section.getByRole('link', { name: 'Industrial and energy.' })).toHaveAttribute(
       'href',
-      '/industrial',
+      '/solutions/industrial',
     );
-    await expect(section.getByRole('link')).toHaveCount(2);
+    await expect(
+      section.getByRole('link', { name: 'Maritime and transportation.' }),
+    ).toHaveAttribute('href', '/solutions/maritime');
+    await expect(section.getByRole('link')).toHaveCount(3);
   });
 });
 

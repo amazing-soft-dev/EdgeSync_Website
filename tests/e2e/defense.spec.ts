@@ -3,7 +3,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('defense page (spec C3)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/defense');
+    await page.goto('/solutions/defense');
   });
 
   test('frames the mission and defines DDIL once, in plain words', async ({ page }) => {
@@ -47,19 +47,16 @@ test.describe('defense page (spec C3)', () => {
     );
   });
 
-  test('lists the ways to work with us, linking the design-partner program', async ({ page }) => {
+  test('lists the ways to work with us, linking the open roles', async ({ page }) => {
     const paths = page.locator('#work-with-us h3');
     await expect(paths).toHaveText([
       'Evaluation license',
-      'Design-partner program',
+      'Open roles',
       'SBIR/STTR',
       'OTA through consortia or teaming',
       'CSO marketplaces',
     ]);
-    await expect(paths.getByRole('link', { name: 'Design-partner program' })).toHaveAttribute(
-      'href',
-      '/design-partners',
-    );
+    await expect(paths.getByRole('link', { name: 'Open roles' })).toHaveAttribute('href', '/roles');
     await expect(page.locator('#work-with-us')).toContainText('Sep 30, 2031');
   });
 
@@ -70,7 +67,7 @@ test.describe('defense page (spec C3)', () => {
 
 // T99: one name for the department, used consistently.
 test('uses "DoD" and neither long-form department name', () => {
-  const html = readFileSync('dist/client/defense/index.html', 'utf8');
+  const html = readFileSync('dist/client/solutions/defense/index.html', 'utf8');
   expect(html).not.toMatch(/Department of (War|Defense)/);
   expect(html).toContain('DoD');
 });
@@ -79,7 +76,7 @@ test('uses "DoD" and neither long-form department name', () => {
 for (const width of [320, 390, 810, 1199, 1200, 1440]) {
   test(`defense does not scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/defense');
+    await page.goto('/solutions/defense');
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

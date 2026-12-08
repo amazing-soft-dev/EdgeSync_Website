@@ -12,12 +12,12 @@ const WEBHOOK = 'https://hooks.example.test/secret-path-123';
 const valid = {
   name: 'Ana Ruiz',
   email: 'ana@example.com',
-  organization: 'Example Integrators',
+  message: 'Hello',
   consent: 'on',
 };
 
 const post = (body: unknown, type = 'application/json') =>
-  new Request('https://edgesync.test/api/apply', {
+  new Request('https://edgesync.test/api/contact', {
     method: 'POST',
     headers: { 'content-type': type },
     body: type === 'application/json' ? JSON.stringify(body) : (body as string),
@@ -27,7 +27,7 @@ function setup(overrides: Partial<HandlerOptions> = {}) {
   const fetchFn = vi.fn(async () => new Response('ok', { status: 200 }));
   const log = vi.fn();
   const options: HandlerOptions = {
-    kinds: ['apply'],
+    kinds: ['contact'],
     ip: '203.0.113.7',
     webhookUrl: WEBHOOK,
     store: new MemoryStore(),
@@ -49,7 +49,7 @@ describe('form endpoint (test list R24)', () => {
     const [url, init] = fetchFn.mock.calls[0] as unknown as [string, RequestInit];
     expect(url).toBe(WEBHOOK);
     expect(JSON.parse(init.body as string)).toMatchObject({
-      form: 'apply',
+      form: 'contact',
       ...valid,
       consent: 'yes',
     });
@@ -58,7 +58,7 @@ describe('form endpoint (test list R24)', () => {
   // T127
   it('answers 405 with Allow: POST to a GET', async () => {
     const { options } = setup();
-    const response = await handleForm(new Request('https://edgesync.test/api/apply'), options);
+    const response = await handleForm(new Request('https://edgesync.test/api/contact'), options);
     expect(response.status).toBe(405);
     expect(response.headers.get('allow')).toBe('POST');
   });
@@ -160,15 +160,23 @@ describe('form endpoint (test list R24)', () => {
 
   it('picks the form kind from the allowed list only', async () => {
     const { options, fetchFn } = setup({ kinds: ['contact', 'public-sector'] });
-    const body = { form: 'public-sector', ...valid, message: 'Hello' };
+    const body = {
+      form: 'public-sector',
+      ...valid,
+      organization: 'Example Integrators',
+      message: 'Hello',
+    };
     expect((await handleForm(post(body), options)).status).toBe(200);
     const sent = JSON.parse(
       (fetchFn.mock.calls[0] as unknown as [string, RequestInit])[1].body as string,
     );
     expect(sent.form).toBe('public-sector');
     // An unknown kind falls back to the endpoint's first kind (contact), which needs a message.
-    const odd = await handleForm(post({ form: 'apply', ...valid }), options);
-    expect(await odd.json()).toEqual({ errors: { message: 'required' } });
+    const odd = await handleForm(
+      post({ form: 'apply', name: 'Ana', email: 'ana@example.com' }),
+      options,
+    );
+    expect(await odd.json()).toEqual({ errors: { message: 'required', consent: 'required' } });
   });
 
   describe('without JavaScript (form-encoded posts)', () => {

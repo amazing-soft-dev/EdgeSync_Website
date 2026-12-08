@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 
 test.describe('industrial page (spec C4)', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/industrial');
+    await page.goto('/solutions/industrial');
   });
 
   // T102
@@ -32,10 +32,10 @@ test.describe('industrial page (spec C4)', () => {
   });
 
   // T103
-  test('ends on a call to action that leads to the design partner page', async ({ page }) => {
-    const ctas = page.locator('main').getByRole('link', { name: 'Apply as a design partner' });
+  test('ends on a call to action that leads to the open roles', async ({ page }) => {
+    const ctas = page.locator('main').getByRole('link', { name: 'See open roles' });
     await ctas.last().click();
-    await expect(page).toHaveURL(/\/design-partners\/?$/);
+    await expect(page).toHaveURL(/\/roles\/?$/);
   });
 
   test('leaves out the footer band, since the page has its own call to action', async ({
@@ -49,7 +49,7 @@ test.describe('industrial page (spec C4)', () => {
 for (const width of [320, 390, 810, 1199, 1200, 1440]) {
   test(`industrial does not scroll sideways at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    await page.goto('/industrial');
+    await page.goto('/solutions/industrial');
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth),
     ).toBe(true);

@@ -3,8 +3,9 @@ import { buttonClass } from '../lib/button';
 
 interface Link {
   label: string;
-  href: string;
+  href?: string;
   external?: boolean;
+  children?: { label: string; href: string }[];
 }
 
 interface Props {
@@ -87,18 +88,37 @@ export default function MobileMenu({ links, cta }: Props) {
         className="bg-ink-900 text-paper-50 top-header fixed inset-x-0 bottom-0 overflow-y-auto px-4 pt-6 pb-10"
       >
         <ul className="flex flex-col gap-1">
-          {links.map((link) => (
-            <li key={link.href}>
-              <a
-                href={link.href}
-                onClick={() => close(false)}
-                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="block py-2 text-[1.75rem] leading-tight font-medium"
-              >
-                {link.label}
-              </a>
-            </li>
-          ))}
+          {links.map((link) =>
+            link.children ? (
+              <li key={link.label}>
+                <p className="text-ui pt-4 pb-1 tracking-wide uppercase opacity-70">{link.label}</p>
+                <ul>
+                  {link.children.map((child) => (
+                    <li key={child.href}>
+                      <a
+                        href={child.href}
+                        onClick={() => close(false)}
+                        className="block py-2 text-[1.75rem] leading-tight font-medium"
+                      >
+                        {child.label}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ) : (
+              <li key={link.href}>
+                <a
+                  href={link.href}
+                  onClick={() => close(false)}
+                  {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  className="block py-2 text-[1.75rem] leading-tight font-medium"
+                >
+                  {link.label}
+                </a>
+              </li>
+            ),
+          )}
         </ul>
         <a href={cta.href} onClick={() => close(false)} className={`${buttonClass('light')} mt-10`}>
           {cta.label}

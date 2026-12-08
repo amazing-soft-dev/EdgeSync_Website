@@ -8,11 +8,17 @@ export interface NavLink {
   href: string;
 }
 
+export interface NavItem {
+  label: string;
+  href?: string;
+  children?: NavLink[];
+}
+
 export interface SiteConfig {
   name: string;
   tagline: string;
   description: string;
-  nav: NavLink[];
+  nav: NavItem[];
   cta: NavLink;
   /** The closing call to action (spec B11), on the home page and in the footer band. */
   closing: { heading: string; body: string };
@@ -33,12 +39,18 @@ export const site: SiteConfig = {
     'EdgeSync is an embeddable, offline-first sync engine for apps on disconnected networks. Local SQLite, durable outbox, declared conflict policies, air-gap ready.',
   nav: [
     { label: 'How it works', href: '/how-it-works' },
-    { label: 'Defense', href: '/defense' },
-    { label: 'Industrial', href: '/industrial' },
+    {
+      label: 'Solutions',
+      children: [
+        { label: 'Defense', href: '/solutions/defense' },
+        { label: 'Industrial', href: '/solutions/industrial' },
+        { label: 'Maritime', href: '/solutions/maritime' },
+      ],
+    },
     { label: 'Docs', href: '/docs/' },
     { label: 'Blog', href: '/blog/' },
   ],
-  cta: { label: 'Apply as a design partner', href: '/design-partners' },
+  cta: { label: 'See open roles', href: '/roles' },
   closing: {
     heading: 'Have a disconnected-operations problem?',
     body: "Tell us about it. We'll reply within two business days.",
@@ -52,14 +64,15 @@ export const site: SiteConfig = {
         { label: 'How it works', href: '/how-it-works' },
         { label: 'Docs', href: '/docs/' },
         { label: 'GitHub', href: 'https://github.com/edgesync' },
-        { label: 'Design partners', href: '/design-partners' },
+        { label: 'Open roles', href: '/roles' },
       ],
     },
     {
       heading: 'Solutions',
       links: [
-        { label: 'Defense', href: '/defense' },
-        { label: 'Industrial', href: '/industrial' },
+        { label: 'Defense', href: '/solutions/defense' },
+        { label: 'Industrial', href: '/solutions/industrial' },
+        { label: 'Maritime', href: '/solutions/maritime' },
       ],
     },
     {

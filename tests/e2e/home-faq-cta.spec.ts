@@ -43,7 +43,7 @@ test.describe('FAQ (spec B10)', () => {
     await expect(page.locator('[data-faq]')).toHaveAttribute('data-faq-ready', 'true');
     await page.locator('#faq-q-1').click();
     await expect(page.locator('#faq-a-1')).toHaveText(
-      "Not yet. We're building the prototype with design partners.",
+      "Not yet. We're hiring the team that will build the prototype.",
     );
     await page.locator('#faq-q-4').click();
     await expect(page.locator('#faq-a-4')).toHaveText(
@@ -69,14 +69,14 @@ test.describe('FAQ (spec B10)', () => {
 });
 
 test.describe('final CTA (spec B11)', () => {
-  test('closes the page with the B11 copy and the apply button', async ({ page }) => {
+  test('closes the page with the B11 copy and the open-roles link', async ({ page }) => {
     await page.goto('/');
     const cta = page.locator('#cta');
     await expect(cta.locator('h2')).toHaveText('Have a disconnected-operations problem?');
     await expect(cta).toContainText("Tell us about it. We'll reply within two business days.");
-    await expect(cta.getByRole('link', { name: 'Apply as a design partner' })).toHaveAttribute(
+    await expect(cta.getByRole('link', { name: 'See open roles' })).toHaveAttribute(
       'href',
-      '/design-partners',
+      '/roles',
     );
     // Q7: the booking link stays hidden until a booking URL is set.
     await expect(cta).not.toContainText('Book a 30-minute technical call');

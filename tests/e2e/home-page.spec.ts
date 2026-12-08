@@ -13,7 +13,7 @@ test.describe('home page as a whole (test list R4, R10, R12, R13)', () => {
       'how-it-works',
       'capabilities',
       'use-cases',
-      'design-partners',
+      'roles',
       'faq',
       'cta',
     ]);
