@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.12.2](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.12.1...v0.12.2) (2026-12-08)
+
+
+### Bug Fixes
+
+* **deps:** pin oxc-transform-react below the Astro peer range ([7dcc230](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7dcc2309194ca7e1e495a8faeb629c247f6f48a2b80ffb629101ea3c21c35bc5))
+* **deps:** pin oxc-transform-react below the Astro peer range ([7d97c50](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7d97c501b026c455ba94cfa61b510301c81d2e35488f0a5579e5a87ed23f7d29))
+
 ## [0.12.1](https://github.com/edgesynce/EdgeSync_Website/compare/v0.12.0...v0.12.1) (2026-12-08)
 
 
