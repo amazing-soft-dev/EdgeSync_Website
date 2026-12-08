@@ -166,4 +166,4 @@ test-results/
 playwright-report/
 
 # senior-design-review outputs (screenshots, reports)
-.design-review/runs/
+design-review/
