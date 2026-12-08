@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 
 /** Alive presence T1. Films stay on this origin. */
 
@@ -25,4 +25,20 @@ test.describe('hero film (T1)', () => {
       expect([...hosts].every((host) => host === pageHost)).toBe(true);
     });
   }
+});
+
+async function filmStaysPoster(page: Page) {
+  await page.goto('/solutions/defense');
+  const video = page.locator('main > section video');
+  if ((await video.count()) > 0) {
+    await expect.poll(() => video.evaluate((el: HTMLVideoElement) => el.paused)).toBe(true);
+  }
+  await expect(page.locator('main > section img.bg-photo')).toBeVisible();
+}
+
+test.describe('hero film fallback', () => {
+  test('T3: the poster stays when motion is reduced', async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await filmStaysPoster(page);
+  });
 });
