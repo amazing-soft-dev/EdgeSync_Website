@@ -19,10 +19,13 @@ interface Props {
 const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Astro.props;
 ---
 
-<section aria-labelledby={id} class="band-dark relative isolate overflow-hidden">
+<section
+  aria-labelledby={id}
+  class="band-dark relative isolate flex min-h-[72vh] flex-col justify-end overflow-hidden"
+>
   {photo && <BgPhoto name={photo} position={photoPosition} video={video} eager />}
   <div class="container-page pt-header">
-    <div class="pt-16 pb-20 md:pt-24 md:pb-28">
+    <div class="pt-16 pb-16 md:pt-20 md:pb-20">
       <p class="eyebrow muted">{eyebrow}</p>
       <h1 id={id} class="text-h1 mt-6 max-w-[44rem] md:text-[3.5rem]">
         {title}
