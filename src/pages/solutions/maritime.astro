@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ClaimRows from '../../components/ClaimRows.astro';
+import Button from '../../components/Button.astro';
+import { site } from '../../config/site';
+
+const workflows = [
+  {
+    name: 'Passage logs',
+    body: 'Written on board and reconciled when a link returns. Illustrative.',
+  },
+  {
+    name: 'Maintenance',
+    body: 'Recorded at sea and sent ahead of bulk files. Illustrative.',
+  },
+  {
+    name: 'Port paperwork',
+    body: 'Held locally until the ship is alongside. Illustrative.',
+  },
+];
+
+const rows = [
+  { id: 'cap-local-first', body: 'The vessel keeps working with the link down.' },
+  { id: 'cap-relays', body: 'A relay holds changes until a shore link appears.' },
+  { id: 'arch-hub', body: 'Reconciled data lands beside PostgreSQL ashore.' },
+];
+---
+
+<BaseLayout
+  title="EdgeSync for Maritime | Offline-First Sync for Vessels"
+  description="EdgeSync keeps vessel records local and syncs them in port or over a thin link. Workflows on this page are illustrative."
+  footerCta={false}
+>
+  <PageHero
+    photo="maritime"
+    eyebrow="Maritime"
+    title="Keep the record when the ship is out of range."
+  >
+    <Fragment slot="lede">
+      Vessels, depots, and port calls share one problem: the link is thin, late, or gone. EdgeSync
+      is designed to keep the local record and sync when a link allows.
+    </Fragment>
+  </PageHero>
+
+  <section id="problem" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="The problem"
+        id="problem-heading"
+        title="The voyage happens where the network does not."
+      />
+    </div>
+  </section>
+
+  <section id="workflows" class="band-grey section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Illustrative workflows"
+        id="workflows-heading"
+        title="Examples, not a shipped product claim."
+      />
+      <ul class="mt-14 grid gap-8 md:grid-cols-3">
+        {workflows.map((item) => (
+          <li class="border-t border-(--hairline) pt-5">
+            <h3 class="text-h5 font-sans font-medium">{item.name}</h3>
+            <p class="text-body-lg muted mt-3">{item.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section id="integration" class="band-light section-pad">
+    <div class="container-page">
+      <SectionHeading
+        eyebrow="Integration"
+        id="integration-heading"
+        title="Beside the systems you already run."
+      />
+      <ClaimRows items={rows} class="mt-14" />
+    </div>
+  </section>
+
+  <section id="cta" class="band-dark section-pad">
+    <div class="container-page">
+      <SectionHeading eyebrow="Open roles" id="cta-heading" title="See open roles." />
+      <Button href={site.cta.href} class="mt-10">
+        {site.cta.label}
+      </Button>
+    </div>
+  </section>
+</BaseLayout>

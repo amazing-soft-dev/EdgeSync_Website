@@ -64,7 +64,7 @@
 # B4: capabilities (home page). Status follows the closest B7 row.
 - id: cap-local-first
   claim: Local-first by default
-  pages: [/, /industrial]
+  pages: [/, /solutions/industrial, /solutions/maritime]
   status: In development
   evidence: null
   owner: Engineering
@@ -92,7 +92,7 @@
   review: 2027-01-06
 - id: cap-relays
   claim: Store-and-forward relays
-  pages: [/]
+  pages: [/, /solutions/maritime]
   status: In development
   evidence: null
   owner: Engineering
@@ -129,7 +129,7 @@
   review: 2027-01-06
 - id: arch-hub
   claim: Hub beside your PostgreSQL
-  pages: [/how-it-works, /industrial]
+  pages: [/how-it-works, /solutions/industrial, /solutions/maritime]
   status: In development
   evidence: null
   owner: Engineering
@@ -327,49 +327,49 @@
 # C3: defense. Security posture with honest statuses; Iron Bank is roadmap, not scheduled.
 - id: def-airgap-install
   claim: 'Air-gapped install, licensing and updates'
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-zarf
   claim: Zarf package
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-k8s
   claim: Runs on K3s and RKE2
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-fips-build
   claim: FIPS 140-3 crypto build
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-sbom-signed
   claim: SBOM and signed releases
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-stig-guide
   claim: STIG-aligned hardening guide
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: def-iron-bank
   claim: Iron Bank images
-  pages: [/defense]
+  pages: [/solutions/defense]
   status: Planned
   evidence: null
   owner: Engineering
@@ -379,28 +379,28 @@
 # C4: industrial.
 - id: ind-mqtt-bridge
   claim: MQTT bridge
-  pages: [/industrial]
+  pages: [/solutions/industrial]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: ind-on-prem
   claim: 'On-premises, no cloud required'
-  pages: [/industrial]
+  pages: [/solutions/industrial]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: ind-edge-gateway
   claim: Agent on an edge gateway
-  pages: [/industrial]
+  pages: [/solutions/industrial]
   status: Planned
   evidence: null
   owner: Engineering
   review: 2027-01-06
 - id: ind-arm64
   claim: ARM64 builds
-  pages: [/industrial]
+  pages: [/solutions/industrial]
   status: Planned
   evidence: null
   owner: Engineering

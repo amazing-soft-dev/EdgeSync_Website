@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { openings } from '../../config/roles';
+import { site } from '../../config/site';
+---
+
+<BaseLayout
+  title="Open roles | EdgeSync"
+  description="EdgeSync is hiring a DevOps engineer, a backend engineer, and a data and AI engineer."
+>
+  <PageHero photo="partners" eyebrow="Hiring" title="Open roles">
+    <Fragment slot="lede">
+      Three openings. To apply, email {site.contact.general} with the role in the subject.
+    </Fragment>
+  </PageHero>
+
+  <section class="band-light section-pad">
+    <div class="container-page">
+      <ul class="divide-y divide-(--hairline) border-y border-(--hairline)">
+        {openings.map((role) => (
+          <li class="hover-row py-8">
+            <a href={`/roles/${role.id}`} class="group grid gap-2 md:grid-cols-[1fr_auto]">
+              <span class="text-h4 font-sans font-medium">{role.title}</span>
+              <span class="text-ui muted">1 opening</span>
+              <span class="text-body-lg muted md:col-span-2">{role.summary}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

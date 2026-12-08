@@ -37,13 +37,12 @@ test.describe('hero copy (test list R5)', () => {
   });
 
   // T24, T25
-  test('links the primary CTA to /design-partners and the secondary to /how-it-works', async ({
-    page,
-  }) => {
+  test('links the primary CTA to /roles and the secondary to /how-it-works', async ({ page }) => {
     await page.goto('/');
-    await expect(
-      hero(page).getByRole('link', { name: 'Apply as a design partner' }),
-    ).toHaveAttribute('href', '/design-partners');
+    await expect(hero(page).getByRole('link', { name: 'See open roles' })).toHaveAttribute(
+      'href',
+      '/roles',
+    );
     await expect(hero(page).getByRole('link', { name: 'Read the architecture' })).toHaveAttribute(
       'href',
       '/how-it-works',
@@ -90,7 +89,7 @@ test.describe('hero slider (test list R13)', () => {
   // T79
   test('pauses while keyboard focus is inside the hero', async ({ page }) => {
     await openWithClock(page);
-    await hero(page).getByRole('link', { name: 'Apply as a design partner' }).focus();
+    await hero(page).getByRole('link', { name: 'See open roles' }).focus();
     await page.keyboard.press('Tab');
     await page.clock.runFor(8000);
     await expect(slider(page)).toHaveAttribute('data-slide', '1');

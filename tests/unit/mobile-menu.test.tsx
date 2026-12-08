@@ -6,12 +6,19 @@ import MobileMenu from '../../src/components/MobileMenu';
 
 const links = [
   { label: 'How it works', href: '/how-it-works' },
-  { label: 'Defense', href: '/defense' },
-  { label: 'Industrial', href: '/industrial' },
+  {
+    label: 'Solutions',
+    children: [
+      { label: 'Defense', href: '/solutions/defense' },
+      { label: 'Industrial', href: '/solutions/industrial' },
+      { label: 'Maritime', href: '/solutions/maritime' },
+    ],
+  },
   { label: 'Docs', href: '/docs/' },
   { label: 'Blog', href: '/blog/' },
 ];
-const cta = { label: 'Apply as a design partner', href: '/design-partners' };
+const cta = { label: 'See open roles', href: '/roles' };
+const names = ['How it works', 'Defense', 'Industrial', 'Maritime', 'Docs', 'Blog', cta.label];
 
 describe('MobileMenu (test list R2)', () => {
   it('starts closed with aria-expanded="false" and a hidden panel', () => {
@@ -26,9 +33,10 @@ describe('MobileMenu (test list R2)', () => {
     render(<MobileMenu links={links} cta={cta} />);
     await user.click(screen.getByRole('button', { name: 'Menu' }));
     expect(screen.getByRole('button', { name: 'Menu' })).toHaveAttribute('aria-expanded', 'true');
-    for (const name of [...links.map((l) => l.label), cta.label]) {
+    for (const name of names) {
       expect(screen.getByRole('link', { name })).toBeVisible();
     }
+    expect(screen.getByText('Solutions')).toBeVisible();
   });
 
   // T9
@@ -49,8 +57,8 @@ describe('MobileMenu (test list R2)', () => {
     render(<MobileMenu links={links} cta={cta} />);
     const button = screen.getByRole('button', { name: 'Menu' });
     await user.click(button);
-    // button + 5 links + CTA = 7 stops; the 8th Tab wraps back to the button.
-    for (let i = 0; i < 7; i++) await user.tab();
+    // button + 6 links + CTA = 8 stops; the next Tab wraps back to the button.
+    for (let i = 0; i < 8; i++) await user.tab();
     expect(button).toHaveFocus();
     await user.tab({ shift: true });
     expect(screen.getByRole('link', { name: cta.label })).toHaveFocus();

@@ -3,7 +3,15 @@ import sharp from 'sharp';
 
 /** Dark photo backgrounds (test list R27). */
 
-const photoPages = ['/', '/how-it-works', '/defense', '/industrial', '/about', '/design-partners'];
+const photoPages = [
+  '/',
+  '/how-it-works',
+  '/solutions/defense',
+  '/solutions/industrial',
+  '/solutions/maritime',
+  '/about',
+  '/roles',
+];
 
 const heroOf = (page: Page) => page.locator('main > section').first();
 

@@ -1,9 +1,9 @@
 ---
-import BaseLayout from '../layouts/BaseLayout.astro';
-import PageHero from '../components/PageHero.astro';
-import SectionHeading from '../components/SectionHeading.astro';
-import ClaimRows from '../components/ClaimRows.astro';
-import { site } from '../config/site';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import SectionHeading from '../../components/SectionHeading.astro';
+import ClaimRows from '../../components/ClaimRows.astro';
+import { site } from '../../config/site';
 
 /**
  * Spec C3. Naming: "DoD" only (spec C3 naming note, test T99). Imagery: none beyond diagrams.
@@ -59,7 +59,7 @@ const posture = [
 
 const paths = [
   ['Evaluation license', 'Evaluate builds in your own lab.'],
-  ['Design-partner program', 'Early builds and a say in the roadmap.'],
+  ['Open roles', 'The engineers we are hiring.'],
   ['SBIR/STTR', 'Reauthorized through Sep 30, 2031.'],
   ['OTA through consortia or teaming', "As a teaming partner on a prime's prototype agreement."],
   ['CSO marketplaces', 'Tradewinds and Platform One, once awardable.'],
@@ -166,7 +166,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
         {paths.map(([name, body]) => (
           <li class="hover-row grid gap-2 border-t border-(--hairline) py-6 md:grid-cols-[1fr_1.6fr] md:gap-10">
             <h3 class="text-h5 font-sans font-medium">
-              {name === 'Design-partner program' ? (
+              {name === 'Open roles' ? (
                 <a href={site.cta.href} class="prose-link">
                   {name}
                 </a>

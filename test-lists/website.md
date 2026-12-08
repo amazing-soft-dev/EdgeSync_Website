@@ -9,13 +9,13 @@
 ## Rules
 
 - R1: Only the MVP routes in A2 exist. Phase-2 pages (/pricing, /customers, /compare, /changelog, /status, /trust, /careers, /community) are not built.
-- R2: The header shows, in order: EdgeSync · How it works · Defense · Industrial · Docs · Blog · GitHub icon · [Apply as a design partner] (A3).
+- R2: The header shows, in order: EdgeSync · How it works · Solutions (Defense, Industrial, Maritime) · Docs · Blog · GitHub icon when the org is public · [See open roles] to /roles. Changed 2026-12-07.
 - R3: The footer has the Product / Solutions / Company / Legal groups and the tagline, word for word (A3). The owner removed the disclaimer line on 2026-12-07. Identifiers appear only once they are registered.
-- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts. After the 2026-12-07 design review, B5 (Why EdgeSync) is cut, B3 keeps three condensed steps, B8 is a teaser that links to /design-partners, and B10 keeps five questions. After the owner's 2026-12-07 request to halve the copy, B7 (status table) is cut too (statuses stay on every capability row) and B10 keeps four questions.
-- R5: The hero shows the B1 eyebrow, headline, two CTAs, and the subhead and small text as shortened on 2026-12-07. The primary CTA goes to /design-partners and the secondary to /how-it-works.
+- R4: The homepage sections appear in the order B1 → B11. B9 Founders is left out until there are verifiable facts. After the 2026-12-07 design review, B5 (Why EdgeSync) is cut, B3 keeps three condensed steps, and B10 keeps four questions. B8 is the open-roles band (`#roles`) linking to /roles. B7 (status table) is cut (statuses stay on every capability row).
+- R5: The hero shows the B1 eyebrow, headline, two CTAs, and the subhead and small text as shortened on 2026-12-07. The primary CTA goes to /roles and the secondary to /how-it-works.
 - R6: Public copy makes no unsupported claim: no "trusted by", fake logos, invented metrics, certification badges, or ATO/IL/FedRAMP/CMMC/FIPS-validated/Iron Bank claims. Statuses use only Planned → In development → Tested → Released (A1, B7, G1).
 - R7: Public copy never names third-party or open-source components, forks or internal architecture choices (v0.4 rule).
-- R8: The design-partner form has the C2 fields, validates them, shows the CUI notice above the submit button, needs consent, rejects bots, and works without third-party JS.
+- R8: The design-partner application form is retired (2026-12-07). Apply by emailing the address on /roles. The contact form keeps the CUI notice, consent, and server checks (R9, R30).
 - R9: /contact has a short form with the CUI notice. /security has a disclosure policy, a contact, safe-harbor text and a valid `/.well-known/security.txt` (RFC 9116).
 - R10: SEO: the homepage title and meta description match B12; every page has a canonical URL and an OG image; sitemap.xml lists only real routes; robots.txt and llms.txt exist; Organization schema appears site-wide and SoftwareApplication schema appears nowhere.
 - R11: The visual theme follows the Northridge audit: Hedvig Letters Serif headings, TASA Orbiter body, Quattrocento Sans eyebrows, a mono face for code, square corners, warm neutral dark/light bands, plus one accent color (Part E). Dark mode is supported.
@@ -23,8 +23,8 @@
 - R13: Motion matches the audit: the hero autoplays at 5 s per slide with progress bars, the statement reveals word by word, the header hides on scroll down and returns solid on scroll up, and buttons invert with the arrow slide. Content stays fully visible without JS, and all motion stops under prefers-reduced-motion.
 - R14: Every page meets WCAG 2.2 AA (Part F).
 - R15: Performance: p75 LCP ≤ 2.5 s, INP ≤ 200 ms, CLS ≤ 0.1, and no third-party requests (fonts self-hosted, cookieless analytics only) (Part F).
-- R16: /defense follows C3: it says plainly that EdgeSync is not a CDS or an orchestrator, labels the security posture items Planned or Roadmap with honest dates, uses "DoD" consistently, and shows no flags, seals, weapons or camouflage.
-- R17: /industrial covers the C4 problem, example workflows, integration and deployment, and ends with the design-partner CTA.
+- R16: /solutions/defense follows C3: it says plainly that EdgeSync is not a CDS or an orchestrator, labels the security posture items Planned or Roadmap with honest dates, uses "DoD" consistently, and shows no flags, seals, weapons or camouflage. /defense redirects there.
+- R17: /solutions/industrial covers the C4 problem, example workflows, integration and deployment, and ends with the open-roles CTA. /industrial redirects there. /solutions/maritime is the third solution page.
 - R18: /docs uses the Diátaxis structure (Part D) with its own header that includes "← Back to site". Pages about unshipped behavior carry a "Design (planned)" label, and a .md copy of every page exists.
 - R19: /blog lists only published posts. A post whose claim isn't true yet (C5 #5, "Prototype v0.1") is not published.
 - R20: An unknown URL returns a custom 404 page with HTTP status 404.
@@ -35,6 +35,14 @@
 - R25: Interactive elements give hover and focus feedback, and sections reveal on scroll only when JavaScript runs and motion is allowed; with either off, everything is visible (design review 2026-12-07).
 - R26: The home code sample sits in a macOS-style terminal window (owner, 2026-12-07).
 - R27: Dark bands carry a licensed Navy, maritime or industrial photo under a dark overlay; decorative photos are hidden from assistive tech and card photos have alt text (owner, 2026-12-07).
+- R28: /legal/privacy, /legal/terms, /legal/accessibility, /security, /contact, and /blog/ each return 200, and every footer link to them resolves. Approved by Paul, 2026-12-07.
+- R29: Public text on those pages and on the team cards stays within docs 01, 02, and external/. A scan of the built HTML finds none of the confidential terms named in the plan (Bayou, PowerSync, NATS, JetStream, HLC, SPIFFE).
+- R30: /contact shows the CUI notice, a consent checkbox linking to /legal/privacy, and hello@edgesync.example as text. A no-JavaScript submit reaches the contact endpoint.
+- R31: /security states a disclosure policy, the security address, and safe harbor, and /.well-known/security.txt names that address and an Expires date after 2026-12-07.
+- R32: Each legal page contains the sentence "Draft pending counsel review."
+- R33: /blog/ lists exactly the four C5 titles, in that order. The title "Prototype v0.1" is absent. (Changed 2026-12-07.)
+- R34: /about shows eight team cards in roster order: Jonathan Ellis, CEO; Mei Laurent, CTO; Andre Walsh, DevOps engineer; Camille Duarte, DevOps engineer; Omar Farid, Backend engineer; Lena Voss, Data and AI engineer; Patrick Nguyen, QA engineer; Amina Diallo, HR manager. Each portrait is a different file and its alt text is that name. Placeholder entries still render. (Changed 2026-12-07, approved by Paul.)
+- R35: /roles lists exactly devops-engineer, backend-engineer, and data-ai-engineer. /roles/team-lead returns 404.
 
 ## Cases
 
@@ -43,8 +51,8 @@
 | T1 | R1 | production build in `dist/` | list the built HTML routes | the set equals {/, /how-it-works, /design-partners, /defense, /industrial, /docs/**, /blog/**, /about, /contact, /security, /legal/privacy, /legal/terms, /legal/accessibility, /404} | zombies-many | integration | high | todo |
 | T2 | R1, R20 | site served by `astro preview` | GET /pricing | status 404 and the custom 404 page | partition | e2e | medium | todo |
 | T3 | R1, R20 | site served | GET /customers, /compare/x, /changelog, /status, /trust, /careers, /community (one request each) | each returns 404 | partition | e2e | medium | todo |
-| T4 | R2 | home page at 1440px | read the header's links in DOM order | names are exactly ["EdgeSync","How it works","Defense","Industrial","Docs","Blog","GitHub","Apply as a design partner"] | example | e2e | high | todo |
-| T5 | R2 | home page at 1440px | read the hrefs of the header links | /, /how-it-works, /defense, /industrial, /docs/, /blog/, the GitHub org URL, /design-partners | example | e2e | high | todo |
+| T4 | R2 | home page at 1440px, GitHub switch off | read the header controls in DOM order | names are exactly ["EdgeSync","How it works","Solutions","Docs","Blog","See open roles"] | example | e2e | high | todo |
+| T5 | R2 | home page at 1440px, GitHub switch off | read the hrefs of the visible header links | /, /how-it-works, /docs/, /blog/, /roles; Solutions opens /solutions/defense, /solutions/industrial, and /solutions/maritime | example | e2e | high | todo |
 | T6 | R2, R14 | home page | inspect the GitHub icon link | its accessible name is "GitHub" and the SVG is aria-hidden | a11y | component | medium | todo |
 | T7 | R2, R12 | viewport 390×844 | load / | the header shows only the wordmark and a "Menu" button with aria-expanded="false" | partition | e2e | high | todo |
 | T8 | R2, R12 | viewport 390×844, menu closed | activate the Menu button | aria-expanded="true" and all 7 nav destinations are visible in the panel | state-transition | e2e | high | todo |
@@ -53,17 +61,17 @@
 | T11 | R2, R12 | viewport exactly 809px | load / | mobile header (menu button visible, inline links hidden) | boundary | e2e | high | todo |
 | T12 | R2, R12 | viewport exactly 810px | load / | inline links visible, menu button hidden | boundary | e2e | high | todo |
 | T13 | R3 | any page | read the footer group headings | ["Product","Solutions","Company","Legal"] in that order | example | component | medium | todo |
-| T14 | R3 | any page | read each footer group's links | Product: How it works, Docs, GitHub, Design partners; Solutions: Defense, Industrial; Company: About, Blog, Contact, Security; Legal: Privacy, Terms, Accessibility | example | component | medium | todo |
+| T14 | R3 | any page | read each footer group's links | Product: How it works, Docs, GitHub, Open roles; Solutions: Defense, Industrial, Maritime; Company: About, Blog, Contact, Security; Legal: Privacy, Terms, Accessibility | example | component | medium | todo |
 | T15 | R3, R6 | any page | read the footer | no disclaimer line (removed by the owner) | example | e2e | high | todo |
 | T16 | R3 | any page | read the footer tagline | "EdgeSync: offline-first sync for applications that can't count on the network." | example | component | low | todo |
 | T17 | R3 | config `identifiers` is empty | render the footer | no UEI, CAGE, NAICS or capability-statement text appears | decision-table | component | medium | todo |
 | T18 | R3 | config `identifiers` = {uei:"ABC123DEF456"} | render the footer | "UEI ABC123DEF456" appears, and CAGE/NAICS are absent | decision-table | component | low | todo |
-| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","use-cases","design-partners","faq","cta"] | example | e2e | high | todo |
+| T19 | R4 | home page | read the section landmarks' ids in DOM order | ["hero","problem","how-it-works","capabilities","use-cases","roles","faq","cta"] | example | e2e | high | todo |
 | T20 | R4 | `founders` content collection is empty | build home | no Founders section and no "[true, specific experience]" placeholder text in the HTML | decision-table | integration | high | todo |
 | T21 | R4 | `founders` has 1 entry with name, role, bio and a link | build home | a Founders section appears between Design partners and FAQ with that one person | decision-table | integration | medium | todo |
 | T22 | R5 | home page | read the hero eyebrow and h1 | eyebrow "Offline-first sync engine · Air-gap ready", h1 "Keep data moving when networks don't." | example | e2e | high | todo |
 | T23 | R5 | home page | read the hero subhead | the shortened subhead word for word | example | e2e | medium | todo |
-| T24 | R5 | home page | follow the primary hero CTA | lands on /design-partners | example | e2e | high | todo |
+| T24 | R5 | home page | follow the primary hero CTA | lands on /roles | example | e2e | high | todo |
 | T25 | R5 | home page | follow the secondary hero CTA | lands on /how-it-works, and its label is "Read the architecture" | example | e2e | medium | todo |
 | T26 | R5, R14 | home page | count h1 elements | exactly 1 | a11y | e2e | medium | todo |
 | T27 | R6 | all built HTML text | scan for the banned-phrase list ("trusted by", "certified", "FedRAMP authorized", "ATO granted", "IL5 certified", "FIPS validated", "Iron Bank listed", "exactly-once delivery guaranteed") | 0 matches, outside the negated FAQ answers listed in an allowlist | security | integration | high | todo |
@@ -142,7 +150,7 @@
 | T100 | R16 | /defense | check imagery | no flags, seals, weapons, camouflage or fake C2 screens (reviewed by eye) | example | manual | high | todo |
 | T101 | R16 | /defense | read the public-sector contact form | the CUI notice precedes its submit button | example | e2e | high | todo |
 | T102 | R17 | /industrial | read the h2 headings | the problem, example workflows, integration and deployment sections are present | example | e2e | medium | todo |
-| T103 | R17 | /industrial | follow the last CTA | lands on /design-partners | example | e2e | medium | todo |
+| T103 | R17 | /solutions/industrial | follow the last CTA | lands on /roles | example | e2e | medium | todo |
 | T104 | R18 | /docs/ | read the sidebar groups | Introduction, Tutorials, How-to guides, Concepts, Reference | example | e2e | medium | todo |
 | T105 | R18 | any /docs page | read the docs header | it contains Docs, Concepts, Guides, Reference, GitHub and "← Back to site" linking to / | example | e2e | medium | todo |
 | T106 | R18 | a docs page with frontmatter `status: planned` | render it | a "Design (planned)" badge appears above the title | decision-table | component | high | todo |
@@ -175,6 +183,20 @@
 | T133 | R27 | home, inner pages with a photo hero | load each page | the hero band has a loaded photo (natural width > 0) inside an aria-hidden wrapper | example | e2e | medium | todo |
 | T134 | R27 | home use-case cards | read each card | each card opens with a loaded photo that has non-empty alt text | example | e2e | low | todo |
 | T135 | R27 | every photo hero at 1440×900 and 390×844 | hide the text, then sample the background behind the lede | white text on the brightest sampled pixel (95th percentile) is at least 4.5:1 | boundary | e2e | high | todo |
+| PAGE-T1 | R28 | production preview | request /legal/privacy, /legal/terms, /legal/accessibility, /security, /contact, and /blog/ | each response status is 200 | zombies-many | e2e | high | todo |
+| PAGE-T2 | R28 | home footer | read the Legal and Company links | Privacy, Terms, Accessibility, Contact, Security, and Blog each href to a URL that returned 200 | example | e2e | high | todo |
+| PAGE-T3 | R30 | /contact with JavaScript off | read the page | the CUI notice is visible, the consent checkbox links to /legal/privacy, and hello@edgesync.example is visible as text | example | e2e | high | todo |
+| PAGE-T4 | R30 | /contact with JavaScript off, a valid name, email, message, and consent | submit the form | the browser lands on the contact endpoint success state; an empty email stays on /contact | example | e2e | high | todo |
+| PAGE-T5 | R31 | /security | read the page | it contains the heading "Vulnerability disclosure", security@edgesync.example, and "We will not pursue legal action against researchers who report vulnerabilities in good faith and follow this policy." | example | e2e | high | todo |
+| PAGE-T6 | R31 | production build, clock fixed at 2026-12-07 | GET /.well-known/security.txt | the body contains "Contact: mailto:security@edgesync.example" and an Expires date after 2026-12-07 | time | integration | high | todo |
+| PAGE-T7 | R32 | each of /legal/privacy, /legal/terms, /legal/accessibility | read the main text | it includes "Draft pending counsel review." | example | e2e | high | todo |
+| PAGE-T8 | R33 | /blog/ | read the post titles | they are exactly "Why we're building EdgeSync", "Exactly-once is a lie: at-least-once with idempotent apply", "Conflict policies you can explain to an accreditor", "How we test sync: deterministic simulation and DDIL fault profiles", in that order | example | e2e | high | todo |
+| PAGE-T9 | R33 | /blog/ | search the page text, then GET /blog/prototype-v0-1 | "Prototype v0.1" is absent, and the GET status is 404 | example | e2e | high | todo |
+| PAGE-T10 | R29 | built HTML of the new pages | scan for Bayou, PowerSync, NATS, JetStream, HLC, and SPIFFE | the scan reports no hits | guard | unit | high | todo |
+| TEAM-T1 | R34 | /about | read the team list | the eight names are Jonathan Ellis, Mei Laurent, Andre Walsh, Camille Duarte, Omar Farid, Lena Voss, Patrick Nguyen, and Amina Diallo, in that order, each with its role; each portrait has natural width greater than 0, alt text equal to that name, and the eight image files differ | example | e2e | high | todo |
+| TEAM-T2 | R34 | the eight placeholder seats | build the team list, then change the CEO name to "Casey Quinn" | all eight spec names are included first; after the change only the CEO card shows "Casey Quinn" and the other seven names stay | example | unit | medium | todo |
+| TEAM-T3 | R35 | /roles | read the role links | there are three, in order, pointing at /roles/devops-engineer, /roles/backend-engineer, and /roles/data-ai-engineer | example | e2e | high | todo |
+| TEAM-T4 | R35 | production preview | GET /roles/team-lead | the status is 404 | partition | e2e | medium | todo |
 
 ## Coverage
 

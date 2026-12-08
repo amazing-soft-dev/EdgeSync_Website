@@ -3,7 +3,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import SectionHeading from '../components/SectionHeading.astro';
 import Founders from '../components/home/Founders.astro';
+import { presentTeam, team } from '../config/team';
 import { site } from '../config/site';
+
+const people = presentTeam(team);
 
 /**
  * Spec C6. Only verifiable facts: founders appear once src/config/founders.ts has real entries,
@@ -78,6 +81,30 @@ const values = [
   </section>
 
   <Founders />
+
+  <section id="team" aria-labelledby="team-heading" class="band-grey section-pad">
+    <div class="container-page">
+      <SectionHeading eyebrow="Team" id="team-heading" title="The people building EdgeSync." />
+      <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-team>
+        {people.map((person) => (
+          <li class="border border-(--hairline) bg-(--surface)">
+            <img
+              src={person.photo}
+              alt={person.name}
+              width="960"
+              height="1200"
+              class="aspect-[4/5] w-full object-cover"
+            />
+            <div class="p-5">
+              <h3 class="text-h5 font-sans font-medium">{person.name}</h3>
+              <p class="text-ui muted mt-1">{person.role}</p>
+              <p class="text-body mt-3">{person.sentence}</p>
+            </div>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
 
   <section id="values" aria-labelledby="values-heading" class="band-grey section-pad">
     <div class="container-page">

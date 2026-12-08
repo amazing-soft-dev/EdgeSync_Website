@@ -17,8 +17,14 @@ describe('site config (test list R2, R3, R22)', () => {
       headerLinks(withConfig({ github: { enabled: false, url: 'https://github.com/x' } })),
     ).toEqual([
       { label: 'How it works', href: '/how-it-works' },
-      { label: 'Defense', href: '/defense' },
-      { label: 'Industrial', href: '/industrial' },
+      {
+        label: 'Solutions',
+        children: [
+          { label: 'Defense', href: '/solutions/defense' },
+          { label: 'Industrial', href: '/solutions/industrial' },
+          { label: 'Maritime', href: '/solutions/maritime' },
+        ],
+      },
       { label: 'Docs', href: '/docs/' },
       { label: 'Blog', href: '/blog/' },
     ]);
@@ -43,8 +49,8 @@ describe('site config (test list R2, R3, R22)', () => {
       withConfig({ github: { enabled: true, url: 'https://github.com/x' } }),
     );
     expect(groups.map((g) => [g.heading, g.links.map((l) => l.label)])).toEqual([
-      ['Product', ['How it works', 'Docs', 'GitHub', 'Design partners']],
-      ['Solutions', ['Defense', 'Industrial']],
+      ['Product', ['How it works', 'Docs', 'GitHub', 'Open roles']],
+      ['Solutions', ['Defense', 'Industrial', 'Maritime']],
       ['Company', ['About', 'Blog', 'Contact', 'Security']],
       ['Legal', ['Privacy', 'Terms', 'Accessibility']],
     ]);
@@ -52,7 +58,7 @@ describe('site config (test list R2, R3, R22)', () => {
 
   it('drops the footer GitHub link while the org is private', () => {
     const product = footerGroups(withConfig({ github: { enabled: false, url: '' } }))[0];
-    expect(product.links.map((l) => l.label)).toEqual(['How it works', 'Docs', 'Design partners']);
+    expect(product.links.map((l) => l.label)).toEqual(['How it works', 'Docs', 'Open roles']);
   });
 
   // T17

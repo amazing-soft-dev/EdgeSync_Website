@@ -1,0 +1,33 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog');
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const words = post.body?.split(/\s+/).filter(Boolean).length ?? 0;
+const minutes = Math.max(1, Math.round(words / 200));
+---
+
+<BaseLayout
+  title={`${post.data.title} | EdgeSync`}
+  description={post.data.description}
+  headerTheme="light"
+>
+  <article class="band-light section-pad">
+    <div class="container-page prose-page max-w-3xl pt-header">
+      <p class="eyebrow muted mt-16">Blog</p>
+      <h1 class="text-h1 mt-6">{post.data.title}</h1>
+      <p class="text-ui muted mt-4">
+        {post.data.date.toISOString().slice(0, 10)} · {post.data.author} · {minutes} min read
+      </p>
+      <div class="text-body-lg mt-10 grid gap-5">
+        <Content />
+      </div>
+    </div>
+  </article>
+</BaseLayout>

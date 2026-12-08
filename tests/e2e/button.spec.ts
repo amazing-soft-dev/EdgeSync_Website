@@ -9,7 +9,7 @@ const colors = (el: Locator) =>
 test.describe('button (test list R11, R13)', () => {
   // Header CTA on the dark hero: a light (paper) button.
   const cta = (page: import('@playwright/test').Page) =>
-    page.locator('#site-header').getByRole('link', { name: 'Apply as a design partner' });
+    page.locator('#site-header').getByRole('link', { name: 'See open roles' });
 
   // T69
   test('is square', async ({ page }) => {
@@ -41,7 +41,7 @@ test.describe('button (test list R11, R13)', () => {
 
   test('keeps its arrow out of the accessible name', async ({ page }) => {
     await page.goto('/');
-    await expect(cta(page)).toHaveAccessibleName('Apply as a design partner');
+    await expect(cta(page)).toHaveAccessibleName('See open roles');
   });
 
   test.describe('with reduced motion', () => {

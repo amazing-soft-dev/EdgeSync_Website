@@ -12,6 +12,7 @@ test.describe('about page (spec C6)', () => {
     );
     await expect(page.locator('main section[id] h2')).toHaveText([
       "Keep data moving when networks don't.",
+      'The people building EdgeSync.',
       'What we hold ourselves to.',
     ]);
     await expect(page.locator('#values h3')).toContainText([

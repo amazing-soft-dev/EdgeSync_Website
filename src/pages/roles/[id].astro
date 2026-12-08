@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import { openings, openingById } from '../../config/roles';
+import { site } from '../../config/site';
+
+export function getStaticPaths() {
+  return openings.map((role) => ({ params: { id: role.id } }));
+}
+
+const role = openingById(Astro.params.id ?? '');
+if (!role) throw new Error(`Unknown role: ${Astro.params.id}`);
+---
+
+<BaseLayout title={`${role.title} | EdgeSync`} description={role.summary}>
+  <PageHero photo="partners" eyebrow="1 opening" title={role.title}>
+    <Fragment slot="lede">{role.summary}</Fragment>
+  </PageHero>
+  <section class="band-light section-pad">
+    <div class="container-page max-w-3xl">
+      <p class="text-body-lg">
+        To apply, email{' '}
+        <a class="prose-link" href={`mailto:${site.contact.general}`}>
+          {site.contact.general}
+        </a>{' '}
+        with the role in the subject.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
