@@ -51,4 +51,11 @@ test.describe('hero film fallback', () => {
     });
     await filmStaysPoster(page);
   });
+
+  test('T5: how-it-works drops the circuit still', async ({ page }) => {
+    await page.goto('/how-it-works');
+    const src = await page.locator('main > section img.bg-photo').getAttribute('src');
+    expect(src ?? '').not.toContain('docs-1920');
+    expect(src ?? '').not.toContain('docs-960');
+  });
 });
