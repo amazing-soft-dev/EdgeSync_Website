@@ -38,7 +38,7 @@ const html = highlight(code.trim());
     tabindex="0"
     role="region"
     aria-label={label}
-    class="code-card overflow-x-auto p-5 text-[0.8125rem] leading-relaxed md:p-6"
+    class="code-card overflow-x-hidden p-5 text-[0.8125rem] leading-relaxed md:p-6"
   ><code set:html={html} /></pre>
   {caption && (
     <figcaption class="text-body border-t border-white/10 px-5 py-4 text-stone-300 md:px-6">

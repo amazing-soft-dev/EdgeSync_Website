@@ -27,6 +27,28 @@ test.describe('defense page (spec C3)', () => {
     await expect(fit).toContainText('Not an orchestrator.');
   });
 
+  test('follows the selected stack layer', async ({ page }) => {
+    const fit = page.locator('#fit');
+    await expect(fit).toHaveAttribute('data-fit-ready', 'true');
+    await fit.getByRole('radio', { name: 'Networks and radios' }).click();
+    await expect(fit.getByRole('radio', { name: 'Networks and radios' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await expect(fit.locator('[data-testid="fit-note"]:visible')).toHaveText(
+      'MANET, SATCOM, LTE, LAN',
+    );
+    await fit.getByRole('radio', { name: 'EdgeSync' }).focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(fit.getByRole('radio', { name: 'Local and hub databases' })).toHaveAttribute(
+      'aria-checked',
+      'true',
+    );
+    await fit.getByRole('radio', { name: 'EdgeSync' }).click();
+    await expect(page.getByTestId('fit-not')).toBeVisible();
+    await expect(page.getByTestId('fit-not')).toContainText('Not an orchestrator.');
+  });
+
   // T98
   test('shows the security posture with honest statuses', async ({ page }) => {
     const rows = page.locator('#security-posture [data-claim]');

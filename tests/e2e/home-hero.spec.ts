@@ -24,7 +24,7 @@ test.describe('hero copy (test list R5)', () => {
     await expect(hero(page).locator('.eyebrow')).toHaveText(
       'Offline-first sync engine · Air-gap ready',
     );
-    await expect(page.locator('h1')).toHaveText("Keep data moving when networks don't.");
+    await expect(page.locator('#hero-heading')).toHaveText("Keep data moving when networks don't.");
   });
 
   // T23
@@ -68,20 +68,20 @@ test.describe('hero slider (test list R13)', () => {
   test('wraps from slide 3 back to slide 1', async ({ page }) => {
     await openWithClock(page);
     await page.locator('#hero-tab-3').click();
-    await page.mouse.move(0, 0);
+    await page.locator('#how-it-works').hover();
     await page.clock.runFor(5100);
     await expect(slider(page)).toHaveAttribute('data-slide', '1');
   });
 
   // T78
-  test('stops on Pause and the control then reads Play', async ({ page }) => {
+  test('holds the slide while the pointer is over the hero', async ({ page }) => {
     await openWithClock(page);
-    await hero(page).getByRole('button', { name: 'Pause' }).click();
-    await expect(hero(page).getByRole('button', { name: 'Play' })).toBeVisible();
+    await expect(hero(page).getByRole('button', { name: 'Pause' })).toHaveCount(0);
+    await expect(hero(page).getByRole('button', { name: 'Play' })).toHaveCount(0);
+    await hero(page).hover();
     await page.clock.runFor(10_000);
     await expect(slider(page)).toHaveAttribute('data-slide', '1');
-    await hero(page).getByRole('button', { name: 'Play' }).click();
-    await page.mouse.move(0, 0);
+    await page.locator('#how-it-works').hover();
     await page.clock.runFor(5100);
     await expect(slider(page)).toHaveAttribute('data-slide', '2');
   });
@@ -124,7 +124,7 @@ test.describe('hero slider (test list R13)', () => {
       await openWithClock(page);
       await page.clock.runFor(15_000);
       await expect(slider(page)).toHaveAttribute('data-slide', '1');
-      await expect(hero(page).getByRole('button', { name: 'Play' })).toBeVisible();
+      await expect(hero(page).getByRole('button', { name: 'Pause' })).toHaveCount(0);
       for (const tab of [2, 3]) {
         await page.locator(`#hero-tab-${tab}`).click();
         await expect(page.locator(`#hero-slide-${tab}`)).toBeVisible();

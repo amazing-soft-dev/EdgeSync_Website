@@ -125,7 +125,7 @@
 | T75 | R12 | viewport 809px | read the use-case card grid | 1 column | boundary | e2e | medium | todo |
 | T76 | R13 | home page, motion allowed, fake clock | advance 5000 ms | the hero moves from slide 1 to slide 2 and tab 2's progress bar starts at 0% | time | e2e | medium | todo |
 | T77 | R13 | home page on slide 3, fake clock | advance 5000 ms | it wraps to slide 1 | state-transition | e2e | medium | todo |
-| T78 | R13, R14 | home page autoplaying | activate the "Pause" control | the slide stops advancing for 10 s of fake time; the control's label changes to "Play" (WCAG 2.2.2) | state-transition | e2e | high | todo |
+| T78 | R13, R14 | home page autoplaying | hold the pointer over the hero | the slide stops advancing for 10 s of fake time; there is no Pause control; leaving the hero lets it advance (WCAG 2.2.2) | state-transition | e2e | high | todo |
 | T79 | R13, R14 | home page autoplaying | move keyboard focus into the hero | autoplay pauses while focus is inside | state-transition | e2e | medium | todo |
 | T80 | R13 | home page | click hero tab 3 | slide 3 shows and its progress restarts | state-transition | e2e | low | todo |
 | T81 | R13 | prefers-reduced-motion: reduce | load / and advance 15 s | no autoplay, the statement words are fully opaque, smooth scroll is off, and all slides' text is reachable | partition | e2e | high | todo |
@@ -204,7 +204,7 @@
 - Rules: 27 of 27 have at least one case, and each has a refusal or failure case where one exists (R6, R7, R8, R9, R18, R19, R20 have explicit failures).
 - Form (R8): 5 of 5 partitions (empty, invalid email, valid, over-length, bot), 6 of 6 boundaries (0/500/501 chars, whitespace name, 809/810 is layout), 4 of 4 submit transitions (idle → sending → success | error, plus double submit).
 - Breakpoints (R12): both sides of 810 and 1200, plus 320 as the minimum.
-- Hero carousel (R13): 5 of 5 transitions (auto-advance, wrap, pause, focus-pause, manual select), plus reduced motion and no-JS.
+- Hero carousel (R13): 5 of 5 transitions (auto-advance, wrap, pointer-pause, focus-pause, manual select), plus reduced motion and no-JS.
 - Mobile menu (R2): 3 of 3 transitions (open, Escape-close, focus trap).
 - security.txt expiry (R9): both sides of `Expires`.
 
