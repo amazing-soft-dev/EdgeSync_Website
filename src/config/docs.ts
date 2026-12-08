@@ -22,6 +22,7 @@ export const docsNav: DocsLink[] = [
   { label: 'Deployment topologies', href: '/docs/deployment', planned: true },
   { label: 'Security model', href: '/docs/security-model', planned: true },
   { label: 'Status and roadmap', href: '/docs/status' },
+  { label: 'Federal reference library', href: '/docs/federal' },
 ];
 
 export function docsPaths(): string[] {
