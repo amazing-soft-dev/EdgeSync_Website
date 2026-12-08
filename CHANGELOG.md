@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.9.0...v0.10.0) (2026-12-08)
+
+
+### Features
+
+* **media:** host finished-machine and console loops ([cbb7533](https://github.com/edgesynce/EdgeSync_Website/commit/cbb75339e3a398000af42bf94d7fe8f9583adbfc5731b1d5468c63f297ee8590)), closes [#55](https://github.com/edgesynce/EdgeSync_Website/issues/55)
+
 ## [0.9.0](https://github.com/edgesynce/EdgeSync_Website/compare/v0.8.1...v0.9.0) (2026-12-08)
 
 
