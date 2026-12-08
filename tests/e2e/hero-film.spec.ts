@@ -41,4 +41,14 @@ test.describe('hero film fallback', () => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await filmStaysPoster(page);
   });
+
+  test('T4: the poster stays when save-data is on', async ({ page }) => {
+    await page.addInitScript(() => {
+      Object.defineProperty(navigator, 'connection', {
+        configurable: true,
+        value: { saveData: true },
+      });
+    });
+    await filmStaysPoster(page);
+  });
 });
