@@ -81,7 +81,7 @@ const year = new Date().getFullYear();
     </nav>
   </div>
 
-  <div class="container-page flex flex-col gap-6 border-t border-(--hairline) pt-8 pb-10">
+  <div class="container-page flex flex-col gap-2 border-t border-(--hairline) py-4">
     {(identifiers.length > 0 || capabilityStatement) && (
       <p data-testid="footer-identifiers" class="text-ui muted flex flex-wrap gap-x-6 gap-y-2">
         {identifiers.map((line) => (
@@ -101,8 +101,29 @@ const year = new Date().getFullYear();
 
   <p
     aria-hidden="true"
-    class="font-display container-page pb-6 text-[clamp(4.5rem,18vw,16rem)] leading-none tracking-[-0.04em] text-paper-50/90 select-none"
+    data-wordmark
+    class="font-display container-page overflow-hidden pb-6 text-[clamp(4.5rem,18vw,16rem)] leading-[1.05] tracking-[-0.04em] text-paper-50/90 select-none"
   >
-    EdgeSync
+    {'EdgeSync'.split('').map((letter, i) => (
+      <span class="wordmark-char inline-block" style={`--i: ${i}`}>
+        {letter}
+      </span>
+    ))}
   </p>
 </footer>
+
+<script>
+  const mark = document.querySelector<HTMLElement>('[data-wordmark]');
+  const motionOk = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (mark && motionOk) {
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry?.isIntersecting) return;
+        mark.dataset.play = 'true';
+        io.disconnect();
+      },
+      { threshold: 0.15 },
+    );
+    io.observe(mark);
+  }
+</script>

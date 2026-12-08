@@ -37,12 +37,13 @@ test.describe('how it works section (spec B3)', () => {
     );
   });
 
-  test('lets keyboard users scroll the code sample', async ({ page }) => {
-    await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/');
-    const pre = page.locator('#how-it-works pre');
-    await expect(pre).toHaveAttribute('tabindex', '0');
-    expect(await pre.evaluate((el) => el.scrollWidth > el.clientWidth)).toBe(true);
+  test('keeps the code sample inside the window', async ({ page }) => {
+    for (const width of [390, 1280]) {
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto('/');
+      const pre = page.locator('#how-it-works pre');
+      expect(await pre.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
+    }
   });
 });
 

@@ -363,38 +363,37 @@
   }
 }
 
-/* Hero diagram: packets crossing the restored link (stopped by the reduced-motion rule).
-   Wide layout: link from x 240 to 400. Tall layout: link from y 246 to 326. */
-@keyframes packet-x {
-  from {
-    transform: translateX(244px);
-  }
-  to {
-    transform: translateX(388px);
-  }
+/* Hero photographs crossfade with the slide. #hero[data-slide] is set by HeroSlider. */
+.hero-photo {
+  opacity: 0;
+  transition: opacity 800ms ease;
 }
-@keyframes packet-y {
-  from {
-    transform: translateY(250px);
-  }
-  to {
-    transform: translateY(314px);
-  }
-}
-.hero-packet-x-forward {
-  animation: packet-x 1.8s linear infinite;
-}
-.hero-packet-x-back {
-  animation: packet-x 1.8s linear 0.9s infinite reverse both;
-}
-.hero-packet-y-forward {
-  animation: packet-y 1.6s linear infinite;
-}
-.hero-packet-y-back {
-  animation: packet-y 1.6s linear 0.8s infinite reverse both;
+#hero[data-slide='1'] [data-hero-photo='1'],
+#hero[data-slide='2'] [data-hero-photo='2'],
+#hero[data-slide='3'] [data-hero-photo='3'] {
+  opacity: 1;
 }
 
-/* Code sample tokens (CodeCard). Both pass 4.5:1 on ink-950. */
+/* Footer wordmark: each letter rises into the clip when the line enters the view. */
+@keyframes wordmark-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+[data-wordmark][data-play] .wordmark-char {
+  animation: wordmark-rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  animation-delay: calc(var(--i) * 70ms);
+}
+
+/* Code sample tokens (CodeCard). Both pass 4.5:1 on ink-950.
+   Lines wrap inside the window so the sample never grows a horizontal scrollbar. */
+.code-card {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .code-card .tok-string {
   color: var(--color-accent);
 }
