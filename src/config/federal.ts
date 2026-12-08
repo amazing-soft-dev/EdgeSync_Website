@@ -73,7 +73,7 @@ export const federalReferences: readonly FederalReference[] = [
     issuer: 'Department of Defense',
     date: '2024-10-15',
     href: 'https://www.ecfr.gov/current/title-32/subtitle-A/chapter-I/subchapter-G/part-170',
-    why: 'The rule for the assessment program. EdgeSync is not certified, and this site does not say it is.',
+    why: 'The rule for the assessment program. EdgeSync has not completed it, and this site does not say it has.',
   },
   {
     title: 'Commercial Solutions Opening HQ0845-20-S-C001',
