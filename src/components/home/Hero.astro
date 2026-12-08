@@ -46,7 +46,7 @@ const photos = [
         loading={i === 0 ? 'eager' : 'lazy'}
         fetchpriority={i === 0 ? 'high' : undefined}
         decoding="async"
-        class="hero-photo absolute inset-0 size-full object-cover"
+        class:list={['hero-photo absolute inset-0 size-full object-cover', i === 0 && 'bg-photo']}
         style={`object-position: ${photo.position}`}
       />
     ))}
