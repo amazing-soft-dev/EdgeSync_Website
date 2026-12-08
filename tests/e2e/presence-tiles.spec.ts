@@ -24,6 +24,18 @@ test.describe('use-case tiles', () => {
   });
 });
 
+test.describe('solution hero height', () => {
+  for (const path of ['/solutions/defense', '/solutions/industrial', '/solutions/maritime']) {
+    test(`T14: ${path} fills most of the first screen`, async ({ page }) => {
+      await page.setViewportSize({ width: 1440, height: 900 });
+      await page.goto(path);
+      const box = await page.locator('main > section').first().boundingBox();
+      expect(box).not.toBeNull();
+      expect(box!.height).toBeGreaterThanOrEqual(630);
+    });
+  }
+});
+
 test.describe('still pages', () => {
   for (const path of ['/about', '/roles']) {
     test(`T12: ${path} has no video`, async ({ page }) => {
