@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Overview"
+  description="What EdgeSync is, and what this pre-release documentation covers."
+>
+  <p>
+    EdgeSync is an embeddable sync engine for applications that have to keep working when the
+    network does not. The app writes locally. Changes wait, in order, until a link appears.
+  </p>
+  <p>
+    The product is pre-release. Pages that describe behavior we have not shipped are marked Design
+    (planned). Capability statuses live on{' '}
+    <a class="prose-link" href="/how-it-works">
+      How it works
+    </a>
+    .
+  </p>
+  <p>EdgeSync is not a message broker, not a cross-domain solution, and not an orchestrator.</p>
+</DocsLayout>

@@ -1,0 +1,76 @@
+---
+import BaseLayout from './BaseLayout.astro';
+import { docsNav, type DocsLink } from '../config/docs';
+
+interface Props {
+  title: string;
+  description: string;
+  /** Unshipped behavior carries the spec's design label. */
+  planned?: boolean;
+}
+
+const { title, description, planned = false } = Astro.props;
+const current = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const matches = (href: string) => (href.replace(/\/$/, '') || '/') === current;
+
+const itemCurrent = (item: DocsLink) =>
+  matches(item.href) || item.children?.some((child) => matches(child.href));
+---
+
+<BaseLayout title={`${title} | EdgeSync Docs`} description={description} headerTheme="light">
+  <div class="band-light section-pad">
+    <div class="container-page grid gap-12 pt-header lg:grid-cols-[16rem_minmax(0,42rem)]">
+      <nav aria-label="Docs" class="mt-16">
+        <p class="text-ui">
+          <a href="/" class="prose-link">
+            ← Back to site
+          </a>
+        </p>
+        <ul class="mt-8 grid gap-3">
+          {docsNav.map((item) => (
+            <li>
+              {item.children ? (
+                <>
+                  <p class="text-ui font-medium">{item.label}</p>
+                  <ul class="mt-2 grid gap-2 pl-3">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          aria-current={matches(child.href) ? 'page' : undefined}
+                          class:list={[
+                            'text-ui',
+                            matches(child.href) ? 'font-medium' : 'prose-link',
+                          ]}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <a
+                  href={item.href}
+                  aria-current={itemCurrent(item) ? 'page' : undefined}
+                  class:list={['text-ui', itemCurrent(item) ? 'font-medium' : 'prose-link']}
+                >
+                  {item.label}
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <article class="prose-page mt-16">
+        <p class="eyebrow muted">Docs</p>
+        {planned && <p class="text-ui mt-4">Design (planned)</p>}
+        <h1 class="text-h1 mt-6">{title}</h1>
+        <div class="text-body-lg mt-8 grid gap-5">
+          <slot />
+        </div>
+      </article>
+    </div>
+  </div>
+</BaseLayout>

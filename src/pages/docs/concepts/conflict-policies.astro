@@ -1,0 +1,22 @@
+---
+import DocsLayout from '../../../layouts/DocsLayout.astro';
+---
+
+<DocsLayout
+  title="Conflict policies"
+  description="When two offline edits meet, the outcome is a rule you declared."
+  planned
+>
+  <p>
+    Two people can edit the same record while they are apart. EdgeSync is designed so each kind of
+    data declares what happens next: merge fields, apply a business rule, last-write-wins only if
+    you opt in, or send the conflict to a person.
+  </p>
+  <p>
+    The rule should be one you can point to later. See
+    <a class="prose-link" href="/how-it-works#conflict-policies">
+      the conflict policies on How it works
+    </a>
+    .
+  </p>
+</DocsLayout>
