@@ -17,7 +17,7 @@ re-encoded from the originals.
 | `maritime`   | /solutions/maritime hero, maritime use-case card                        | Cargo ships anchored on a foggy night        | Ioannis Xenidis    | [Unsplash](https://unsplash.com/photos/Gq4mhd1QbAk)                                            |
 | `partners`   | Home open-roles band, /roles hero                                       | Dark ocean under a cloudy, moonlit sky       | Kyle Johnson       | [Unsplash](https://unsplash.com/photos/8Gl7Ew-q6D8)                                            |
 | `about`      | /about hero                                                             | Radio dish on a plain at dusk                | Donald Giannatti   | [Unsplash](https://unsplash.com/photos/Wj1D-qiOseE)                                            |
-| `docs`       | /how-it-works hero                                                      | Dark blue circuit board                      | Vishnu Mohanan     | [Unsplash](https://unsplash.com/photos/pfR18JNEMv8)                                            |
+| `console`    | /how-it-works hero poster                                               | Operators at a multi-screen console          | Kiwi and Camera    | [Pexels 38779108](https://www.pexels.com/video/high-tech-control-room-in-action-38779108/)     |
 | `cta`        | Closing call to action                                                  | Dark, rippled sea surface                    | Mike Iukhtenko     | [Unsplash](https://unsplash.com/photos/wfh8dDlNFOk)                                            |
 
 Films play over the still on four heroes. Each is a 10 second silent loop, re-encoded from a Pexels clip under the [Pexels License](https://www.pexels.com/license/). Files live in `public/videos/`.
