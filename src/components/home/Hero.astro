@@ -1,6 +1,5 @@
 ---
 import Button from '../Button.astro';
-import BgPhoto from '../BgPhoto.astro';
 import HeroSlider, { type Slide } from './HeroSlider';
 import { site } from '../../config/site';
 
@@ -19,14 +18,41 @@ const slides: Slide[] = [
     caption: 'A concurrent edit is resolved by your policy, or queued for review.',
   },
 ];
+
+/** One photograph per slide. The first is the opening frame; the others crossfade with the slide. */
+const photos = [
+  { name: 'hero', position: '62% 55%' },
+  { name: 'industrial', position: 'center' },
+  { name: 'defense', position: 'center 62%' },
+];
 ---
 
 <section
   id="hero"
+  data-slide="1"
   aria-labelledby="hero-heading"
   class="band-dark relative isolate overflow-hidden"
 >
-  <BgPhoto name="hero" position="62% 55%" eager />
+  <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10">
+    {photos.map((photo, i) => (
+      <img
+        data-hero-photo={i + 1}
+        src={`/images/photos/${photo.name}-1920.webp`}
+        srcset={`/images/photos/${photo.name}-960.webp 960w, /images/photos/${photo.name}-1920.webp 1920w`}
+        sizes="100vw"
+        alt=""
+        width="1920"
+        height="1080"
+        loading={i === 0 ? 'eager' : 'lazy'}
+        fetchpriority={i === 0 ? 'high' : undefined}
+        decoding="async"
+        class:list={['hero-photo absolute inset-0 size-full object-cover', i === 0 && 'bg-photo']}
+        style={`object-position: ${photo.position}`}
+      />
+    ))}
+    <div class="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_11_13/0.94)_0%,rgb(10_11_13/0.82)_45%,rgb(10_11_13/0.6)_100%)] max-md:bg-none max-md:bg-[rgb(10_11_13/0.85)]"></div>
+    <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-900 to-transparent"></div>
+  </div>
   <HeroSlider client:load slides={slides}>
     <p class="eyebrow muted">Offline-first sync engine · Air-gap ready</p>
     <h1 id="hero-heading" class="text-h1 mt-6 max-w-[34rem] md:text-[3.5rem]">

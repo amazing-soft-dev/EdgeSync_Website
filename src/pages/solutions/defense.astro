@@ -3,6 +3,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
 import SectionHeading from '../../components/SectionHeading.astro';
 import ClaimRows from '../../components/ClaimRows.astro';
+import StackFit from '../../components/StackFit';
 import { site } from '../../config/site';
 
 /**
@@ -100,37 +101,12 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
         id="fit-heading"
         title="Where EdgeSync fits in your stack, and where it doesn't."
       />
-      <div class="mt-14 grid gap-14 md:mt-20 lg:grid-cols-[1fr_1.3fr] lg:gap-16">
-        <figure aria-labelledby="stack-caption" class="min-w-0">
-          <ol data-reveal-stagger class="grid gap-2">
-            {stack.map((layer) => (
-              <li
-                class:list={[
-                  'grid gap-1 border p-5',
-                  layer.ours ? 'band-dark border-transparent' : 'border-(--on-surface)',
-                ]}
-              >
-                <span class="text-h6 font-medium">{layer.label}</span>
-                <span class="text-ui muted">{layer.note}</span>
-              </li>
-            ))}
-          </ol>
-          <figcaption id="stack-caption" class="text-ui muted mt-4">
-            Between your application and its data, above the network.
-          </figcaption>
-        </figure>
-
-        <div class="min-w-0">
-          <div data-testid="fit-not">
-            <h3 class="text-h5 font-sans font-medium">EdgeSync is not</h3>
-            <ul class="dash-list mt-5 grid gap-4">
-              {isNot.map((text) => (
-                <li class="text-body-lg flex gap-3">{text}</li>
-              ))}
-            </ul>
-          </div>
-        </div>
-      </div>
+      <StackFit
+        client:load
+        layers={stack}
+        isNot={isNot}
+        caption="Between your application and its data, above the network."
+      />
     </div>
   </section>
 
