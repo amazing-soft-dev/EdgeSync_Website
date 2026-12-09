@@ -100,11 +100,15 @@ export default function StackFit({ layers, isNot, caption }: Props) {
                 onFocus={() => pick(i)}
                 onKeyDown={onKey}
                 className={`grid gap-1 border border-l-2 p-5 text-left transition-[border-color,background-color] duration-300 ${
-                  layer.ours ? 'bg-ink-900 text-paper-50' : lit ? 'bg-accent/5' : 'bg-transparent'
-                } ${lit ? 'border-accent' : 'border-(--on-surface)'}`}
+                  layer.ours
+                    ? 'bg-(--surface) text-(--on-surface)'
+                    : lit
+                      ? 'bg-black/5'
+                      : 'bg-transparent'
+                } ${lit ? 'border-(--mark)' : 'border-(--on-surface)'}`}
               >
                 <span className="text-h6 font-medium">{layer.label}</span>
-                <span className={`text-ui ${layer.ours ? 'text-stone-300' : 'muted'}`}>
+                <span className={`text-ui ${layer.ours ? 'text-(--on-surface-muted)' : 'muted'}`}>
                   {layer.note}
                 </span>
               </button>
