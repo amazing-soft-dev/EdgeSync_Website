@@ -1,14 +1,15 @@
 ---
-description: Create an issue, work in a worktree, commit, and push
+description: Create an issue and a new branch before any codebase change
 alwaysApply: true
 ---
 
 # Issue, worktree, commit, push
 
-Use `.cursor/skills/issue-branch-workflow/scripts/` for issues, commits, and pushes.
+Follow `.cursor/skills/issue-branch-workflow/SKILL.md` for every repository change.
 
-- Create issues with `new-issue.sh`. Do not use `gh issue create`.
+- Create a new branch before any codebase change. Do not edit files on the current checkout.
 - One worktree per issue, added with `git worktree add --no-track` from `origin/dev`.
+- Create issues with `.cursor/skills/issue-branch-workflow/scripts/new-issue.sh`. Do not use `gh issue create`.
 - This repo's branch prefix replaces `feature/`: use `feat`, `fix`, `docs`, `ci`, or `build`.
 - Commit with `commit.sh` and the repo `.coauthors` file. Put no AI attribution in commits, issues, or pull requests.
 - Push with `git-token.sh push -u origin <branch>` immediately after each commit. Never force-push.
@@ -16,5 +17,5 @@ Use `.cursor/skills/issue-branch-workflow/scripts/` for issues, commits, and pus
 - Leave uncommitted files in the main worktree alone.
 
 ```text
-git worktree add --no-track ../edge-sync-worktrees/docs/92-workflow-rules -b docs/92-workflow-rules origin/dev
+git worktree add --no-track ../edge-sync-worktrees/feat/235-liquid-glass-ios26 -b feat/235-liquid-glass-ios26 origin/dev
 ```
