@@ -1,8 +1,7 @@
 ---
 /**
- * Opening band for inner pages: a dark band the dark header overlays, with an eyebrow, the
- * page's h1 and a lede. Extra content (links, a contents list) goes in the default slot.
- * `photo` puts a dark photo behind the band (see BgPhoto).
+ * Opening band for inner pages. Type sits on the light glass surface. A photo or film,
+ * when set, sits in a rounded frame beside the type.
  */
 import BgPhoto from './BgPhoto.astro';
 
@@ -21,19 +20,23 @@ const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Ast
 
 <section
   aria-labelledby={id}
-  class="band-dark relative isolate flex min-h-[72vh] flex-col justify-end overflow-hidden"
+  class="band-light section-pad flex min-h-[72vh] flex-col justify-center"
 >
-  {photo && <BgPhoto name={photo} position={photoPosition} video={video} eager />}
-  <div class="container-page pt-header">
-    <div class="pt-16 pb-16 md:pt-20 md:pb-20">
+  <div class:list={['container-page grid items-center gap-10', photo && 'lg:grid-cols-2']}>
+    <div>
       <p class="eyebrow muted">{eyebrow}</p>
-      <h1 id={id} class="text-h1 mt-6 max-w-[44rem] md:text-[3.5rem]">
+      <h1 id={id} class="text-h1 mt-6 max-w-[44rem]">
         {title}
       </h1>
-      <div class="text-body-lg mt-6 max-w-[40rem] text-paper-50/85">
+      <div class="text-body-lg muted mt-6 max-w-[40rem]">
         <slot name="lede" />
       </div>
       <slot />
     </div>
+    {photo && (
+      <div class="relative aspect-video overflow-hidden rounded-[28px]">
+        <BgPhoto name={photo} position={photoPosition} video={video} eager />
+      </div>
+    )}
   </div>
 </section>
