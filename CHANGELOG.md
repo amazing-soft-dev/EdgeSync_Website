@@ -1,5 +1,24 @@
 # Changelog
 
+## [0.14.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.13.0...v0.14.0) (2026-12-09)
+
+
+### Features
+
+* **about:** fix the team grid across breakpoints ([a605cfa](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a605cfa83fc5b4b7a860ed8e8287ab587e0a0bed1c6cfee526efca3cd65e27ab))
+* **blog:** add a card title to the conflict-policies post ([eb64d32](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/eb64d3213fa357c26fe6a8daf84ae1295ab24274ce70fc2d6e4876238eadc456))
+* **blog:** add a card title to the exactly-once post ([f30450a](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f30450a0a5554154b8179fc14f83293dfdea0ab1b6ab93b91df1051f8bfc2c16))
+* **blog:** add the Gambit related-project card ([a69120f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a69120ff0b43c3ac13e3b88a9f2c3ddc7af86de4b2eca175ad898fcf624c9f1a))
+* **defense:** keep the stack readable on glass ([afcf9d9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/afcf9d981c65e117adb0e8cc2d8aec30b9633ad909f5c70ff664cb4518720ec9))
+* **how:** use the neutral mark on how it works ([3d61dee](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3d61dee224e6935775077313f6e6ec540fba915fa9103a2599b5b9d1ed604215))
+* **media:** use a daylight still for defense ([96e943e](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/96e943e034da40bb7f02517bfb2f6789f53912dfd8d7341a0d97d6754f7fc2f2))
+
+
+### Bug Fixes
+
+* **how:** use a real breakpoint for the architecture list ([def0b1d](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/def0b1dec9098a9f88f60781da5dfa33cbd7a8ac5e4dd4dde7bf5c9ae3e96dd4))
+* **how:** use a real breakpoint for the consistency grid ([96ef045](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/96ef0458eb271571728f640cb2da2cfd5505e1ab5d2d570f85c186160cd7f8f5))
+
 ## [0.13.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.12.2...v0.13.0) (2026-12-09)
 
 
