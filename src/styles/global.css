@@ -457,6 +457,7 @@
 
   /* Cards: lift, accent border, and the card's art drifts a little. */
   .hover-card {
+    position: relative;
     transition:
       transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
       border-color 0.25s ease,
