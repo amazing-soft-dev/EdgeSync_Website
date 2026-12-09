@@ -1,0 +1,20 @@
+---
+description: Create an issue, work in a worktree, commit, and push
+alwaysApply: true
+---
+
+# Issue, worktree, commit, push
+
+Use `.cursor/skills/issue-branch-workflow/scripts/` for issues, commits, and pushes.
+
+- Create issues with `new-issue.sh`. Do not use `gh issue create`.
+- One worktree per issue, added with `git worktree add --no-track` from `origin/dev`.
+- This repo's branch prefix replaces `feature/`: use `feat`, `fix`, `docs`, `ci`, or `build`.
+- Commit with `commit.sh` and the repo `.coauthors` file. Put no AI attribution in commits, issues, or pull requests.
+- Push with `git-token.sh push -u origin <branch>` immediately after each commit. Never force-push.
+- Do not print `GH_TOKEN`.
+- Leave uncommitted files in the main worktree alone.
+
+```text
+git worktree add --no-track ../edge-sync-worktrees/docs/92-workflow-rules -b docs/92-workflow-rules origin/dev
+```

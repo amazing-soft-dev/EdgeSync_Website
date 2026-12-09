@@ -1,6 +1,6 @@
 {
   "name": "edgesync-website",
-  "version": "0.12.2",
+  "version": "0.13.0",
   "private": true,
   "type": "module",
   "description": "EdgeSync marketing website and docs",
@@ -23,6 +23,7 @@
     "@astrojs/react": "7.1.9",
     "@fontsource/fragment-mono": "5.3.1",
     "@fontsource/hedvig-letters-serif": "5.3.2",
+    "@fontsource/inter": "^5.3.1",
     "@fontsource/quattrocento-sans": "5.3.1",
     "@fontsource/tasa-orbiter": "5.3.1",
     "@tailwindcss/vite": "4.3.5",

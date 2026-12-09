@@ -1,0 +1,20 @@
+---
+description: Ship every change through the dev to main pull-request flow
+alwaysApply: true
+---
+
+# Shipping through dev to main
+
+This repo has `open-pull-request.yml` and `merge-passing-pr.yml`. That flow owns pull requests.
+
+- Branch from fresh `origin/dev` as `feat|fix|docs|ci|build/<issue>-<slug>`. A production fix branches from `origin/main` as `hotfix/<issue>-<slug>`.
+- Never push or force-push `dev` or `main`.
+- Never open, approve, merge, or close the flow's pull requests. A workflow opens the PR and merges it when CI is green.
+- Never edit version numbers, `CHANGELOG.md`, `.release-please-manifest.json`, or `v*` tags by hand.
+- Never skip tests, lint, or hooks (`--no-verify`, `continue-on-error`).
+- Subjects are Conventional Commits. Use `Refs #N` until the release PR into `main`, which closes the issue.
+
+```text
+docs/92-workflow-rules
+feat(site): point the closing button at contact
+```
