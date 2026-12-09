@@ -25,7 +25,17 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link
+      rel="icon"
+      href="/logos/Dark_EdgeSync_Logo/favicon.ico"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      href="/logos/Bright_EdgeSync_Logo/favicon.ico"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/favicon.ico" />
     <Seo {...props} />
   </head>
   <body>
@@ -35,7 +45,7 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
     >
       Skip to content
     </a>
-    <Header theme={headerTheme} />
+    <Header theme={headerTheme} overFilm={headerTheme === 'dark'} />
     <main id="main" tabindex="-1" class="pt-header outline-none">
       <slot />
     </main>

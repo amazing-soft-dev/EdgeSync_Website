@@ -2,6 +2,7 @@
 import { site } from '../config/site';
 import { footerGroups, footerIdentifiers, isExternal } from '../lib/site';
 import Button from './Button.astro';
+import Logo from './Logo.astro';
 
 interface Props {
   /** The closing call-to-action band (spec B11). The home page has its own, so it turns this off. */
@@ -15,7 +16,7 @@ const capabilityStatement = site.identifiers.capabilityStatementUrl;
 const year = new Date().getFullYear();
 ---
 
-<footer class="px-(--gutter) pt-4 pb-10" aria-labelledby="footer-heading">
+<footer class="pt-4 pb-10" aria-labelledby="footer-heading">
   <h2 id="footer-heading" class="sr-only">
     Site footer
   </h2>
@@ -41,13 +42,15 @@ const year = new Date().getFullYear();
     </section>
   )}
 
-  <div class="glass-card mx-auto grid max-w-(--container-content) gap-12 p-8 md:grid-cols-[1fr_2fr] md:p-10">
+  <div class="glass-card content-measure mx-auto grid gap-12 p-8 md:grid-cols-[1fr_2fr] md:p-10">
     <div class="flex flex-col items-start gap-4">
       <a
         href="/"
+        data-testid="footer-lockup"
         aria-label="EdgeSync home"
-        class="flex min-h-11 w-fit items-center text-[1.0625rem] font-medium tracking-[0.18em] uppercase"
+        class="flex min-h-11 w-fit items-center gap-2 text-[1.0625rem] font-medium tracking-[0.18em] uppercase"
       >
+        <Logo />
         EdgeSync
       </a>
       <p data-testid="footer-tagline" class="text-body muted max-w-xs">

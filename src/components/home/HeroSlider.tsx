@@ -217,14 +217,14 @@ export default function HeroSlider({ slides, children }: Props) {
           >
             <span
               aria-hidden="true"
-              className="bg-paper-50/20 relative block h-0.5 w-full overflow-hidden"
+              className="relative block h-0.5 w-full overflow-hidden bg-current/20"
             >
               <span
                 ref={(el) => {
                   bars.current[i] = el;
                 }}
                 data-progress
-                className="bg-paper-50 absolute inset-0 origin-left"
+                className="absolute inset-0 origin-left bg-current"
                 style={{ transform: 'scaleX(0)' }}
               />
             </span>
