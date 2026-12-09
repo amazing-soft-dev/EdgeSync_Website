@@ -1,21 +1,14 @@
 /**
- * Square 48px button from the Northridge audit. `light` rests as a paper button for dark
- * bands; `dark` rests as an ink button for light bands (it follows the light band's colors,
- * so it flips with dark mode). On hover or keyboard focus each one inverts to an outline.
+ * Black pill. Every tone is the same control: a near-black gradient, white type,
+ * and a 44px minimum height. Hover and keyboard focus lighten it.
  */
 export type ButtonTone = 'light' | 'dark' | 'signal';
 
-const base =
-  'group/button text-ui inline-flex h-12 items-center gap-3 border px-5 font-medium transition-colors duration-300 ease-(--ease-out-soft) disabled:cursor-not-allowed disabled:opacity-60';
+const pill =
+  'group/button text-ui inline-flex min-h-11 items-center gap-3 rounded-[999px] bg-[linear-gradient(#26262a,#08080a)] px-5 font-medium text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.28),inset_0_-1px_1px_rgba(0,0,0,0.5),0_7px_16px_-6px_rgba(0,0,0,0.38)] transition-[filter] duration-300 ease-(--ease-out-soft) hover:brightness-125 focus-visible:brightness-125 disabled:cursor-not-allowed disabled:opacity-60';
 
-const tones: Record<ButtonTone, string> = {
-  light:
-    'border-paper-50 bg-paper-50 text-ink-850 hover:bg-transparent hover:text-paper-50 focus-visible:bg-transparent focus-visible:text-paper-50',
-  dark: 'border-(--on-surface) bg-(--on-surface) text-(--surface) hover:bg-transparent hover:text-(--on-surface) focus-visible:bg-transparent focus-visible:text-(--on-surface)',
-  signal:
-    'border-accent bg-accent text-[#080808] hover:bg-transparent hover:text-accent focus-visible:bg-transparent focus-visible:text-accent',
-};
+const tones: Record<ButtonTone, string> = { light: pill, dark: pill, signal: pill };
 
 export function buttonClass(tone: ButtonTone): string {
-  return `${base} ${tones[tone]}`;
+  return tones[tone];
 }
