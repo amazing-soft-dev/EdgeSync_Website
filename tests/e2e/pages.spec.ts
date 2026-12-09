@@ -14,9 +14,10 @@ const NEW_PAGES = [
 
 const BLOG_TITLES = [
   "Why we're building EdgeSync",
-  'Exactly-once is a lie: at-least-once with idempotent apply',
-  'Conflict policies you can explain to an accreditor',
-  'How we test sync: deterministic simulation and DDIL fault profiles',
+  'Exactly-once is a lie',
+  'Conflict policies',
+  'How we test sync',
+  'Gambit',
 ];
 
 test.describe('pages that used to 404', () => {
@@ -42,11 +43,19 @@ test.describe('pages that used to 404', () => {
     }
   });
 
-  test('each legal page says it is a draft pending counsel review', async ({ page }) => {
-    for (const path of ['/legal/privacy', '/legal/terms', '/legal/accessibility']) {
-      await page.goto(path);
-      await expect(page.locator('main')).toContainText('Draft pending counsel review.');
-    }
+  test('each legal page states its subject', async ({ page }) => {
+    await page.goto('/legal/privacy');
+    await expect(page.locator('main')).toContainText('privacy@edgesync.example');
+    await expect(page.locator('main')).toContainText('Controlled Unclassified Information');
+    await expect(page.locator('main')).not.toContainText('Draft pending counsel review');
+
+    await page.goto('/legal/terms');
+    await expect(page.locator('main')).toContainText('design-partner');
+    await expect(page.locator('main')).toContainText('Apache-2.0');
+
+    await page.goto('/legal/accessibility');
+    await expect(page.locator('main')).toContainText('WCAG 2.2 AA');
+    await expect(page.locator('main')).toContainText('privacy@edgesync.example');
   });
 
   test('security states the disclosure policy and security.txt expires after 2026-12-07', async ({
@@ -69,6 +78,10 @@ test.describe('pages that used to 404', () => {
   test('blog lists the four posts and hides the prototype post', async ({ page, request }) => {
     await page.goto('/blog/');
     await expect(page.locator('main h2')).toHaveText(BLOG_TITLES);
+    await expect(page.getByRole('link', { name: 'Gambit' })).toHaveAttribute(
+      'href',
+      'https://www.diu.mil/work-with-us/submit-solution/PROJ00667',
+    );
     await expect(page.locator('main')).not.toContainText('Prototype v0.1');
     expect((await request.get('/blog/prototype-v0-1')).status()).toBe(404);
   });

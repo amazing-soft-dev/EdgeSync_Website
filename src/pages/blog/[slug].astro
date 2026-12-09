@@ -20,7 +20,14 @@ const minutes = Math.max(1, Math.round(words / 200));
 >
   <article class="band-light section-pad">
     <div class="container-page prose-page max-w-3xl pt-header">
-      <p class="eyebrow muted mt-16">Blog</p>
+      <p class="eyebrow muted mt-8">Blog</p>
+      <img
+        src={`/images/photos/${post.data.image}-960.webp`}
+        alt=""
+        width="960"
+        height="540"
+        class="mt-8 aspect-video w-full rounded-[28px] object-cover"
+      />
       <h1 class="text-h1 mt-6">{post.data.title}</h1>
       <p class="text-ui muted mt-4">
         {post.data.date.toISOString().slice(0, 10)} · {post.data.author} · {minutes} min read

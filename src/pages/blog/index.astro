@@ -1,10 +1,32 @@
 ---
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { relatedProjects } from '../../config/related';
 
 const posts = (await getCollection('blog')).sort(
   (a, b) => a.data.date.valueOf() - b.data.date.valueOf(),
 );
+
+const cards = [
+  ...posts.map((post) => ({
+    href: `/blog/${post.id}`,
+    title: post.data.cardTitle,
+    description: post.data.description,
+    image: post.data.image,
+    meta: `${post.data.date.toISOString().slice(0, 10)} · ${post.data.author}`,
+    external: false,
+    externalNote: '',
+  })),
+  ...relatedProjects.map((item) => ({
+    href: item.href,
+    title: item.title,
+    description: item.description,
+    image: item.image,
+    meta: item.externalNote,
+    external: true,
+    externalNote: item.externalNote,
+  })),
+];
 ---
 
 <BaseLayout
@@ -13,21 +35,35 @@ const posts = (await getCollection('blog')).sort(
   headerTheme="light"
 >
   <section class="band-light section-pad">
-    <div class="container-page max-w-3xl pt-header">
-      <p class="eyebrow muted mt-16">Blog</p>
+    <div class="container-page pt-8">
+      <p class="eyebrow muted">Blog</p>
       <h1 class="text-h1 mt-6">Blog</h1>
-      <ol class="mt-12 divide-y divide-(--hairline) border-y border-(--hairline)">
-        {posts.map((post) => (
-          <li class="py-8">
-            <a href={`/blog/${post.id}`} class="group">
-              <h2 class="text-h4 font-sans font-medium">{post.data.title}</h2>
+      <ul class="mt-12 grid gap-6 md:grid-cols-2">
+        {cards.map((card) => (
+          <li>
+            <a
+              href={card.href}
+              class="glass-card group flex h-full flex-col overflow-hidden"
+              {...(card.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+            >
+              <img
+                src={`/images/photos/${card.image}-960.webp`}
+                alt=""
+                width="960"
+                height="540"
+                loading="lazy"
+                decoding="async"
+                class="aspect-video w-full object-cover"
+              />
+              <span class="flex flex-1 flex-col p-6">
+                <h2 class="text-h5 font-sans font-medium">{card.title}</h2>
+                <p class="text-body muted mt-2">{card.description}</p>
+                <p class="text-ui muted mt-4">{card.meta}</p>
+              </span>
             </a>
-            <p class="text-ui muted mt-2">
-              {post.data.date.toISOString().slice(0, 10)} · {post.data.author}
-            </p>
           </li>
         ))}
-      </ol>
+      </ul>
     </div>
   </section>
 </BaseLayout>
