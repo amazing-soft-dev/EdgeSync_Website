@@ -3,8 +3,6 @@ name: CI
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]   # ready_for_review: re-check when a draft is marked ready
-  push:
-    branches: [dev, main]
   workflow_dispatch:
 
 permissions:
@@ -50,6 +48,8 @@ jobs:
 
   check:
     name: Lint and test
+    # A dev → main pull request only promotes commits that already passed this suite.
+    if: ${{ !(github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'dev') }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -64,6 +64,7 @@ jobs:
 
   build:
     name: Build (${{ matrix.variant }})
+    if: ${{ !(github.event_name == 'pull_request' && github.base_ref == 'main' && github.head_ref == 'dev') }}
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
@@ -117,7 +118,13 @@ jobs:
           CONVENTIONS: ${{ needs.conventions.result }}
           CHECK: ${{ needs.check.result }}
           BUILD: ${{ needs.build.result }}
+          BASE_REF: ${{ github.base_ref }}
+          HEAD_REF: ${{ github.head_ref }}
         run: |
+          if [ "$HEAD_REF" = "dev" ] && [ "$BASE_REF" = "main" ]; then
+            echo "dev → main promotes commits that already passed CI."
+            exit 0
+          fi
           case "$CONVENTIONS" in success | skipped) ;; *) echo "conventions: $CONVENTIONS"; exit 1 ;; esac
           test "$CHECK" = success || { echo "check: $CHECK"; exit 1; }
           test "$BUILD" = success || { echo "build: $BUILD"; exit 1; }

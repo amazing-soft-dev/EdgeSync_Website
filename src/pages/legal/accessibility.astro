@@ -5,10 +5,24 @@ import { site } from '../../config/site';
 
 <LegalArticle
   title="Accessibility | EdgeSync"
-  description="EdgeSync aims for WCAG 2.2 AA on this website."
+  description="How EdgeSync aims for WCAG 2.2 AA on this website, and how to report a barrier."
 >
+  <h2 class="text-h5 font-sans font-medium">This website</h2>
   <p>
-    We aim for WCAG 2.2 AA on this website. If a page blocks you, email {site.contact.privacy} and
-    tell us the page and what failed.
+    We aim for WCAG 2.2 AA on this website. Pages are server-rendered, and the contact form works
+    with JavaScript turned off.
+  </p>
+  <h2 class="text-h5 font-sans font-medium">The product</h2>
+  <p>
+    Section 508 applies to the product. A VPAT for the admin UI comes later, with that product. This
+    page covers the website only.
+  </p>
+  <h2 class="text-h5 font-sans font-medium">Report a barrier</h2>
+  <p>
+    If a page blocks you, email{' '}
+    <a class="prose-link" href={`mailto:${site.contact.privacy}`}>
+      {site.contact.privacy}
+    </a>
+    with the page address and what failed.
   </p>
 </LegalArticle>
