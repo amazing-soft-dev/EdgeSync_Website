@@ -5,21 +5,21 @@ import SectionHeading from '../SectionHeading.astro';
 const cases = [
   {
     photo: 'defense',
-    alt: 'An aircraft carrier across a bay at sunset',
+    alt: 'A cargo ship on a bright ocean',
     title: 'Defense software integrators.',
     body: 'C2, logistics and maintenance apps that keep working through DDIL.',
     href: '/solutions/defense',
   },
   {
     photo: 'industrial',
-    alt: 'Wind turbines against a dusk sky',
+    alt: 'Wind turbines against a blue sky',
     title: 'Industrial and energy.',
     body: 'Work orders, readings and inspections at sites with weak WAN links.',
     href: '/solutions/industrial',
   },
   {
     photo: 'maritime',
-    alt: 'Cargo ships anchored at sea at night',
+    alt: 'Container ships on a blue sea',
     title: 'Maritime and transportation.',
     body: 'Vessels keep records local and reconcile in port or over SATCOM.',
     href: '/solutions/maritime',
@@ -40,24 +40,23 @@ const cases = [
       class="mt-14 grid gap-6 md:mt-20 md:grid-cols-2 lg:grid-cols-3"
     >
       {cases.map((c) => (
-        <li class="hover-card group relative aspect-[4/5] overflow-hidden border border-(--hairline) bg-ink-900">
+        <li class="hover-card group glass-card overflow-hidden">
           <img
             src={`/images/photos/${c.photo}-960.webp`}
             alt={c.alt}
             width="960"
-            height="1200"
+            height="540"
             loading="lazy"
             decoding="async"
-            class="absolute inset-0 size-full object-cover"
+            class="aspect-video w-full object-cover"
           />
-          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-ink-900 via-ink-900/30 to-transparent"></div>
-          <div class="absolute inset-x-0 bottom-0 flex flex-col p-6 text-paper-50 md:p-7">
+          <div class="flex flex-col p-6 md:p-7">
             <h3 class="text-h5 font-sans font-medium">
               <a href={c.href} class="link-sweep after:absolute after:inset-0">
                 {c.title}
               </a>
             </h3>
-            <p class="text-body mt-3 text-paper-50/80">{c.body}</p>
+            <p class="text-body muted mt-3">{c.body}</p>
             <span
               aria-hidden="true"
               class="text-ui mt-5 inline-flex items-center gap-2 font-medium"

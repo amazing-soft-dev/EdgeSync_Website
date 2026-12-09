@@ -1,16 +1,14 @@
 /*
- * EdgeSync design tokens, based on the Northridge theme audit (docs/audit/northridge/tokens.json).
- * Warm neutral dark and light bands, a serif display face over a geometric sans, square corners,
- * no shadows, plus one accent hue (signal amber) for focus rings, links and status chips.
+ * Liquid-glass tokens. Light gray field, frosted cards, black pills, self-hosted Inter.
+ * Fragment Mono stays for code. Neutrals only; dark scheme uses a darker glass field.
  */
 @import 'tailwindcss';
 
 /* Self-hosted fonts (no third-party requests; test list R15). Latin subset only. */
-@import '@fontsource/hedvig-letters-serif/latin-400.css';
-@import '@fontsource/tasa-orbiter/latin-400.css';
-@import '@fontsource/tasa-orbiter/latin-500.css';
-@import '@fontsource/tasa-orbiter/latin-700.css';
-@import '@fontsource/quattrocento-sans/latin-700.css';
+@import '@fontsource/inter/latin-400.css';
+@import '@fontsource/inter/latin-500.css';
+@import '@fontsource/inter/latin-600.css';
+@import '@fontsource/inter/latin-700.css';
 @import '@fontsource/fragment-mono/latin-400.css';
 
 @theme {
@@ -34,14 +32,10 @@
   --color-line-light: #dcdcda;
   --color-line-dark: rgb(255 255 255 / 0.2);
 
-  /* The one accent hue: signal amber. -strong is the same hue, dark enough for text on light. */
-  --color-accent: #e8a33d;
-  --color-accent-strong: #8a5708;
-
   /* Fonts */
-  --font-display: 'Hedvig Letters Serif', Georgia, 'Times New Roman', serif;
-  --font-sans: 'TASA Orbiter', ui-sans-serif, system-ui, sans-serif;
-  --font-label: 'Quattrocento Sans', ui-sans-serif, system-ui, sans-serif;
+  --font-display: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-sans: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-label: Inter, ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'Fragment Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type scale (desktop values from the audit; phone values reached through clamp()). */
@@ -95,20 +89,22 @@
     --on-surface-muted: var(--color-stone-700);
     --on-surface-subtle: var(--color-stone-600);
     --hairline: var(--color-line-light);
-    --link: var(--color-accent-strong);
+    --link: #1a1a1e;
+    --mark: #1a1a1e;
     /* Form errors: 4.5:1 or better on both surfaces. */
     --danger: #b42318;
   }
 
   @media (prefers-color-scheme: dark) {
     :root {
-      --surface: #151514;
-      --surface-alt: #1d1d1b;
+      --surface: #2c2c31;
+      --surface-alt: #242428;
       --on-surface: var(--color-paper-50);
       --on-surface-muted: #d6d3ce;
       --on-surface-subtle: var(--color-stone-300);
       --hairline: var(--color-line-dark);
-      --link: var(--color-accent);
+      --link: #f4f4f6;
+      --mark: #f4f4f6;
       --danger: #fd8a7c;
     }
   }
@@ -131,8 +127,8 @@
 
   body {
     margin: 0;
-    background: var(--color-ink-850);
-    color: var(--color-paper-50);
+    background: radial-gradient(80% 60% at 50% 0%, #fafafc 0%, #e4e6eb 100%);
+    color: var(--on-surface);
     font-family: var(--font-sans);
     font-size: var(--text-body-lg);
     line-height: var(--text-body-lg--line-height);
@@ -156,8 +152,14 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--color-accent);
+    outline: 2px solid var(--mark);
     outline-offset: 3px;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    body {
+      background: radial-gradient(80% 60% at 50% 0%, #2a2a2e 0%, #141416 100%);
+    }
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -198,20 +200,43 @@
     animation-name: none;
   }
 
-  /* Full-width section bands (Northridge alternates dark, light and grey). */
-  .band-dark {
-    background: var(--color-ink-900);
-    color: var(--color-paper-50);
-    --hairline: var(--color-line-dark);
-    --link: var(--color-accent);
-  }
-  .band-light {
-    background: var(--surface);
-    color: var(--on-surface);
-  }
+  /* Section bands sit as frosted cards on the page field. */
+  .band-dark,
+  .band-light,
   .band-grey {
-    background: var(--surface-alt);
+    margin: 1rem var(--gutter);
+    background-color: #e8e8e8;
+    background-image: linear-gradient(150deg, #d0d0d0 0%, #e8e8e8 50%, #c8c8c8 100%);
     color: var(--on-surface);
+    border-radius: 37px;
+    box-shadow:
+      inset 0 1px 1.5px rgb(0 0 0 / 0.07),
+      inset 0 -1px 1.5px rgb(0 0 0 / 0.07),
+      0 24px 48px -24px rgb(0 0 0 / 0.28);
+  }
+  @media (prefers-color-scheme: dark) {
+    .band-dark,
+    .band-light,
+    .band-grey {
+      background-color: #2c2c31;
+      background-image: linear-gradient(150deg, #3a3a40 0%, #2c2c31 50%, #242428 100%);
+    }
+  }
+
+  .glass-card {
+    background-color: #e4e4e6;
+    background-image: linear-gradient(150deg, #d0d0d0 0%, #e8e8e8 50%, #c8c8c8 100%);
+    border-radius: 37px;
+    box-shadow:
+      inset 0 1px 1.5px rgb(0 0 0 / 0.07),
+      inset 0 -1px 1.5px rgb(0 0 0 / 0.07),
+      0 18px 40px -20px rgb(0 0 0 / 0.35);
+  }
+  @media (prefers-color-scheme: dark) {
+    .glass-card {
+      background-color: #2c2c31;
+      background-image: linear-gradient(150deg, #3a3a40 0%, #2c2c31 50%, #242428 100%);
+    }
   }
 
   .container-page {
@@ -245,14 +270,11 @@
   .muted {
     color: var(--on-surface-subtle);
   }
-  .band-dark .muted {
-    color: var(--color-stone-300);
-  }
 
-  /* List with an amber dash marker that screen readers skip (empty alt text). */
+  /* List with a dash marker that screen readers skip (empty alt text). */
   .dash-list > li::before {
     content: '—' / '';
-    color: var(--color-accent);
+    color: var(--mark);
   }
 
   .prose-link {
@@ -308,8 +330,8 @@
     position: absolute;
     inset: 0 -1rem;
     z-index: -1;
-    border-left: 2px solid var(--color-accent);
-    background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+    border-left: 2px solid var(--mark);
+    background: color-mix(in srgb, var(--mark) 7%, transparent);
     opacity: 0;
     transform: scaleX(0.98);
     transition:
@@ -344,7 +366,7 @@
   }
   .hover-card:hover,
   .hover-card:focus-within {
-    border-color: var(--color-accent);
+    border-color: var(--mark);
   }
   @media (hover: hover) {
     .hover-card:hover {
@@ -365,14 +387,14 @@
     position: absolute;
     inset: 0 0 auto;
     height: 2px;
-    background: var(--color-accent);
+    background: var(--mark);
     transform: scaleX(0);
     transform-origin: left;
     transition: transform 0.35s ease;
   }
   .hover-tile:hover,
   .hover-tile:focus-within {
-    background-color: color-mix(in srgb, var(--color-accent) 8%, var(--color-ink-900));
+    background-color: color-mix(in srgb, var(--mark) 8%, var(--surface));
   }
   .hover-tile:hover::before,
   .hover-tile:focus-within::before {
@@ -384,7 +406,7 @@
     transition: color 0.2s ease;
   }
   .hover-step:hover [data-step-number] {
-    color: var(--color-accent);
+    color: var(--mark);
   }
 }
 
@@ -429,7 +451,7 @@
   overflow-wrap: anywhere;
 }
 .code-card .tok-string {
-  color: var(--color-accent);
+  color: #e8e8e8;
 }
 .code-card .tok-comment {
   color: var(--color-stone-400);

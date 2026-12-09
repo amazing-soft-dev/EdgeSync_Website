@@ -12,8 +12,7 @@ export const SLIDE_MS = 5000;
 
 /**
  * Start of each beat in public/videos/hero.mp4, in seconds. One chapter per caption.
- * Tuned to the generated film. At 0s the ship is leaving a lit coast, at 5s it is
- * small on dark water, and at 10s the camera returns to the ship beside a shore dish.
+ * The clip is a daylight cargo ship leaving a port, about 12 seconds long.
  */
 export const FILM_CHAPTERS = [0, 5, 10];
 
@@ -89,8 +88,16 @@ export default function HeroSlider({ slides, children }: Props) {
     }
 
     const start = FILM_CHAPTERS[index] ?? 0;
-    let frame = 0;
     let cancelled = false;
+    const holdAtEnd = () => {
+      if (cancelled) return;
+      const duration = Number.isFinite(film.duration) ? film.duration : 15;
+      const end = Math.min(FILM_CHAPTERS[index + 1] ?? duration, duration);
+      if (film.currentTime >= end - 0.04) {
+        film.pause();
+        if (film.currentTime > end - 0.04) film.currentTime = Math.max(start, end - 0.04);
+      }
+    };
 
     const playChapter = () => {
       if (cancelled) return;
@@ -98,29 +105,10 @@ export default function HeroSlider({ slides, children }: Props) {
       const end = Math.min(FILM_CHAPTERS[index + 1] ?? duration, duration);
       const outside = film.currentTime < start - 0.08 || film.currentTime > end - 0.08;
       if (outside) film.currentTime = start;
-
-      const holdAtEnd = () => {
-        if (cancelled) return;
-        if (film.currentTime >= end - 0.04) {
-          film.pause();
-          if (film.currentTime > end - 0.04) film.currentTime = Math.max(start, end - 0.04);
-          return;
-        }
-        frame = requestAnimationFrame(holdAtEnd);
-      };
-
-      void film
-        .play()
-        .then(() => {
-          if (cancelled) {
-            film.pause();
-            return;
-          }
-          frame = requestAnimationFrame(holdAtEnd);
-        })
-        .catch(() => {
-          /* Autoplay can fail; the stills stay in place. */
-        });
+      film.addEventListener('timeupdate', holdAtEnd);
+      void film.play().catch(() => {
+        /* Autoplay can fail; the stills stay in place. */
+      });
     };
 
     if (film.readyState >= HTMLMediaElement.HAVE_METADATA) playChapter();
@@ -128,7 +116,7 @@ export default function HeroSlider({ slides, children }: Props) {
 
     return () => {
       cancelled = true;
-      cancelAnimationFrame(frame);
+      film.removeEventListener('timeupdate', holdAtEnd);
       film.removeEventListener('playing', show);
       film.removeEventListener('loadedmetadata', playChapter);
       film.pause();
@@ -175,9 +163,9 @@ export default function HeroSlider({ slides, children }: Props) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusInside(false);
       }}
-      className="container-page flex min-h-svh flex-col pt-28 pb-8 md:pt-32"
+      className="flex flex-col"
     >
-      <div className="flex flex-1 items-end pb-4">
+      <div>
         <div>{children}</div>
       </div>
 
