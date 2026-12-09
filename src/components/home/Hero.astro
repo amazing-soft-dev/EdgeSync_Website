@@ -50,6 +50,16 @@ const photos = [
         style={`object-position: ${photo.position}`}
       />
     ))}
+    <video
+      class="bg-film hero-film absolute inset-0 size-full object-cover"
+      style="object-position: 62% center"
+      muted
+      playsinline
+      preload="metadata"
+      poster="/images/photos/hero-960.webp"
+    >
+      <source src="/videos/hero.mp4" type="video/mp4" />
+    </video>
     <div
       data-scrim
       class="absolute inset-0 bg-[linear-gradient(90deg,rgb(10_11_13/0.88)_0%,rgb(10_11_13/0.84)_88%,rgb(10_11_13/0.55)_100%)] md:bg-[linear-gradient(90deg,rgb(10_11_13/0.78)_0%,rgb(10_11_13/0.46)_46%,rgb(10_11_13/0.28)_100%)]"

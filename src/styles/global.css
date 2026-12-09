@@ -399,6 +399,15 @@
   opacity: 1;
 }
 
+/* The home hero film fades in over the stills once it is actually playing. */
+.hero-film {
+  opacity: 0;
+  transition: opacity 800ms ease;
+}
+#hero[data-film='playing'] .hero-film {
+  opacity: 1;
+}
+
 /* Footer wordmark: each letter rises into the clip when the line enters the view. */
 @keyframes wordmark-rise {
   from {
