@@ -2,7 +2,8 @@
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "edgesync-website",
   "compatibility_date": "2026-12-01",
-  // The Astro Cloudflare adapter fills in `main` and the static assets directory at build time.
+  // The Astro Cloudflare adapter fills in `main` at build time.
+  // `directory` is set here because Wrangler validates this file during deploy.
   // Deploy with `npx wrangler deploy` (Cloudflare Workers Builds: build `npm run build`).
   // Form endpoints (/api/apply, /api/contact) read two bindings:
   // - FORM_WEBHOOK_URL: a secret, set with `npx wrangler secret put FORM_WEBHOOK_URL`. Until it is
@@ -11,6 +12,9 @@
   //   Worker instances. Without it the limit is kept in memory, per instance. To add it:
   //   "kv_namespaces": [{ "binding": "FORM_RATE_LIMIT", "id": "<namespace id>" }]
   "assets": {
+    // Wrangler validates this file on deploy, so the directory has to be set here.
+    // `npm run build` writes the static site to dist/client.
+    "directory": "./dist/client",
     // Unknown URLs get the custom 404 page with HTTP status 404 (test list R20).
     "not_found_handling": "404-page",
     // Form endpoints must reach the Worker even for browser navigations (a form posted without
