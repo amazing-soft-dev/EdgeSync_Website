@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.18.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.17.0...v0.18.0) (2026-12-09)
+
+
+### Features
+
+* **content:** expand docs, privacy, terms, and accessibility ([faebc0f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/faebc0fd8a07b231fe2aea49d18f1f3b6905b65fa64f182d3f2517abd9848d32)), closes [#235](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/235)
+* **site:** apply liquid glass across the pages ([37a928f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/37a928f09c11770516d8c2d417de64a9e329601a46452e8ea003d78e80bca8a0))
+* **site:** apply liquid glass across the pages ([f53f9f5](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f53f9f5f819a03652541a2841a828a5d89e8b307fdb3bfecd59e0348fdccdf3f)), closes [#235](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/235)
+
+
+### Bug Fixes
+
+* **site:** keep narrow pages and card links inside the frame ([2f3dfb5](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/2f3dfb50735707ce51e11b50b69ad46c7fee6058ea60417ada89bcdd9bf9d497)), closes [#235](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/235)
+
 ## [0.17.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.16.0...v0.17.0) (2026-12-09)
 
 
