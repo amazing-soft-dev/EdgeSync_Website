@@ -48,12 +48,12 @@ const c = await claimMap(['protocol-spec', ...guarantees.map((g) => g.id)]);
 
     <ol
       data-reveal-stagger
-      class="mt-12 grid gap-px border border-(--hairline) bg-(--hairline) sm:grid-cols-2 lg:grid-cols-3"
+      class="mt-12 grid gap-px border border-(--hairline) bg-(--hairline) md:grid-cols-2 lg:grid-cols-3"
     >
       {guarantees.map((g, i) => (
-        <li data-claim={g.id} class="hover-tile flex flex-col gap-3 bg-ink-900 p-6">
+        <li data-claim={g.id} class="hover-tile flex flex-col gap-3 bg-(--surface) p-6">
           <div class="flex items-center justify-between gap-3">
-            <span class="text-ui text-accent font-mono">G{i + 1}</span>
+            <span class="text-ui font-mono text-(--mark)">G{i + 1}</span>
             <StatusLabel status={c[g.id].status} />
           </div>
           <h3 class="text-h5 font-sans font-medium">{c[g.id].claim}</h3>
