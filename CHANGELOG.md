@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.15.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.14.0...v0.15.0) (2026-12-09)
+
+
+### Features
+
+* **blog:** add card titles and images to posts ([45f6986](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/45f69860f746c0e8406af6a6d27a0acc3123a201a215ae99f6c78364e36179d2))
+* **blog:** show the card image on each article ([bd831a4](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/bd831a4ebd6fc7238b04b2c4dc4b71a90b425691b1ecdd705c1e44b1320a8e2e))
+* **blog:** show the index as image cards ([8f61b5c](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/8f61b5c2d2c7b4b4e971f2cca215bd7319e604e3f3ffc128e284076bef73e259))
+* **home:** put the hero copy on glass beside the film ([d3bd7bf](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/d3bd7bf0513bc286c528d3dfa800ea03b53deceaad3cbde0ee5c9a840a06bfa2))
+* **home:** turn use cases into glass cards ([c9128d6](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/c9128d6f1fd446879bae6fbb92a26fec3d033f9574bd3647a14e3ec61675d0b2))
+* **legal:** remove the draft banner ([0f94d9f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/0f94d9f319f172f91e58b8b7333ad3f63350fce0b2988a184c3485ed7a5a0ee2))
+* **site:** make buttons black pills ([9a10939](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9a10939e2aaddd698e25f2286c9a6edbde7c8ee7de93759b13f3dd7d85f5516a))
+* **site:** retarget the home closing band to contact ([f654ef9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f654ef96ad3d58002574eb1040dd5b871168990dcdc2bd830c6ba2d77d160f9a))
+* **site:** switch the design tokens to liquid glass ([a55dc53](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a55dc53ce4c087d7974cdee1828dd6606fd1db10f11ef107f9b9e01bb4956f05))
+
 ## [0.14.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.13.0...v0.14.0) (2026-12-09)
 
 
