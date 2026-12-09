@@ -11,12 +11,12 @@ test.describe('button (test list R11, R13)', () => {
   const cta = (page: import('@playwright/test').Page) =>
     page.locator('#site-header').getByRole('link', { name: 'See open roles' });
 
-  test('T7: the hero button uses an amber fill', async ({ page }) => {
+  test('T7: the hero button is a black pill', async ({ page }) => {
     await page.goto('/');
     const button = page.locator('#hero').getByRole('link', { name: 'See open roles' });
     const paint = await colors(button);
-    expect(paint.bg).toBe('rgb(232, 163, 61)');
-    expect(paint.fg).toBe('rgb(8, 8, 8)');
+    expect(paint.fg).toBe('rgb(255, 255, 255)');
+    expect(paint.radius).toBe('999px');
   });
 
   test('T8: the about header button stays paper or ink', async ({ page }) => {
@@ -26,28 +26,31 @@ test.describe('button (test list R11, R13)', () => {
     expect(paint.bg).not.toBe('rgb(232, 163, 61)');
   });
 
-  test('T13: the closing button uses an amber fill', async ({ page }) => {
+  test('T13: the closing button is a black pill to contact', async ({ page }) => {
     await page.goto('/');
-    const button = page.locator('#cta').getByRole('link', { name: 'See open roles' });
+    const button = page.locator('#cta').getByRole('link', { name: 'Contact us' });
+    await expect(button).toHaveAttribute('href', '/contact');
     const paint = await colors(button);
-    expect(paint.bg).toBe('rgb(232, 163, 61)');
-    expect(paint.fg).toBe('rgb(8, 8, 8)');
+    expect(paint.fg).toBe('rgb(255, 255, 255)');
+    expect(paint.radius).toBe('999px');
   });
 
   // T69
-  test('is square', async ({ page }) => {
+  test('is a pill', async ({ page }) => {
     await page.goto('/');
-    expect((await colors(cta(page))).radius).toBe('0px');
+    expect((await colors(cta(page))).radius).toBe('999px');
   });
 
-  test('inverts its colors and slides the arrow on hover', async ({ page }) => {
+  test('lightens on hover and keeps its label', async ({ page }) => {
     await page.goto('/');
     const button = cta(page);
     const before = await colors(button);
     await button.hover();
-    await expect.poll(async () => (await colors(button)).bg).toBe('rgba(0, 0, 0, 0)');
     const after = await colors(button);
-    expect(after.fg).toBe(before.bg);
+    expect(after.fg).toBe(before.fg);
+    await expect
+      .poll(async () => button.evaluate((el) => getComputedStyle(el).filter))
+      .toContain('brightness');
     await expect
       .poll(() =>
         button.locator('[data-arrow-copy]').evaluate((el) => getComputedStyle(el).translate),
@@ -55,11 +58,13 @@ test.describe('button (test list R11, R13)', () => {
       .toMatch(/^(none|0px( 0px)?)$/);
   });
 
-  test('inverts on keyboard focus too', async ({ page }) => {
+  test('lightens on keyboard focus too', async ({ page }) => {
     await page.goto('/');
     const button = cta(page);
     await button.focus();
-    await expect.poll(async () => (await colors(button)).bg).toBe('rgba(0, 0, 0, 0)');
+    await expect
+      .poll(async () => button.evaluate((el) => getComputedStyle(el).filter))
+      .toContain('brightness');
   });
 
   test('keeps its arrow out of the accessible name', async ({ page }) => {

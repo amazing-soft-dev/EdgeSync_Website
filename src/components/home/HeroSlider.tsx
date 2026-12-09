@@ -10,6 +10,12 @@ import {
 /** Time each slide shows before the next one (audit: hero autoplay). */
 export const SLIDE_MS = 5000;
 
+/**
+ * Start of each beat in public/videos/hero.mp4, in seconds. One chapter per caption.
+ * The clip is a daylight cargo ship leaving a port, about 12 seconds long.
+ */
+export const FILM_CHAPTERS = [0, 5, 10];
+
 export interface Slide {
   title: string;
   caption: string;
@@ -26,6 +32,8 @@ interface Props {
  * pointer is over the hero or keyboard focus is inside, and never autoplays under
  * prefers-reduced-motion. Without JavaScript, slide 1 shows and the copy is unaffected.
  * The active index is mirrored onto #hero so the photograph can crossfade.
+ * When motion is allowed and the connection is not saving data, the background film
+ * plays the chapter for the active caption and pauses with the carousel.
  */
 export default function HeroSlider({ slides, children }: Props) {
   const [index, setIndex] = useState(0);
@@ -37,6 +45,7 @@ export default function HeroSlider({ slides, children }: Props) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const elapsed = useRef(0);
   const count = slides.length;
+  const running = ready && motionOk && !hovering && !focusInside;
 
   useEffect(() => {
     const hero = document.getElementById('hero');
@@ -60,13 +69,65 @@ export default function HeroSlider({ slides, children }: Props) {
     if (ready) hero.dataset.heroReady = 'true';
   }, [index, ready]);
 
+  useEffect(() => {
+    const hero = document.getElementById('hero');
+    const film = hero?.querySelector<HTMLVideoElement>('video.hero-film');
+    if (!hero || !film || !motionOk) return;
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } })
+      .connection;
+    if (connection?.saveData === true) return;
+
+    const show = () => {
+      hero.dataset.film = 'playing';
+    };
+    film.addEventListener('playing', show);
+
+    if (!running) {
+      film.pause();
+      return () => film.removeEventListener('playing', show);
+    }
+
+    const start = FILM_CHAPTERS[index] ?? 0;
+    let cancelled = false;
+    const holdAtEnd = () => {
+      if (cancelled) return;
+      const duration = Number.isFinite(film.duration) ? film.duration : 15;
+      const end = Math.min(FILM_CHAPTERS[index + 1] ?? duration, duration);
+      if (film.currentTime >= end - 0.04) {
+        film.pause();
+        if (film.currentTime > end - 0.04) film.currentTime = Math.max(start, end - 0.04);
+      }
+    };
+
+    const playChapter = () => {
+      if (cancelled) return;
+      const duration = Number.isFinite(film.duration) ? film.duration : 15;
+      const end = Math.min(FILM_CHAPTERS[index + 1] ?? duration, duration);
+      const outside = film.currentTime < start - 0.08 || film.currentTime > end - 0.08;
+      if (outside) film.currentTime = start;
+      film.addEventListener('timeupdate', holdAtEnd);
+      void film.play().catch(() => {
+        /* Autoplay can fail; the stills stay in place. */
+      });
+    };
+
+    if (film.readyState >= HTMLMediaElement.HAVE_METADATA) playChapter();
+    else film.addEventListener('loadedmetadata', playChapter, { once: true });
+
+    return () => {
+      cancelled = true;
+      film.removeEventListener('timeupdate', holdAtEnd);
+      film.removeEventListener('playing', show);
+      film.removeEventListener('loadedmetadata', playChapter);
+      film.pause();
+    };
+  }, [running, index, motionOk]);
+
   const go = useCallback((next: number) => {
     elapsed.current = 0;
     for (const bar of bars.current) if (bar) bar.style.transform = 'scaleX(0)';
     setIndex(next);
   }, []);
-
-  const running = ready && motionOk && !hovering && !focusInside;
 
   useEffect(() => {
     if (!running) return;
@@ -102,9 +163,9 @@ export default function HeroSlider({ slides, children }: Props) {
       onBlur={(e) => {
         if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setFocusInside(false);
       }}
-      className="container-page flex min-h-svh flex-col pt-28 pb-8 md:pt-32"
+      className="flex flex-col"
     >
-      <div className="flex flex-1 items-end pb-4">
+      <div>
         <div>{children}</div>
       </div>
 
