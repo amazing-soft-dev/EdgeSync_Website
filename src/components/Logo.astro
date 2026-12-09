@@ -1,0 +1,9 @@
+---
+/** Mark tinted with the current text color. The bright glyph is a luminance mask. */
+interface Props {
+  class?: string;
+}
+const { class: className } = Astro.props;
+---
+
+<span class:list={['logo-mark', className]} aria-hidden="true"></span>

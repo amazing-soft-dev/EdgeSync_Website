@@ -1,7 +1,6 @@
 ---
 /**
- * Opening band for inner pages. Type sits on the light glass surface. A photo or film,
- * when set, sits in a rounded frame beside the type.
+ * Opening band. The photo or film fills the band. Copy sits in a glass panel.
  */
 import BgPhoto from './BgPhoto.astro';
 
@@ -18,12 +17,14 @@ interface Props {
 const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Astro.props;
 ---
 
-<section
-  aria-labelledby={id}
-  class="band-light section-pad flex min-h-[72vh] flex-col justify-center"
->
-  <div class:list={['container-page grid items-center gap-10', photo && 'lg:grid-cols-2']}>
-    <div>
+<section aria-labelledby={id} class:list={['band-light', photo ? 'hero-band' : 'section-pad']}>
+  {photo && (
+    <div class="hero-film-frame">
+      <BgPhoto name={photo} position={photoPosition} video={video} eager />
+    </div>
+  )}
+  <div class="container-page relative z-10">
+    <div class="glass-panel max-w-2xl">
       <p class="eyebrow muted">{eyebrow}</p>
       <h1 id={id} class="text-h1 mt-6 max-w-[44rem]">
         {title}
@@ -33,10 +34,5 @@ const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Ast
       </div>
       <slot />
     </div>
-    {photo && (
-      <div class="relative aspect-video overflow-hidden rounded-[28px]">
-        <BgPhoto name={photo} position={photoPosition} video={video} eager />
-      </div>
-    )}
   </div>
 </section>

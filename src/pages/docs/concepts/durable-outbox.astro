@@ -8,12 +8,17 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
   planned
 >
   <p>
-    The application saves its own record first. EdgeSync is designed to keep the change that must
-    sync, in order, until a link can carry it. A repeated delivery is recognized so it does not
-    apply twice.
+    The application saves its own record and the change that must sync together. Either both are
+    saved or neither is. The change then waits on disk, in order, until a link can carry it.
   </p>
   <p>
-    The status of that behavior is on
+    A restart in the middle of a transfer does not drop that change. When the link returns, the
+    transfer resumes. A repeated delivery is recognized so it does not apply twice. Delivery is at
+    least once. The apply step is what keeps a duplicate from becoming a second effect.
+  </p>
+  <p>
+    Priority decides which waiting change goes first on a thin link. The status of that behavior is
+    on
     <a class="prose-link" href="/how-it-works">
       How it works
     </a>

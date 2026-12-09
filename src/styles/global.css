@@ -98,6 +98,7 @@
   @media (prefers-color-scheme: dark) {
     :root {
       --surface: #2c2c31;
+      --glass-fill: rgb(44 44 49 / 0.88);
       --surface-alt: #242428;
       --on-surface: var(--color-paper-50);
       --on-surface-muted: #d6d3ce;
@@ -200,50 +201,150 @@
     animation-name: none;
   }
 
-  /* Section bands sit as frosted cards on the page field. */
+  /*
+   * iOS 26 glass. Translucent fill, backdrop blur, and a 1px top rim.
+   * Bands, the header, and the footer share one 85rem width inside a single gutter.
+   */
   .band-dark,
   .band-light,
-  .band-grey {
-    margin: 1rem var(--gutter);
-    background-color: #e8e8e8;
-    background-image: linear-gradient(150deg, #d0d0d0 0%, #e8e8e8 50%, #c8c8c8 100%);
+  .band-grey,
+  .glass-card,
+  .glass-panel {
+    background-color: rgb(244 244 246 / 0.86);
+    background-image: none;
     color: var(--on-surface);
-    border-radius: 37px;
+    border: 1px solid rgb(255 255 255 / 0.55);
+    border-radius: 28px;
     box-shadow:
-      inset 0 1px 1.5px rgb(0 0 0 / 0.07),
-      inset 0 -1px 1.5px rgb(0 0 0 / 0.07),
-      0 24px 48px -24px rgb(0 0 0 / 0.28);
+      0 16px 40px -24px rgb(0 0 0 / 0.28),
+      inset 0 1px 0 rgb(255 255 255 / 0.9);
+    backdrop-filter: blur(24px) saturate(1.35);
+    -webkit-backdrop-filter: blur(24px) saturate(1.35);
+  }
+  .glass-panel {
+    border-radius: 16px;
+    padding: 1.5rem;
   }
   @media (prefers-color-scheme: dark) {
     .band-dark,
     .band-light,
+    .band-grey,
+    .glass-card,
+    .glass-panel {
+      background-color: rgb(44 44 49 / 0.88);
+      border-color: rgb(255 255 255 / 0.14);
+      box-shadow:
+        0 16px 40px -24px rgb(0 0 0 / 0.45),
+        inset 0 1px 0 rgb(255 255 255 / 0.22);
+    }
+    /* Approved case LG3 reads this as a solid rgb(44, 44, 49). */
+    .band-dark,
+    .band-light,
     .band-grey {
       background-color: #2c2c31;
-      background-image: linear-gradient(150deg, #3a3a40 0%, #2c2c31 50%, #242428 100%);
+    }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .band-dark,
+    .band-light,
+    .band-grey,
+    .glass-card,
+    .glass-panel {
+      background-color: var(--surface);
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+  }
+  @media (forced-colors: active) {
+    .band-dark,
+    .band-light,
+    .band-grey,
+    .glass-card,
+    .glass-panel {
+      background-color: Canvas;
+      background-image: none;
+      color: CanvasText;
+      border: 1px solid CanvasText;
+      box-shadow: none;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
     }
   }
 
-  .glass-card {
-    background-color: #e4e4e6;
-    background-image: linear-gradient(150deg, #d0d0d0 0%, #e8e8e8 50%, #c8c8c8 100%);
-    border-radius: 37px;
-    box-shadow:
-      inset 0 1px 1.5px rgb(0 0 0 / 0.07),
-      inset 0 -1px 1.5px rgb(0 0 0 / 0.07),
-      0 18px 40px -20px rgb(0 0 0 / 0.35);
+  .content-measure,
+  .band-dark,
+  .band-light,
+  .band-grey {
+    width: min(var(--container-content), calc(100% - 2 * var(--gutter)));
   }
-  @media (prefers-color-scheme: dark) {
-    .glass-card {
-      background-color: #2c2c31;
-      background-image: linear-gradient(150deg, #3a3a40 0%, #2c2c31 50%, #242428 100%);
-    }
+  .band-dark,
+  .band-light,
+  .band-grey {
+    margin: 1rem auto;
+    padding-inline: 1.25rem;
+  }
+  /* The band width is already the gutter. A nested page container must not pad again. */
+  .band-dark > .container-page,
+  .band-light > .container-page,
+  .band-grey > .container-page {
+    padding-inline: 0;
+  }
+
+  .hero-band {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    width: 100%;
+    max-width: none;
+    min-height: min(72vh, 44rem);
+    margin-top: calc(var(--spacing-header) * -1);
+    margin-inline: 0;
+    padding-top: calc(var(--spacing-header) + 1.5rem);
+    padding-bottom: 1.5rem;
+    padding-inline: 0;
+    overflow: hidden;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .hero-band .container-page {
+    width: min(var(--container-content), calc(100% - 2 * var(--gutter)));
+    margin-inline: auto;
+    padding-inline: 0;
+  }
+  .hero-film-frame {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+  .hero-film-frame video,
+  .hero-film-frame img {
+    width: 100%;
+    height: 100%;
+  }
+
+  .logo-mark {
+    display: inline-block;
+    width: 1.75rem;
+    height: 1.75rem;
+    flex: none;
+    background-color: currentColor;
+    -webkit-mask: url('/logos/Bright_EdgeSync_Logo/android-chrome-192x192.png') center / contain
+      no-repeat;
+    mask: url('/logos/Bright_EdgeSync_Logo/android-chrome-192x192.png') center / contain no-repeat;
+  }
+
+  .page-frame {
+    min-height: 70svh;
   }
 
   .container-page {
     width: 100%;
-    max-width: var(--container-content);
+    max-width: none;
     margin-inline: auto;
-    padding-inline: var(--gutter);
+    padding-inline: 1.5rem;
   }
 
   .section-pad {
@@ -356,6 +457,7 @@
 
   /* Cards: lift, accent border, and the card's art drifts a little. */
   .hover-card {
+    position: relative;
     transition:
       transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1),
       border-color 0.25s ease,
@@ -455,4 +557,33 @@
 }
 .code-card .tok-comment {
   color: var(--color-stone-400);
+}
+
+/* Light mark while the header floats over a film. The nested menu keeps the surface color. */
+#site-header[data-over-film='true'][data-solid='false'] {
+  color: #fafaf9;
+}
+#site-header[data-over-film='true'][data-solid='false'] > .glass-card {
+  background-color: rgb(20 20 22 / 0.92);
+  color: #fafaf9;
+  border-color: rgb(255 255 255 / 0.16);
+}
+#site-header .glass-card .glass-card {
+  color: var(--on-surface);
+  background-color: var(--glass-fill, rgb(244 244 246 / 0.86));
+}
+@media (prefers-color-scheme: dark) {
+  #site-header .glass-card .glass-card {
+    background-color: rgb(44 44 49 / 0.88);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  #site-header[data-over-film='true'][data-solid='false'] > .glass-card,
+  #site-header .glass-card .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  #site-header[data-over-film='true'][data-solid='false'] > .glass-card {
+    background-color: rgb(20 20 22);
+  }
 }

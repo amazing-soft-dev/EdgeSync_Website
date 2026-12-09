@@ -12,6 +12,12 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     to the internet. A hub can sit beside the database you already run. Relays can hold changes
     until a link appears.
   </p>
+  <ul class="grid list-disc gap-2 pl-5">
+    <li>Edge: the application writes locally and keeps working when the hub is unreachable.</li>
+    <li>Hub: one place the edge nodes sync with, inside the boundary you already operate.</li>
+    <li>Relay: a store-and-forward hop for a link that is up only some of the time.</li>
+    <li>Air gap: install, run, and update without a phone-home connection.</li>
+  </ul>
   <p>
     The topologies and their statuses are on
     <a class="prose-link" href="/how-it-works#deployment-topologies">
