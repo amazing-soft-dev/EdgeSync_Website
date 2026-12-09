@@ -1,5 +1,7 @@
 ---
 title: 'How we test sync: deterministic simulation and DDIL fault profiles'
+cardTitle: How we test sync
+image: industrial
 description: The tests we intend to run before we call a behavior tested.
 date: 2026-12-04
 author: EdgeSync team
