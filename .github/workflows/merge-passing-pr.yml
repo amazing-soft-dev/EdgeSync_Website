@@ -1,6 +1,8 @@
 name: Merge passing pull request
 
 # Runs from the default branch's copy of this file, so a pull request cannot change what it does.
+# Pull requests into dev are merged by merge-into-dev.yml and do not wait for CI.
+# This workflow merges into main only after CI has passed.
 on:
   workflow_run:
     workflows: [CI]
@@ -28,8 +30,7 @@ jobs:
 
           eligible() {  # <head> <base>
             case "$1:$2" in
-              feat/*:dev | fix/*:dev | docs/*:dev | ci/*:dev | build/*:dev) return 0 ;;
-              hotfix/*:main | dev:main | main:dev) return 0 ;;
+              hotfix/*:main | dev:main) return 0 ;;
               release-please--branches--main*:main) return 0 ;;
             esac
             return 1
