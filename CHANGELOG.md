@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.17.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.16.0...v0.17.0) (2026-12-09)
+
+
+### Features
+
+* **home:** play a cinematic film behind the hero ([177bf30](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/177bf3095d0976275f89602cf8df0dc5905ec8fc5625babbdd469f462d5ba6ac))
+* **settings:** add initial settings configuration for Cloudflare plugin ([adba21f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/adba21fb3b8a8aa8f761eaada155e4993fdedab855a7698c0a46f59affcf2a89))
+* **settings:** add initial settings configuration for Cloudflare plugin ([d8a878a](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/d8a878aa940650f14b2b78ccbe03d76bf504dfe606f447e2b90a632249ed1fea))
+
+
+### Bug Fixes
+
+* **deploy:** set the Wrangler assets directory ([da60a7d](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/da60a7d048802e3129a175921e32abb8d66f44cf4cd44d91d802035ced00a44d))
+* **deploy:** set the Wrangler assets directory ([9affeca](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9affeca37cfe40c367007699f1737dae10e5999f362c12c75c24c16ba1a4109a)), closes [#227](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/227)
+
 ## [0.16.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.15.0...v0.16.0) (2026-12-09)
 
 
