@@ -74,10 +74,7 @@ test.describe('final CTA (spec B11)', () => {
     const cta = page.locator('#cta');
     await expect(cta.locator('h2')).toHaveText('Have a disconnected-operations problem?');
     await expect(cta).toContainText("Tell us about it. We'll reply within two business days.");
-    await expect(cta.getByRole('link', { name: 'See open roles' })).toHaveAttribute(
-      'href',
-      '/roles',
-    );
+    await expect(cta.getByRole('link', { name: 'Contact us' })).toHaveAttribute('href', '/contact');
     // Q7: the booking link stays hidden until a booking URL is set.
     await expect(cta).not.toContainText('Book a 30-minute technical call');
   });
