@@ -1,0 +1,20 @@
+---
+description: Test-first development for every behavior change
+alwaysApply: true
+---
+
+# Test-first
+
+Follow the running-tdd skill. The spec is the oracle.
+
+- Start from a test list in `test-lists/<feature>.md`. A human approves it before production code.
+- One case at a time: write the test, see it fail for the expected reason, then write the simplest code that passes. Refactor while green.
+- Expected values come from the spec or a hand-worked example, never from running the implementation.
+- Do not delete, skip, loosen, or rewrite an approved test to get green. Ask first.
+- This repo's CI gates, in order: `npm run lint`, `npm run typecheck`, `npm test`, `npm run build`, then `npx playwright test`.
+- Do not claim a check passed without the command and its output from this session.
+
+```text
+npm test tests/unit/theme-tokens.test.ts
+npx playwright test tests/e2e/button.spec.ts
+```
