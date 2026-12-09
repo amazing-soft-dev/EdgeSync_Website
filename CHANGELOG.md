@@ -1,5 +1,104 @@
 # Changelog
 
+## [0.16.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.15.0...v0.16.0) (2026-12-09)
+
+
+### Features
+
+* **site:** put inner-page heroes on glass with a media frame ([6c7e21b](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/6c7e21bf75cbb0afef19dbb6eb38b179f23f914c0b71e8a80d49dd936f2678fb))
+* **site:** rebuild the footer as a glass card ([335a8d9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/335a8d937a0813b145839895a53ca8d3c80c9bedc1536e689386b348e5c06a85))
+
+
+### Bug Fixes
+
+* **gitignore:** update design review output path ([52e3bc4](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/52e3bc48c1c686b065a647edc239b70f54b158d8b73e55dbf9ab859e866bef51))
+
+## [0.15.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.14.0...v0.15.0) (2026-12-09)
+
+
+### Features
+
+* **blog:** add card titles and images to posts ([45f6986](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/45f69860f746c0e8406af6a6d27a0acc3123a201a215ae99f6c78364e36179d2))
+* **blog:** show the card image on each article ([bd831a4](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/bd831a4ebd6fc7238b04b2c4dc4b71a90b425691b1ecdd705c1e44b1320a8e2e))
+* **blog:** show the index as image cards ([8f61b5c](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/8f61b5c2d2c7b4b4e971f2cca215bd7319e604e3f3ffc128e284076bef73e259))
+* **home:** put the hero copy on glass beside the film ([d3bd7bf](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/d3bd7bf0513bc286c528d3dfa800ea03b53deceaad3cbde0ee5c9a840a06bfa2))
+* **home:** turn use cases into glass cards ([c9128d6](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/c9128d6f1fd446879bae6fbb92a26fec3d033f9574bd3647a14e3ec61675d0b2))
+* **legal:** remove the draft banner ([0f94d9f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/0f94d9f319f172f91e58b8b7333ad3f63350fce0b2988a184c3485ed7a5a0ee2))
+* **site:** make buttons black pills ([9a10939](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9a10939e2aaddd698e25f2286c9a6edbde7c8ee7de93759b13f3dd7d85f5516a))
+* **site:** retarget the home closing band to contact ([f654ef9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f654ef96ad3d58002574eb1040dd5b871168990dcdc2bd830c6ba2d77d160f9a))
+* **site:** switch the design tokens to liquid glass ([a55dc53](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a55dc53ce4c087d7974cdee1828dd6606fd1db10f11ef107f9b9e01bb4956f05))
+
+## [0.14.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.13.0...v0.14.0) (2026-12-09)
+
+
+### Features
+
+* **about:** fix the team grid across breakpoints ([a605cfa](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a605cfa83fc5b4b7a860ed8e8287ab587e0a0bed1c6cfee526efca3cd65e27ab))
+* **blog:** add a card title to the conflict-policies post ([eb64d32](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/eb64d3213fa357c26fe6a8daf84ae1295ab24274ce70fc2d6e4876238eadc456))
+* **blog:** add a card title to the exactly-once post ([f30450a](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f30450a0a5554154b8179fc14f83293dfdea0ab1b6ab93b91df1051f8bfc2c16))
+* **blog:** add the Gambit related-project card ([a69120f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a69120ff0b43c3ac13e3b88a9f2c3ddc7af86de4b2eca175ad898fcf624c9f1a))
+* **defense:** keep the stack readable on glass ([afcf9d9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/afcf9d981c65e117adb0e8cc2d8aec30b9633ad909f5c70ff664cb4518720ec9))
+* **how:** use the neutral mark on how it works ([3d61dee](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3d61dee224e6935775077313f6e6ec540fba915fa9103a2599b5b9d1ed604215))
+* **media:** use a daylight still for defense ([96e943e](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/96e943e034da40bb7f02517bfb2f6789f53912dfd8d7341a0d97d6754f7fc2f2))
+
+
+### Bug Fixes
+
+* **how:** use a real breakpoint for the architecture list ([def0b1d](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/def0b1dec9098a9f88f60781da5dfa33cbd7a8ac5e4dd4dde7bf5c9ae3e96dd4))
+* **how:** use a real breakpoint for the consistency grid ([96ef045](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/96ef0458eb271571728f640cb2da2cfd5505e1ab5d2d570f85c186160cd7f8f5))
+
+## [0.13.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.12.2...v0.13.0) (2026-12-09)
+
+
+### Features
+
+* **blog:** add a card title to the building post ([3f0103a](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3f0103a5c146c65ec7bb1e454273bd7e26447b15ac3c0e88a198f050156ea5c6))
+* **blog:** add a card title to the building post ([387c7c3](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/387c7c32b563956d2ffa7739698a2b46d0a2a9d8fa989535a8e1187bbcd3dac9)), closes [#132](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/132)
+* **blog:** add a card title to the testing post ([1303505](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/13035055a0279433a32436dab8e1b51cefb734b6c2db8b06d170a238cf4c94fd))
+* **blog:** add a card title to the testing post ([1939bb7](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/1939bb73742f6e6d30658ad1cdf8bd84d1767df75f733f269baeec96a29967b9)), closes [#135](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/135)
+* **forms:** make form fields pills ([990ce19](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/990ce193fae1bb381b5ac6e0eb66266c9744394ee4cfe26df42006c4751ae48b))
+* **forms:** make form fields pills ([7bfc4aa](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7bfc4aa4b848c1518238b08b6aeb883fe21bf777d2cf52d37b6e9da2d929b8f2)), closes [#130](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/130)
+* **home:** fit the hero slider inside the glass card ([397ee0f](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/397ee0fcda6ec4d58a8087e4bbf972762341f398aeb987a032d8628a4105315a))
+* **home:** fit the hero slider inside the glass card ([3e6c04d](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3e6c04d542d2d1ea1a626573ba6bba02df5efa8d034fd7ea7d47aa73c191ec9b)), closes [#120](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/120)
+* **home:** put the open-roles band on glass ([e3cda4e](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/e3cda4e05e9a52e1fb115d71d4f12094d0f6846de797dd77dc623b03731a8ebc))
+* **home:** put the open-roles band on glass ([fb50a68](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/fb50a68bddaf72071adebe9f25f901965281111c77f3fdb88657a6302d120aa7)), closes [#122](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/122)
+* **home:** use the neutral mark on the home steps ([3621681](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3621681781c6ca8f359084b55c862ba4957599f6df223d0d59ac81ecad21edf6))
+* **home:** use the neutral mark on the home steps ([f9c6fba](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/f9c6fba54e1e6cbc6eae9fa85699deaa4845fb627a1f14affc86a1046860b026)), closes [#128](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/128)
+* **legal:** write the accessibility page ([0840194](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/08401949f4c31874341ed184e566be120e21c7db8c151953bd86f39439f24493))
+* **legal:** write the accessibility page ([d7d9c14](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/d7d9c1413b8165d7ec1492e932b06d4cc907c9a93291fd8e3d7319ba4c58064b)), closes [#142](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/142)
+* **legal:** write the privacy page ([71dc132](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/71dc132ebaeea3b4ba23c442b516691694ed1197ac74f622162c97a24ba937e5))
+* **legal:** write the privacy page ([dff0e6b](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/dff0e6b6c96f55d7e9217c1a3d734c7df871e4470138ef1761f1c0bc11ee53b9)), closes [#140](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/140)
+* **legal:** write the terms page ([225bcf9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/225bcf9bb58cbe0bd22730e4a530fb96b7c44cb567dc8207012627bc82d40b26))
+* **legal:** write the terms page ([bb178fb](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/bb178fbe466d6c5659069f24d6a392c69f8abdc1e35a32fd0b408927eedd2264)), closes [#141](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/141)
+* **media:** play a daylight departure behind the home hero ([2796939](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/2796939dfa892598b361ed248d9ff68ea45e5894e427041f12f5d98650e18122))
+* **media:** play a daylight departure behind the home hero ([a69b347](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a69b3474b76809512bfe69ec55fab3332020fbfafe5b48bd84b22d91a3b8dbde)), closes [#105](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/105)
+* **media:** play daylight cargo ships on the maritime page ([9cc9d85](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9cc9d8584b919cd83f1e0450d01d2bca66c5b5d34383e3f1b0ae143eba05bfff))
+* **media:** play daylight cargo ships on the maritime page ([7aa3519](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7aa3519a5897ea6229d1347b0c1eef4744e9658d27acde6b0b866d3099f8ab30)), closes [#108](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/108)
+* **media:** play daylight turbines on the industrial page ([05affbd](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/05affbd884cd210bd74f45c1217c9c9cf127e084987a0fbd93b40abf291bcecf))
+* **media:** play daylight turbines on the industrial page ([8a15f43](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/8a15f437bb03e2dc9fdda65682cc2316a06533c31d8981af0a3814b483170bd8)), closes [#107](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/107)
+* **media:** use a daylight still for industrial ([18ce46e](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/18ce46e1ad4207e09262878ea2be141fb6a39766a1c470a90cadc9a95ee8ea32))
+* **media:** use a daylight still for industrial ([c9cb60c](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/c9cb60c5540212bc8bbdfc2fa2b2600c9011578dac4e2e256ffbc8d7cb52c066)), closes [#103](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/103)
+* **media:** use a daylight still for maritime ([d271338](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/d271338ecb9447f4e5a200d7d8720524fd3b17fb8e9ef8ab327dfb65554eaa14))
+* **media:** use a daylight still for maritime ([a863bc6](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a863bc6fb95b2b15d5901b6f4fc9a3b71488af2a3c19adaa7bfa48d9eb08a5a2)), closes [#104](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/104)
+* **media:** use a daylight still for the home hero ([76e23f1](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/76e23f12663f2ed7d7bf864358e6a4b9211d0f829b3c4d41a716cd0f375d9aca))
+* **media:** use a daylight still for the home hero ([2e04539](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/2e045391095eb441ff7260f7369a77b726f27d22137ab2f0feaff0c14c1af9da)), closes [#101](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/101)
+* **site:** float the header as a glass bar ([95f5a85](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/95f5a850476d2f354b097c36835befcac5f28d7f9905dd1676e0bf4561a5267f))
+* **site:** float the header as a glass bar ([cffbbf4](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/cffbbf4e35cf78ea3df9d95ad42146248f2415b34199329157bbf73feaf6e254)), closes [#112](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/112)
+* **site:** offset every page below the floating header ([497d197](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/497d1976646ee5aad20c8ceaad53d6603af3ce3d36699585249dd90b84c20282))
+* **site:** offset every page below the floating header ([8bcd68c](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/8bcd68c60aefbef2158d95d93d2da750eaff470e8d382e60e2d7c6127dfe33aa)), closes [#116](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/116)
+* **site:** point the closing promise at contact ([5779bad](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/5779bad391a6d4258a0b20284a61c60226b34a1dbd0038c2b10ef64923b76109))
+* **site:** point the closing promise at contact ([9c07e40](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9c07e4069ce36756087b06d6e17a0e311ed8e2c1aa7660a43f195aa940890c59)), closes [#111](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/111)
+* **site:** restyle the mobile menu as glass ([dcccb07](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/dcccb0736188aacb5b22da3c152e3e919cb94c291231556163314c3bf90984e0))
+* **site:** restyle the mobile menu as glass ([53a9d7b](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/53a9d7bca09c9385d09c2943209ca5028bdf6bda6187ec13f6e8daa873a48f7d)), closes [#113](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/113)
+* **site:** restyle the solutions menu as glass ([2a46393](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/2a4639316168f3ce65f5a7e536f57363badd1901dd659be325fe233d65a1c465))
+* **site:** restyle the solutions menu as glass ([6ef8341](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/6ef83418bef54c297d23133f3ea0aa52b37a75d61c4d6e7d11d414217a9f8037)), closes [#114](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/114)
+
+
+### Bug Fixes
+
+* **defense:** use a real breakpoint for the defense grid ([71ad73c](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/71ad73c9f5033807123a4dae5602ba0aee73e077677017168834246829ed2d3d))
+* **defense:** use a real breakpoint for the defense grid ([7485ebf](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7485ebf808ded0a7772ea9ab192d1eb44ace0562d2ed098501070161cc879911)), closes [#124](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/124)
+
 ## [0.12.2](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.12.1...v0.12.2) (2026-12-08)
 
 
