@@ -42,7 +42,7 @@ const contents = [
         {contents.map(([href, label], i) => (
           <li>
             <a href={href} class="text-ui group flex min-h-11 items-center gap-3">
-              <span aria-hidden="true" class="text-accent font-mono">
+              <span aria-hidden="true" class="font-mono text-(--mark)">
                 {String(i + 1).padStart(2, '0')}
               </span>
               <span class="link-sweep">{label}</span>

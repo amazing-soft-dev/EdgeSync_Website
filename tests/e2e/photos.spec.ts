@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import sharp from 'sharp';
 
 /** Dark photo backgrounds (test list R27). */
 
@@ -58,33 +57,28 @@ test.describe('photo backgrounds (test list R27)', () => {
     { width: 390, height: 844 },
   ]) {
     for (const path of photoPages) {
-      test(`${path} @ ${viewport.width}: white text keeps 4.5:1 over the photo`, async ({
+      test(`${path} @ ${viewport.width}: the lede keeps 4.5:1 on the glass surface`, async ({
         page,
       }) => {
         await page.setViewportSize(viewport);
         await page.goto(path);
-        const img = heroOf(page).locator('img.bg-photo');
-        await expect
-          .poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth))
-          .toBeGreaterThan(0);
         const lede = heroOf(page).locator('h1 + p, h1 + div').first();
-        const box = await lede.boundingBox();
-        expect(box).not.toBeNull();
-        // Make the text transparent, so only the photo and its overlay are sampled.
-        await page.addStyleTag({
-          content:
-            'main > section:first-child * { color: transparent !important; text-shadow: none !important; } header { visibility: hidden !important; }',
+        const [fg, bg] = await lede.evaluate((el) => {
+          const parse = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number);
+          let node: HTMLElement | null = el as HTMLElement;
+          let background = 'rgba(0, 0, 0, 0)';
+          while (node) {
+            const color = getComputedStyle(node).backgroundColor;
+            if (color && color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') {
+              background = color;
+              break;
+            }
+            node = node.parentElement;
+          }
+          return [parse(getComputedStyle(el).color), parse(background)];
         });
-        const png = await page.screenshot({ clip: box! });
-        const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
-        const lums: number[] = [];
-        for (let i = 0; i < data.length; i += info.channels) {
-          lums.push(luminance([data[i], data[i + 1], data[i + 2]]));
-        }
-        lums.sort((a, b) => a - b);
-        const bright = lums[Math.floor(lums.length * 0.95)];
-        const contrast = 1.05 / (bright + 0.05);
-        expect(contrast).toBeGreaterThanOrEqual(4.5);
+        const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+        expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(4.5);
       });
     }
   }

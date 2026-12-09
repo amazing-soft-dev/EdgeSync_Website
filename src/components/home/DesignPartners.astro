@@ -1,25 +1,19 @@
 ---
 import SectionHeading from '../SectionHeading.astro';
 import Button from '../Button.astro';
-import BgPhoto from '../BgPhoto.astro';
 import { openings } from '../../config/roles';
 import { site } from '../../config/site';
 ---
 
-<section
-  id="roles"
-  aria-labelledby="partners-heading"
-  class="band-dark section-pad relative isolate overflow-hidden"
->
-  <BgPhoto name="partners" position="center 35%" shade="medium" />
+<section id="roles" aria-labelledby="partners-heading" class="band-light section-pad">
   <div class="container-page">
     <SectionHeading eyebrow="Open roles" id="partners-heading" title="See the open roles." />
     <ul class="mt-10 grid gap-6 md:grid-cols-3" data-reveal>
       {openings.map((role) => (
         <li>
-          <a href={`/roles/${role.id}`} class="hover-card block h-full border border-white/15 p-6">
+          <a href={`/roles/${role.id}`} class="hover-card glass-card block h-full p-6">
             <h3 class="text-h5 font-sans font-medium">{role.title}</h3>
-            <p class="text-body mt-3 text-paper-50/80">{role.summary}</p>
+            <p class="text-body muted mt-3">{role.summary}</p>
           </a>
         </li>
       ))}
