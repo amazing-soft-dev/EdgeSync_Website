@@ -1,0 +1,49 @@
+name: Merge into dev
+
+# Merges an eligible pull request into dev as soon as it is ready.
+# It does not wait for CI. Pull requests into main stay on
+# "Merge passing pull request", which runs only after CI succeeds.
+# pull_request_target uses this file from dev, not from the pull request.
+on:
+  pull_request_target:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches: [dev]
+
+permissions:
+  contents: read
+
+jobs:
+  merge:
+    if: github.event.pull_request.draft == false && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    concurrency:
+      group: merge-dev-${{ github.event.pull_request.number }}
+      cancel-in-progress: false
+    steps:
+      - name: Merge if eligible
+        env:
+          GH_TOKEN: ${{ secrets.GH_TOKEN }}
+          REPO: ${{ github.repository }}
+          HEAD_BRANCH: ${{ github.event.pull_request.head.ref }}
+          BASE: ${{ github.event.pull_request.base.ref }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+
+          eligible() {  # <head> <base>
+            case "$1:$2" in
+              feat/*:dev | fix/*:dev | docs/*:dev | ci/*:dev | build/*:dev | main:dev) return 0 ;;
+            esac
+            return 1
+          }
+
+          if ! eligible "$HEAD_BRANCH" "$BASE"; then
+            echo "#$NUMBER ($HEAD_BRANCH -> $BASE) is not auto-merged"
+            exit 0
+          fi
+          if gh pr merge "$NUMBER" -R "$REPO" --merge --match-head-commit "$HEAD_SHA"; then
+            echo "Merged #$NUMBER into $BASE"
+          else
+            echo "::warning::#$NUMBER was not merged (conflicts or the head moved)"
+          fi

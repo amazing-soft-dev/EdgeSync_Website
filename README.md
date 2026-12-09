@@ -69,8 +69,8 @@ Work follows a dev → main pull-request flow:
 1. Every change starts from a GitHub issue.
 2. Branch from `dev` as `<type>/<issue>-<short-name>`, for example `feat/8-forms-security-legal`. The type is one of `feat`, `fix`, `docs`, `ci`, `build`, `hotfix` or `backport`.
 3. Commit subjects follow [Conventional Commits](https://www.conventionalcommits.org/), for example `feat(pages): add contact page`. End each message with `Refs #<issue>`.
-4. Pushing a branch opens a pull request into `dev`. CI runs lint, type checks, unit tests, the build and the Playwright suite, and the pull request merges itself when CI passes.
-5. `dev` is merged into `main` the same way. On `main`, release-please keeps a release pull request with the next version and `CHANGELOG.md`. Merging it tags the release.
+4. Pushing a branch opens a pull request into `dev`. That pull request merges itself without waiting for CI.
+5. `dev` is merged into `main` only after CI passes: lint, type checks, unit tests, the build and the Playwright suite. On `main`, release-please keeps a release pull request with the next version and `CHANGELOG.md`. Merging it tags the release.
 
 `dev` and `main` are protected: no direct pushes. Don't edit the version, `CHANGELOG.md` or tags by hand.
 
