@@ -20,8 +20,8 @@ const itemCurrent = (item: DocsLink) =>
 
 <BaseLayout title={`${title} | EdgeSync Docs`} description={description} headerTheme="light">
   <div class="band-light section-pad">
-    <div class="container-page grid gap-12 pt-header lg:grid-cols-[16rem_minmax(0,42rem)]">
-      <nav aria-label="Docs" class="mt-16">
+    <div class="container-page grid gap-12 lg:grid-cols-[16rem_minmax(0,42rem)]">
+      <nav aria-label="Docs">
         <p class="text-ui">
           <a href="/" class="prose-link">
             ← Back to site
@@ -63,7 +63,7 @@ const itemCurrent = (item: DocsLink) =>
           ))}
         </ul>
       </nav>
-      <article class="prose-page mt-16">
+      <article class="prose-page">
         <p class="eyebrow muted">Docs</p>
         {planned && <p class="text-ui mt-4">Design (planned)</p>}
         <h1 class="text-h1 mt-6">{title}</h1>

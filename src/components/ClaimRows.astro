@@ -31,13 +31,13 @@ const claims = await loadClaims(items.map((item) => item.id));
     <li
       data-claim={item.id}
       class:list={[
-        'hover-row grid gap-3 border-t border-(--hairline) py-6',
+        'hover-row grid min-w-0 gap-3 border-t border-(--hairline) py-6',
         compact
-          ? 'grid-cols-[1fr_auto] items-baseline gap-x-6'
-          : 'md:grid-cols-[1fr_1.6fr_8.5rem] md:items-baseline md:gap-10',
+          ? 'grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6'
+          : 'md:grid-cols-[minmax(0,1fr)_minmax(0,1.6fr)_8.5rem] md:items-baseline md:gap-10',
       ]}
     >
-      <h3 class="text-h5 font-sans font-medium">{claims[i].claim}</h3>
+      <h3 class="text-h5 min-w-0 font-sans font-medium">{claims[i].claim}</h3>
       <p class:list={['text-body-lg muted max-w-[38rem]', compact && 'col-span-2 row-start-2']}>
         {item.body}
       </p>

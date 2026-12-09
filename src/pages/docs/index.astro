@@ -10,13 +10,25 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
     EdgeSync is an embeddable sync engine for applications that have to keep working when the
     network does not. The app writes locally. Changes wait, in order, until a link appears.
   </p>
+  <p>The product is pre-release. The path it is designed to take is:</p>
+  <ol class="grid list-decimal gap-3 pl-5">
+    <li>Write locally. The application change and the sync event are saved together.</li>
+    <li>Hold the change on disk, in order, for as long as the link is down.</li>
+    <li>Sync when a link appears, most important first, and resume if the transfer stops.</li>
+    <li>Check each change, and discard a duplicate so it does not apply twice.</li>
+    <li>When two edits collide, apply the rule you declared, or send it to a person.</li>
+    <li>Write down the outcome so it can be explained later.</li>
+  </ol>
   <p>
-    The product is pre-release. Pages that describe behavior we have not shipped are marked Design
-    (planned). Capability statuses live on{' '}
+    Pages that describe behavior we have not shipped are marked Design (planned). Capability
+    statuses live on{' '}
     <a class="prose-link" href="/how-it-works">
       How it works
     </a>
     .
   </p>
-  <p>EdgeSync is not a message broker, not a cross-domain solution, and not an orchestrator.</p>
+  <p>
+    EdgeSync is not a message broker, not a cross-domain solution, and not an orchestrator. It does
+    not need a phone-home connection to run, and a license check is not allowed to require one.
+  </p>
 </DocsLayout>

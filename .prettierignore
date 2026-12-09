@@ -5,6 +5,7 @@ node_modules
 package-lock.json
 edgesync_document_pack_docs
 .claude
+.cursor/skills
 docs/audit
 test-lists
 CHANGELOG.md

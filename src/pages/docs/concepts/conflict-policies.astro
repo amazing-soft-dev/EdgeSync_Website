@@ -9,11 +9,16 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
 >
   <p>
     Two people can edit the same record while they are apart. EdgeSync is designed so each kind of
-    data declares what happens next: merge fields, apply a business rule, last-write-wins only if
-    you opt in, or send the conflict to a person.
+    data declares what happens next. The outcome is one you can point to later.
   </p>
+  <ul class="grid list-disc gap-2 pl-5">
+    <li>Merge fields, when the edits touch different parts of the record.</li>
+    <li>Apply a business rule you declared for that kind of data.</li>
+    <li>Last-write-wins, only if you opt in. It is not the default.</li>
+    <li>Send the conflict to a person, and keep both edits until someone decides.</li>
+  </ul>
   <p>
-    The rule should be one you can point to later. See
+    See
     <a class="prose-link" href="/how-it-works#conflict-policies">
       the conflict policies on How it works
     </a>

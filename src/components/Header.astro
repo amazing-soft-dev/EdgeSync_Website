@@ -4,14 +4,17 @@ import { bannerFor, headerLinks } from '../lib/site';
 import MobileMenu from './MobileMenu';
 import HeaderScroll from './HeaderScroll';
 import Button from './Button.astro';
+import Logo from './Logo.astro';
 import SolutionsMenu from './SolutionsMenu';
 
 interface Props {
   /** 'dark': transparent over a dark hero, solid ink once scrolled. 'light': solid paper. */
   theme?: 'dark' | 'light';
+  /** The first band is a full-bleed film, so the floating bar uses a light mark. */
+  overFilm?: boolean;
 }
 
-const { theme = 'dark' } = Astro.props;
+const { theme = 'dark', overFilm = false } = Astro.props;
 const overHero = theme === 'dark';
 const links = headerLinks(site);
 const banner = bannerFor(site);
@@ -22,6 +25,7 @@ const current = Astro.url.pathname;
   id="site-header"
   data-theme={theme}
   data-over-hero={String(overHero)}
+  data-over-film={String(overFilm)}
   data-solid={String(!overHero)}
   data-hidden="false"
   class:list={[
@@ -43,13 +47,14 @@ const current = Astro.url.pathname;
     <a
       href="/"
       aria-label="EdgeSync"
-      class="flex min-h-11 items-center text-[1.0625rem] font-medium tracking-[0.12em] uppercase"
+      class="flex min-h-11 items-center gap-2 text-[1.0625rem] font-medium tracking-[0.12em] uppercase"
     >
+      <Logo />
       EdgeSync
     </a>
 
-    <nav aria-label="Main" class="hidden md:block">
-      <ul class="text-ui flex items-center gap-7 font-medium lg:gap-8">
+    <nav aria-label="Main" class="hidden h-full md:block">
+      <ul class="text-ui flex h-full items-stretch gap-7 font-medium lg:gap-8">
         {links.map((link) =>
           link.children ? (
             <li>
@@ -64,7 +69,7 @@ const current = Astro.url.pathname;
                   link.href && current.startsWith(link.href.replace(/\/$/, '')) ? 'page' : undefined
                 }
                 {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                class="group flex min-h-11 items-center opacity-90 transition-opacity hover:opacity-100 aria-[current=page]:opacity-100"
+                class="group flex h-full min-h-11 items-center opacity-90 transition-opacity hover:opacity-100 aria-[current=page]:opacity-100"
               >
                 {link.iconOnly ? (
                   <svg aria-hidden="true" viewBox="0 0 24 24" class="size-5 fill-current">
