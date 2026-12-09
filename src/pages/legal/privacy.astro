@@ -5,11 +5,32 @@ import { site } from '../../config/site';
 
 <LegalArticle
   title="Privacy | EdgeSync"
-  description="What the EdgeSync contact form collects, and how to reach us about privacy."
+  description="What the EdgeSync website collects, and how to reach us about privacy."
 >
+  <h2 class="text-h5 font-sans font-medium">What this site collects</h2>
   <p>
-    The contact form collects your name, email address, and message so we can reply. We do not run
-    third-party analytics or advertising pixels on this site.
+    The contact form stores the name, email address, and message you submit so we can reply. The
+    public-sector form also stores your organization or program office. We ask for nothing else.
   </p>
-  <p>EdgeSync is pre-release. This notice is a draft. Questions go to {site.contact.privacy}.</p>
+  <p>
+    We keep a submission only as long as we need it to answer you, and then we delete it. We do not
+    sell it, and we do not use it for advertising.
+  </p>
+  <h2 class="text-h5 font-sans font-medium">What this site does not collect</h2>
+  <p>
+    This website does not run third-party analytics or advertising pixels. It does not hold customer
+    production data, and it is not a place to send operational records.
+  </p>
+  <p>
+    Do not send classified information, Controlled Unclassified Information (CUI), export-controlled
+    technical data, or credentials through this site.
+  </p>
+  <h2 class="text-h5 font-sans font-medium">Questions</h2>
+  <p>
+    Privacy questions go to{' '}
+    <a class="prose-link" href={`mailto:${site.contact.privacy}`}>
+      {site.contact.privacy}
+    </a>
+    .
+  </p>
 </LegalArticle>

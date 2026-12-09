@@ -35,7 +35,7 @@ export const SUCCESS = "Thanks. We'll reply within two business days.";
 export const FAILED = "Couldn't send. Please try again or email us.";
 
 const input =
-  'w-full border border-(--on-surface-subtle) bg-(--surface) px-4 text-[1rem] md:text-body text-(--on-surface) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--link) aria-invalid:border-(--danger)';
+  'w-full rounded-[999px] border border-black/10 bg-white/70 px-4 text-[1rem] text-(--on-surface) backdrop-blur-md md:text-body focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--link) aria-invalid:border-(--danger)';
 
 export default function Form({
   kind,
@@ -167,7 +167,12 @@ export default function Form({
                   ))}
                 </select>
               ) : field.type === 'textarea' ? (
-                <textarea {...common} maxLength={field.max} rows={5} className={`${input} py-3`} />
+                <textarea
+                  {...common}
+                  maxLength={field.max}
+                  rows={5}
+                  className={`${input} rounded-[24px] py-3`}
+                />
               ) : (
                 <input
                   {...common}

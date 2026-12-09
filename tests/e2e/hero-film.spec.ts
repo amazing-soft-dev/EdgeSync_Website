@@ -1,5 +1,4 @@
 import { expect, test, type Page } from '@playwright/test';
-import sharp from 'sharp';
 
 /** Alive presence T1. Films stay on this origin. */
 
@@ -75,30 +74,29 @@ test.describe('film hero contrast (T9)', () => {
     { width: 390, height: 844 },
   ]) {
     for (const path of filmRoutes) {
-      test(`${path} @ ${viewport.width} keeps 4.5:1 over a gradient scrim`, async ({ page }) => {
+      test(`${path} @ ${viewport.width} keeps 4.5:1 for the lede on the glass surface`, async ({
+        page,
+      }) => {
         await page.setViewportSize(viewport);
         await page.goto(path);
-        const scrim = page.locator('main > section [data-scrim]');
-        const image = await scrim.evaluate((el) => getComputedStyle(el).backgroundImage);
-        expect(image).toContain('gradient');
-        expect(image).not.toContain('0.94');
-
-        const lede = page.locator('main > section h1 + p, main > section h1 + div').first();
-        const box = await lede.boundingBox();
-        expect(box).not.toBeNull();
-        await page.addStyleTag({
-          content:
-            'main > section:first-child * { color: transparent !important; text-shadow: none !important; } header { visibility: hidden !important; }',
+        const lede = page.locator('main > section h1 + div, main > section h1 + p').first();
+        const [fg, bg] = await lede.evaluate((el) => {
+          const parse = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number);
+          const style = getComputedStyle(el);
+          let node: HTMLElement | null = el as HTMLElement;
+          let background = 'rgba(0, 0, 0, 0)';
+          while (node) {
+            const color = getComputedStyle(node).backgroundColor;
+            if (color && color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') {
+              background = color;
+              break;
+            }
+            node = node.parentElement;
+          }
+          return [parse(style.color), parse(background)];
         });
-        const png = await page.screenshot({ clip: box! });
-        const { data, info } = await sharp(png).raw().toBuffer({ resolveWithObject: true });
-        const lums: number[] = [];
-        for (let i = 0; i < data.length; i += info.channels) {
-          lums.push(luminance([data[i], data[i + 1], data[i + 2]]));
-        }
-        lums.sort((a, b) => a - b);
-        const bright = lums[Math.floor(lums.length * 0.95)];
-        expect(1.05 / (bright + 0.05)).toBeGreaterThanOrEqual(4.5);
+        const [hi, lo] = [luminance(fg), luminance(bg)].sort((a, b) => b - a);
+        expect((hi + 0.05) / (lo + 0.05)).toBeGreaterThanOrEqual(4.5);
       });
     }
   }

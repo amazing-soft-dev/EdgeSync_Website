@@ -13,6 +13,10 @@ const blog = defineCollection({
   schema: z.object({
     title: z.string(),
     description: z.string(),
+    /** Short name used on the blog index card. */
+    cardTitle: z.string(),
+    /** Photo name in public/images/photos, without the size suffix. */
+    image: z.string(),
     date: z.coerce.date(),
     author: z.literal('EdgeSync team'),
   }),
