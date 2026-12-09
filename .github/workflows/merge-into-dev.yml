@@ -33,7 +33,7 @@ jobs:
 
           eligible() {  # <head> <base>
             case "$1:$2" in
-              feat/*:dev | fix/*:dev | docs/*:dev | ci/*:dev | build/*:dev | main:dev) return 0 ;;
+              feat/*:dev | fix/*:dev | docs/*:dev | ci/*:dev | build/*:dev) return 0 ;;
             esac
             return 1
           }
