@@ -162,7 +162,7 @@ const showIdentifiers = identifiers.length > 0 || Boolean(capabilityStatementUrl
     <section id="identifiers" aria-labelledby="identifiers-heading" class="band-grey section-pad">
       <div class="container-page">
         <SectionHeading eyebrow="Identifiers" id="identifiers-heading" title="Registration." />
-        <dl class="mt-14 grid gap-6 sm:grid-cols-3 md:mt-20">
+        <dl class="mt-14 grid gap-6 md:mt-20 md:grid-cols-3">
           {identifiers.map(([label, value]) => (
             <div class="border-t border-(--hairline) pt-4">
               <dt class="eyebrow muted">{label}</dt>
