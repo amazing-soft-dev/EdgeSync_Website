@@ -44,7 +44,7 @@ test.describe('scroll reveal and hover (test list R25)', () => {
   });
 
   // T131
-  test('draws the amber rule and tint on a hovered capability row', async ({ page }) => {
+  test('draws the rule and tint on a hovered capability row', async ({ page }) => {
     await page.goto('/');
     const row = page.locator('#capabilities [data-claim]').nth(2);
     await row.scrollIntoViewIfNeeded();
