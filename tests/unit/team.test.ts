@@ -2,14 +2,14 @@ import { describe, expect, it } from 'vitest';
 import { presentTeam, team, type TeamSeat } from '../../src/config/team';
 
 const names = [
-  'Jonathan Ellis',
-  'Mei Laurent',
-  'Andre Walsh',
-  'Camille Duarte',
-  'Omar Farid',
-  'Lena Voss',
-  'Patrick Nguyen',
-  'Amina Diallo',
+  'Prescott Paulin',
+  'Maria "Masha" Danilova',
+  'Majid Ali Khan',
+  'Rohit Khose',
+  'Omar Amin',
+  'Daniel Hall',
+  'Tony Nguyen',
+  'Bill Cohen',
 ];
 
 describe('team portfolio (TEAM-T2)', () => {
