@@ -86,17 +86,20 @@ const values = [
   <section id="team" aria-labelledby="team-heading" class="band-grey section-pad">
     <div class="container-page">
       <SectionHeading eyebrow="Team" id="team-heading" title="The people building EdgeSync." />
-      <ul class="mt-14 grid gap-8 sm:grid-cols-2 lg:grid-cols-4" data-team>
+      <p class="text-body muted mt-4 max-w-xl">
+        Names and photos are stand-ins until the roster is public.
+      </p>
+      <ul class="mt-10 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-8" data-team>
         {people.map((person) => (
-          <li class="border border-(--hairline) bg-(--surface)">
+          <li class="glass-card overflow-hidden max-md:flex max-md:items-center max-md:gap-3 max-md:p-3">
             <img
               src={person.photo}
               alt={person.name}
               width="960"
               height="1200"
-              class="aspect-[4/5] w-full object-cover"
+              class="aspect-[4/5] w-full object-cover max-md:size-24 max-md:shrink-0 max-md:rounded-2xl max-md:aspect-square"
             />
-            <div class="p-5">
+            <div class="p-5 max-md:p-0">
               <h3 class="text-h5 font-sans font-medium">{person.name}</h3>
               <p class="text-ui muted mt-1">{person.role}</p>
               <p class="text-body mt-3">{person.sentence}</p>

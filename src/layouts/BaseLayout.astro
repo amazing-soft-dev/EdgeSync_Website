@@ -36,11 +36,7 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
       Skip to content
     </a>
     <Header theme={headerTheme} />
-    <main
-      id="main"
-      tabindex="-1"
-      class:list={['outline-none', headerTheme === 'light' && 'pt-header']}
-    >
+    <main id="main" tabindex="-1" class="pt-header outline-none">
       <slot />
     </main>
     <Footer showCta={footerCta} />

@@ -1,5 +1,7 @@
 ---
 title: Why we're building EdgeSync
+cardTitle: Why we're building EdgeSync
+image: hero
 description: Applications still have to work when the network does not.
 date: 2026-12-01
 author: EdgeSync team

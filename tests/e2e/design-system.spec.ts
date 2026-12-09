@@ -31,9 +31,9 @@ test.describe('design system (test list R11, R14)', () => {
         .locator(selector)
         .first()
         .evaluate((el) => getComputedStyle(el).fontFamily);
-    expect(await family('h1')).toMatch(/^"?Hedvig Letters Serif/);
-    expect(await family('main p:not(.eyebrow)')).toMatch(/^"?TASA Orbiter/);
-    expect(await family('.eyebrow')).toMatch(/^"?Quattrocento Sans/);
+    expect(await family('h1')).toMatch(/^"?Inter/);
+    expect(await family('main p:not(.eyebrow)')).toMatch(/^"?Inter/);
+    expect(await family('.eyebrow')).toMatch(/^"?Inter/);
     const codeFamily = await page.evaluate(() => {
       const code = document.createElement('code');
       document.querySelector('main')!.append(code);
@@ -41,11 +41,9 @@ test.describe('design system (test list R11, R14)', () => {
     });
     expect(codeFamily).toMatch(/^"?Fragment Mono/);
     const loaded = await page.evaluate(() =>
-      ['Hedvig Letters Serif', 'TASA Orbiter', 'Quattrocento Sans', 'Fragment Mono'].map((f) =>
-        document.fonts.check(`16px "${f}"`),
-      ),
+      ['Inter', 'Fragment Mono'].map((f) => document.fonts.check(`16px "${f}"`)),
     );
-    expect(loaded).toEqual([true, true, true, true]);
+    expect(loaded).toEqual([true, true]);
   });
 
   test.describe('in dark mode', () => {
@@ -58,7 +56,7 @@ test.describe('design system (test list R11, R14)', () => {
         .locator('.band-light')
         .first()
         .evaluate((el) => getComputedStyle(el).backgroundColor);
-      expect(bg).toBe('rgb(21, 21, 20)');
+      expect(bg).toBe('rgb(44, 44, 49)');
     });
   });
 });
