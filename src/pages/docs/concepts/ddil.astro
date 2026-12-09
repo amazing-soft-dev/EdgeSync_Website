@@ -12,6 +12,16 @@ import DocsLayout from '../../../layouts/DocsLayout.astro';
     link is late, thin, or gone. The local record has to stay usable, and changes have to sync when
     a link allows.
   </p>
+  <ul class="grid list-disc gap-2 pl-5">
+    <li>Disconnected: there is no path to the other node. The app still has to read and write.</li>
+    <li>Degraded: the path exists, but loss or delay makes a long transfer unreliable.</li>
+    <li>
+      Intermittent: the path appears and disappears. A transfer has to resume, not start over.
+    </li>
+    <li>
+      Low-bandwidth: the path is too thin for every change at once. Urgent changes have to go first.
+    </li>
+  </ul>
   <p>
     That is the condition EdgeSync is designed for. It is not a claim that a deployment has been
     tested on a particular network.

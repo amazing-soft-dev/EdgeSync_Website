@@ -8,9 +8,17 @@ import DocsLayout from '../../layouts/DocsLayout.astro';
   planned
 >
   <p>
-    The quickstart is not available yet. When it is, it will be a short walkthrough: two nodes, a
-    cut link, and the same records on both sides once the link returns. No account.
+    The quickstart is not available yet. When it is, it will be a short walkthrough with no account:
+    two nodes, a cut link, local writes on both sides, and the same records once the link returns.
   </p>
+  <p>The walkthrough is meant to show four things:</p>
+  <ul class="grid list-disc gap-2 pl-5">
+    <li>A node keeps accepting writes while it cannot reach the other.</li>
+    <li>A restart in the middle of a transfer does not drop the change.</li>
+    <li>When the link returns, the waiting changes sync, and a repeat does not apply twice.</li>
+    <li>A concurrent edit follows the conflict rule, or waits for a person.</li>
+  </ul>
+  <p>There is no command to copy yet, and this page does not invent one.</p>
   <p>
     Until then, read{' '}
     <a class="prose-link" href="/how-it-works">
