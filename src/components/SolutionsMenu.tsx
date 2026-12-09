@@ -53,7 +53,7 @@ export default function SolutionsMenu({ items, currentPath }: Props) {
       <ul
         id={menuId}
         hidden={!open}
-        className="bg-ink-900 text-paper-50 absolute top-full left-0 z-50 mt-2 min-w-52 border border-white/15 p-2"
+        className="glass-card absolute top-full left-0 z-50 mt-2 min-w-52 p-2 text-(--on-surface)"
       >
         {items.map((item) => (
           <li key={item.href}>
@@ -61,7 +61,7 @@ export default function SolutionsMenu({ items, currentPath }: Props) {
               href={item.href}
               aria-current={currentPath.startsWith(item.href) ? 'page' : undefined}
               onClick={() => setOpen(false)}
-              className="block px-3 py-2 text-[0.95rem] hover:bg-white/10 aria-[current=page]:bg-white/10"
+              className="block rounded-2xl px-3 py-2 text-[0.95rem] hover:bg-black/5 aria-[current=page]:bg-black/5"
             >
               {item.label}
             </a>
