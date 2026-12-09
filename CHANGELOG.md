@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.16.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.15.0...v0.16.0) (2026-12-09)
+
+
+### Features
+
+* **site:** put inner-page heroes on glass with a media frame ([6c7e21b](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/6c7e21bf75cbb0afef19dbb6eb38b179f23f914c0b71e8a80d49dd936f2678fb))
+* **site:** rebuild the footer as a glass card ([335a8d9](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/335a8d937a0813b145839895a53ca8d3c80c9bedc1536e689386b348e5c06a85))
+
+
+### Bug Fixes
+
+* **gitignore:** update design review output path ([52e3bc4](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/52e3bc48c1c686b065a647edc239b70f54b158d8b73e55dbf9ab859e866bef51))
+
 ## [0.15.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.14.0...v0.15.0) (2026-12-09)
 
 
