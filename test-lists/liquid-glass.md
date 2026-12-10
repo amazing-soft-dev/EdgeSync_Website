@@ -13,7 +13,7 @@ Source: the approved liquid-glass restyle plan.
 - Color tokens are neutral. Focus and links stay readable in light and dark.
 - Dark scheme uses a dark glass field. `.band-light` background color is `rgb(44, 44, 49)`.
 - The closing promise links to Contact us at `/contact`. Header and hiring sections stay See open roles at `/roles`.
-- The footer is one card with the tagline, Contact us, four link groups, and the copyright. No giant wordmark.
+- The footer is one card with the tagline, four link groups, and the copyright. Contact stays a text link in the company group. The closing band is the only Contact us pill. No giant wordmark.
 - Team cards are two columns below 1200px and four from 1200px. Below 810px each person is a horizontal card with a 96px portrait. A stand-in sentence is visible.
 - Blog cards show an image, a short title, and the description. Posts open on this site. Gambit opens the public DIU page in a new tab and is not a blog post.
 - Home, defense, industrial, and maritime heroes keep a same-origin film and a poster. Reduced motion keeps the poster.

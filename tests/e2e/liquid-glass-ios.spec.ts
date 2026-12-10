@@ -50,11 +50,11 @@ test.describe('liquid glass iOS', () => {
   test('IOS3: the mark follows the surface and leads the footer word', async ({ page }) => {
     await page.goto('/');
     await expect(
-      page.locator('link[rel="icon"][media="(prefers-color-scheme: light)"]'),
-    ).toHaveAttribute('href', '/logos/Dark_EdgeSync_Logo/favicon.ico');
-    await expect(
-      page.locator('link[rel="icon"][media="(prefers-color-scheme: dark)"]'),
+      page.locator('link[rel="icon"][sizes="any"][media="(prefers-color-scheme: light)"]'),
     ).toHaveAttribute('href', '/logos/Bright_EdgeSync_Logo/favicon.ico');
+    await expect(
+      page.locator('link[rel="icon"][sizes="any"][media="(prefers-color-scheme: dark)"]'),
+    ).toHaveAttribute('href', '/logos/Dark_EdgeSync_Logo/favicon.ico');
 
     const overFilm = await pointerColor(page, '#site-header .logo-mark');
     expect(overFilm).toBe('rgb(250, 250, 249)');
@@ -71,6 +71,14 @@ test.describe('liquid glass iOS', () => {
       .locator('.logo-mark')
       .evaluate((el) => getComputedStyle(el).webkitMaskImage || getComputedStyle(el).maskImage);
     expect(mask).toContain('Bright_EdgeSync_Logo');
+    const maskMode = await lockup
+      .locator('.logo-mark')
+      .evaluate(
+        (el) =>
+          getComputedStyle(el).getPropertyValue('mask-mode') ||
+          getComputedStyle(el).getPropertyValue('-webkit-mask-mode'),
+      );
+    expect(maskMode).not.toBe('luminance');
 
     await page.goto('/docs/');
     const onPaper = await pointerColor(page, '#site-header .logo-mark');
