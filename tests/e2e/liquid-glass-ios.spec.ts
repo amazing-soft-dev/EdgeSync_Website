@@ -50,10 +50,10 @@ test.describe('liquid glass iOS', () => {
   test('IOS3: the mark follows the surface and leads the footer word', async ({ page }) => {
     await page.goto('/');
     await expect(
-      page.locator('link[rel="icon"][media="(prefers-color-scheme: light)"]'),
+      page.locator('link[rel="icon"][sizes="any"][media="(prefers-color-scheme: light)"]'),
     ).toHaveAttribute('href', '/logos/Dark_EdgeSync_Logo/favicon.ico');
     await expect(
-      page.locator('link[rel="icon"][media="(prefers-color-scheme: dark)"]'),
+      page.locator('link[rel="icon"][sizes="any"][media="(prefers-color-scheme: dark)"]'),
     ).toHaveAttribute('href', '/logos/Bright_EdgeSync_Logo/favicon.ico');
 
     const overFilm = await pointerColor(page, '#site-header .logo-mark');
