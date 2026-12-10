@@ -41,9 +41,15 @@ const items: Item[] = [
       </h2>
     </div>
 
-    <div data-faq class="border-b border-(--hairline)">
+    <div data-faq class="self-start">
       {items.map((item, i) => (
-        <div data-faq-item class="hover-row border-t border-(--hairline)">
+        <div
+          data-faq-item
+          class:list={[
+            'hover-row border-t border-(--hairline)',
+            i === items.length - 1 && 'border-b',
+          ]}
+        >
           <h3 class="text-h6 font-sans font-medium">
             <button
               type="button"
