@@ -1,7 +1,7 @@
 ---
 title: 'Exactly-once is a lie: at-least-once with idempotent apply'
 cardTitle: Exactly-once is a lie
-image: how
+image: blog-containers
 description: Delivery that can be repeated without a second effect.
 date: 2026-12-02
 author: EdgeSync team
