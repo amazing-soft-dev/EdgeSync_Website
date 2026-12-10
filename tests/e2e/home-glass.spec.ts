@@ -1,7 +1,6 @@
 import { expect, test } from '@playwright/test';
 
 test('the film stays sharp and the glass overlay blurs it', async ({ page }) => {
-  await page.emulateMedia({ reducedTransparency: 'no-preference' });
   await page.setViewportSize({ width: 1280, height: 800 });
   await page.goto('/');
   const media = await page
