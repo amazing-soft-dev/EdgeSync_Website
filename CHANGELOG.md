@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.18.1](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.18.0...v0.18.1) (2026-12-10)
+
+
+### Bug Fixes
+
+* **a11y:** clear the WCAG 2.2 AA violations ([9c05bce](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9c05bceb53bebcbaf17f73c3058f4f9eca19c8fb90fbc1d28d97e46a2b195f54)), closes [#252](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/252)
+* **about:** show the real team photos and social links ([9af17cb](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/9af17cb071731a29087b7c443780c027f25baad9f99e34f9954731cff3b0eb74)), closes [#250](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/250)
+* **home:** drop the hero slides and the pre-release line ([7071859](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/707185903a06e2ec14ba104820f0d915c2a9da77b3e612ddb0d09ef054dff3e9)), closes [#248](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/248)
+* **home:** match the closing band width to the other sections ([1c44025](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/1c4402511b3f569d5b8c4c4062b3cdd92765fc2e7b002c68a77b5b2375134bf8)), closes [#249](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/249)
+* **media:** pause background films when save-data is on ([7346a00](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/7346a00bb98770d160b6f5b13a6409a428078e0e861ee2ac35be1f6007133354))
+* **media:** pause background films when save-data is on ([a2c6004](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a2c600448f945c753d4c9a20bd3d16fbb0e3eddaaeeac0b282e1b8720a199eab))
+* **media:** play background films across the full section ([8540a8d](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/8540a8dad4e1359caf224becac4e02bd2b06e368050fa384990966e1d9e685f6)), closes [#248](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/248)
+* **site:** show the favicon and the wordmark mark ([a608ec8](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a608ec825ea8482afee86429c22b42fd3a866fa3e33173c460b9068ce29206eb)), closes [#251](https://github.com/amazing-soft-dev/EdgeSync_Website/issues/251)
+
 ## [0.18.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.17.0...v0.18.0) (2026-12-09)
 
 
