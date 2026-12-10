@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.18.3](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.18.2...v0.18.3) (2026-12-10)
+
+
+### Bug Fixes
+
+* **media:** pause background films when save-data is on ([11ab7bb](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/11ab7bb492e3d49847f7398fe877dfad0bbf411f13dc4e8b2e061ebe61791a22))
+
 ## [0.18.2](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.18.1...v0.18.2) (2026-12-10)
 
 
