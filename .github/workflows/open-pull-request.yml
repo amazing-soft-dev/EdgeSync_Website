@@ -57,22 +57,19 @@ jobs:
 
           case "$BRANCH" in
             dev)
-              # Compare trees, not commit counts: back-merge commits must not trigger an empty release.
+              # Compare trees, not commit counts: merge commits must not trigger an empty release.
               tree_differs main dev || { echo "dev has no changes that main lacks"; exit 0; }
               body="Release \`dev\` → \`main\`."$'\n\n'"$(issues_in origin/main..origin/dev | closes_lines)"
               upsert dev main "release: dev → main" "$body" update
               ;;
             main)
-              # A hotfix or release commit landed on main: bring it back into dev.
-              ahead dev main || { echo "dev already contains main"; exit 0; }
-              tree_differs dev main || { echo "dev and main have the same files"; exit 0; }
-              upsert main dev "chore: back-merge main into dev" \
-                "Brings release and hotfix commits from \`main\` back into \`dev\`." update
+              echo "main does not open a pull request into dev"
+              exit 0
               ;;
             hotfix/*)
               ahead main "$BRANCH" || { echo "$BRANCH has no commits beyond main"; exit 0; }
               closes=$({ branch_issue "$BRANCH"; issues_in "origin/main..origin/$BRANCH"; } | closes_lines)
-              body="Hotfix into \`main\`. It is merged back into \`dev\` automatically."$'\n\n'"$closes"
+              body="Hotfix into \`main\`."$'\n\n'"$closes"
               upsert "$BRANCH" main "$(first_subject main "$BRANCH")" "$body" update
               ;;
             *)
