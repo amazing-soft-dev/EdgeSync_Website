@@ -290,7 +290,7 @@
     padding-inline: 0;
   }
 
-  .hero-band {
+  .band-light.hero-band {
     position: relative;
     isolation: isolate;
     display: flex;
@@ -308,6 +308,7 @@
     border: 0;
     border-radius: 0;
     box-shadow: none;
+    background-color: transparent;
   }
   .hero-band .container-page {
     width: min(var(--container-content), calc(100% - 2 * var(--gutter)));
@@ -323,6 +324,7 @@
   .hero-film-frame img {
     width: 100%;
     height: 100%;
+    object-fit: cover;
   }
 
   .logo-mark {
@@ -510,26 +512,6 @@
   .hover-step:hover [data-step-number] {
     color: var(--mark);
   }
-}
-
-/* Hero photographs crossfade with the slide. #hero[data-slide] is set by HeroSlider. */
-.hero-photo {
-  opacity: 0;
-  transition: opacity 800ms ease;
-}
-#hero[data-slide='1'] [data-hero-photo='1'],
-#hero[data-slide='2'] [data-hero-photo='2'],
-#hero[data-slide='3'] [data-hero-photo='3'] {
-  opacity: 1;
-}
-
-/* The home hero film fades in over the stills once it is actually playing. */
-.hero-film {
-  opacity: 0;
-  transition: opacity 800ms ease;
-}
-#hero[data-film='playing'] .hero-film {
-  opacity: 1;
 }
 
 /* Footer wordmark: each letter rises into the clip when the line enters the view. */
