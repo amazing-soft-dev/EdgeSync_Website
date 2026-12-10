@@ -6,18 +6,20 @@ test('the homepage close matches the width of the other sections', async ({ page
   const widths = await page.evaluate(() => {
     const box = (selector: string) =>
       document.querySelector(selector)?.getBoundingClientRect().width ?? 0;
-    const max = (selector: string) => getComputedStyle(document.querySelector(selector)!).maxWidth;
+    const band = document.querySelector('#cta')!;
+    const button = band.querySelector('a')!;
+    const pad = parseFloat(getComputedStyle(band).paddingRight);
     return {
       problem: box('#problem'),
       faq: box('#faq'),
       cta: box('#cta'),
-      problemHeading: max('#problem-heading'),
-      ctaHeading: max('#cta-heading'),
+      bandRight: band.getBoundingClientRect().right - pad,
+      buttonRight: button.getBoundingClientRect().right,
     };
   });
   expect(Math.abs(widths.cta - widths.problem)).toBeLessThan(1);
   expect(Math.abs(widths.cta - widths.faq)).toBeLessThan(1);
-  expect(widths.ctaHeading).toBe(widths.problemHeading);
+  expect(Math.abs(widths.bandRight - widths.buttonRight)).toBeLessThan(2);
 });
 
 test('the footer close matches a section band', async ({ page }) => {

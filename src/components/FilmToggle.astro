@@ -1,5 +1,11 @@
 ---
 /** Pause control for a background film. The stylesheet hides it when motion is reduced. */
+interface Props {
+  /** `row` sits in the hero action row. The default pins the control to the band corner. */
+  placement?: 'corner' | 'row';
+}
+
+const { placement = 'corner' } = Astro.props;
 ---
 
 <button
@@ -7,7 +13,7 @@
   data-film-toggle
   aria-pressed="false"
   aria-label="Pause background video"
-  class="film-toggle"
+  class:list={['film-toggle', placement === 'row' && 'film-toggle-row']}
 >
   <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
     <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
