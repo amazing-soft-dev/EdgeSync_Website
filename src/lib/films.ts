@@ -27,6 +27,19 @@ export function startFilms(): void {
     resume(film);
   }
 
+  const scheme = window.matchMedia('(prefers-color-scheme: dark)');
+  const applyScheme = () => {
+    for (const film of document.querySelectorAll<HTMLVideoElement>('video[data-film-light]')) {
+      const next = scheme.matches ? film.dataset.filmDark : film.dataset.filmLight;
+      if (!next || film.currentSrc.endsWith(next)) continue;
+      const userPaused = film.dataset.userPaused === 'true';
+      film.src = next;
+      if (userPaused) film.addEventListener('loadeddata', () => film.pause(), { once: true });
+      else resume(film);
+    }
+  };
+  scheme.addEventListener('change', applyScheme);
+
   for (const button of document.querySelectorAll<HTMLButtonElement>('[data-film-toggle]')) {
     button.addEventListener('click', () => {
       const section = button.closest('section');

@@ -311,8 +311,13 @@
   .film-toggle[aria-pressed='true'] .icon-play {
     display: block;
   }
+  .film-toggle-row {
+    position: static;
+    flex: none;
+    margin-left: auto;
+  }
   @media (max-width: 50.624rem) {
-    .hero-band .glass-panel {
+    .hero-band:has(> .film-toggle:not(.film-toggle-row)) .glass-panel {
       margin-bottom: 3.5rem;
     }
   }
@@ -371,7 +376,7 @@
     justify-content: flex-end;
     width: 100%;
     max-width: none;
-    min-height: min(72vh, 44rem);
+    min-height: 100svh;
     margin-top: calc(var(--spacing-header) * -1);
     margin-inline: 0;
     padding-top: calc(var(--spacing-header) + 1.5rem);
@@ -420,6 +425,12 @@
     max-width: none;
     margin-inline: auto;
     padding-inline: 1.5rem;
+  }
+  .prose-measure {
+    width: min(100%, var(--container-prose));
+    max-width: var(--container-prose);
+    margin-inline: 0;
+    flex: none;
   }
 
   .section-pad {
@@ -601,31 +612,82 @@
   animation-delay: calc(var(--i) * 70ms);
 }
 
-/* Code sample tokens (CodeCard). Both pass 4.5:1 on ink-950.
+/* Code sample (CodeCard). Light glass by default; dark scheme keeps the ink window.
    Lines wrap inside the window so the sample never grows a horizontal scrollbar. */
+.mac-window {
+  color: #0f0f0f;
+  background-color: #f4f4f6;
+  border: 1px solid var(--color-line-light);
+  box-shadow: 0 16px 40px -24px rgb(0 0 0 / 0.28);
+}
+.mac-title {
+  border-bottom: 1px solid var(--color-line-light);
+  background-image: linear-gradient(#fff, #e8e8ea);
+}
+.mac-title-name,
+.mac-lang,
+.mac-caption,
+.code-card .tok-comment {
+  color: #5c5954;
+}
+.code-card .tok-string {
+  color: #33312c;
+}
+.mac-caption {
+  border-top: 1px solid var(--color-line-light);
+}
 .code-card {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-.code-card .tok-string {
-  color: #e8e8e8;
-}
-.code-card .tok-comment {
-  color: var(--color-stone-400);
+@media (prefers-color-scheme: dark) {
+  .mac-window {
+    color: #fafaf9;
+    background-color: #0d0f12;
+    border-color: rgb(255 255 255 / 0.15);
+    box-shadow: 0 24px 60px -20px rgb(0 0 0 / 0.75);
+  }
+  .mac-title {
+    border-bottom-color: rgb(255 255 255 / 0.1);
+    background-image: linear-gradient(#2a2d33, #202328);
+  }
+  .mac-title-name,
+  .mac-caption {
+    color: #a09c97;
+  }
+  .mac-lang,
+  .code-card .tok-comment {
+    color: #8f8b85;
+  }
+  .code-card .tok-string {
+    color: #e8e8e8;
+  }
+  .mac-caption {
+    border-top-color: rgb(255 255 255 / 0.1);
+  }
 }
 
-/* Light mark while the header floats over a film. The nested menu keeps the surface color. */
+/* Over a film, the header follows the scheme. Light glass uses a dark mark. */
 #site-header[data-over-film='true'][data-solid='false'] {
-  color: #fafaf9;
+  color: var(--on-surface);
 }
 #site-header[data-over-film='true'][data-solid='false'] > .glass-card {
   background-color: transparent;
-  color: #fafaf9;
-  border-color: rgb(255 255 255 / 0.16);
+  color: var(--on-surface);
+  border-color: rgb(255 255 255 / 0.55);
 }
-#site-header[data-over-film='true'][data-solid='false'] > .glass-card > .glass-blur {
-  background-color: rgb(20 20 22 / 0.4);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+@media (prefers-color-scheme: dark) {
+  #site-header[data-over-film='true'][data-solid='false'],
+  #site-header[data-over-film='true'][data-solid='false'] > .glass-card {
+    color: #fafaf9;
+  }
+  #site-header[data-over-film='true'][data-solid='false'] > .glass-card {
+    border-color: rgb(255 255 255 / 0.16);
+  }
+  #site-header[data-over-film='true'][data-solid='false'] > .glass-card > .glass-blur {
+    background-color: rgb(20 20 22 / 0.4);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22);
+  }
 }
 #site-header[data-solid='true'] > .glass-card > .glass-blur {
   display: none;
@@ -646,6 +708,15 @@
     -webkit-backdrop-filter: none;
   }
   #site-header[data-over-film='true'][data-solid='false'] > .glass-card {
-    background-color: rgb(20 20 22);
+    background-color: var(--surface);
   }
+}
+
+[data-testid='footer-lockup'] {
+  gap: 0.75rem;
+  font-size: 1.59375rem;
+}
+[data-testid='footer-lockup'] .logo-mark {
+  width: 2.625rem;
+  height: 2.625rem;
 }

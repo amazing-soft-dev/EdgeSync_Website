@@ -23,16 +23,18 @@ re-encoded from the originals.
 | `blog-containers` | Blog: Exactly-once is a lie                                             | Cargo containers at the Port of Los Angeles  | Barrett Ward        | [Unsplash](https://unsplash.com/photos/5WQJ_ejZ7y8)                                                     |
 | `blog-rack`       | Blog: How we test sync                                                  | An engineer working cables in a network rack | Field Engineer      | [Pexels 442150](https://www.pexels.com/photo/electronics-engineer-fixing-cables-on-server-442150/)      |
 | `blog-tracks`     | Blog: Conflict policies                                                 | Intersecting railroad tracks                 | wal_172619          | [Pexels 36425212](https://www.pexels.com/photo/intersecting-rail-tracks-at-dusk-36425212/)              |
+| `gambit`          | Blog index: Gambit card                                                 | Circuit-board close-up                       | Anne Nygård         | [Unsplash qrgxqFnCymQ](https://unsplash.com/photos/a-close-up-of-a-circuit-board-qrgxqFnCymQ)           |
 
-Films play over the still on the home hero and four inner heroes. Files live in `public/videos/`. The inner films are 10 second silent loops, re-encoded from a Pexels clip under the [Pexels License](https://www.pexels.com/license/). The home film is a generated 15 second silent clip. It is not a depiction of a specific navy, and it is not a stock license.
+Films play over the still on the home hero and four inner heroes. Files live in `public/videos/`. The inner films are 10 second silent loops, re-encoded from a Pexels clip under the [Pexels License](https://www.pexels.com/license/). The home film follows the color scheme. Both files were supplied for this site. They are not a depiction of a specific navy.
 
-| File             | Used on               | What it shows                           | Videographer        | Source                                                                                                  |
-| ---------------- | --------------------- | --------------------------------------- | ------------------- | ------------------------------------------------------------------------------------------------------- |
-| `hero.mp4`       | Home hero             | A cargo ship leaving a port in daylight | Fábio Reis de Abreu | [Pexels 20260942](https://www.pexels.com/video/um-navio-cargueiro-saindo-do-porto-de-santos-20260942/)  |
-| `defense.mp4`    | /solutions/defense    | A cargo ship on a bright ocean          | Sururi Ballıdağ     | [Pexels 33900088](https://www.pexels.com/video/cargo-ship-sailing-in-clear-blue-ocean-waters-33900088/) |
-| `industrial.mp4` | /solutions/industrial | Wind turbines against a blue sky        | Ömer Safak          | [Pexels 18062071](https://www.pexels.com/video/a-wind-turbine-is-shown-against-a-blue-sky-18062071/)    |
-| `maritime.mp4`   | /solutions/maritime   | Two container ships on a blue sea       | Glenn Langhorst     | [Pexels 9831805](https://www.pexels.com/video/two-container-ships-sailing-in-blue-sea-9831805/)         |
-| `console.mp4`    | /how-it-works         | Operators at a multi-screen console     | Kiwi and Camera     | [Pexels 38779108](https://www.pexels.com/video/high-tech-control-room-in-action-38779108/)              |
+| File             | Used on               | What it shows                       | Videographer    | Source                                                                                                  |
+| ---------------- | --------------------- | ----------------------------------- | --------------- | ------------------------------------------------------------------------------------------------------- |
+| `hero-light.mp4` | Home hero, light      | Supplied daylight hero film         | —               | Supplied for this site                                                                                  |
+| `hero-dark.mp4`  | Home hero, dark       | Supplied dark hero film             | —               | Supplied for this site                                                                                  |
+| `defense.mp4`    | /solutions/defense    | A cargo ship on a bright ocean      | Sururi Ballıdağ | [Pexels 33900088](https://www.pexels.com/video/cargo-ship-sailing-in-clear-blue-ocean-waters-33900088/) |
+| `industrial.mp4` | /solutions/industrial | Wind turbines against a blue sky    | Ömer Safak      | [Pexels 18062071](https://www.pexels.com/video/a-wind-turbine-is-shown-against-a-blue-sky-18062071/)    |
+| `maritime.mp4`   | /solutions/maritime   | Two container ships on a blue sea   | Glenn Langhorst | [Pexels 9831805](https://www.pexels.com/video/two-container-ships-sailing-in-blue-sea-9831805/)         |
+| `console.mp4`    | /how-it-works         | Operators at a multi-screen console | Kiwi and Camera | [Pexels 38779108](https://www.pexels.com/video/high-tech-control-room-in-action-38779108/)              |
 
 Team cards on /about use a portrait supplied for that person. They are not stock stand-ins.
 

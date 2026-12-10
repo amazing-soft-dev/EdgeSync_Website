@@ -15,7 +15,7 @@ test('each blog post uses its own still', async ({ page }) => {
   }
   await expect(page.getByRole('link', { name: /Gambit/ }).locator('img')).toHaveAttribute(
     'src',
-    '/images/photos/defense-960.webp',
+    '/images/photos/gambit-960.webp',
   );
 
   await page.goto('/blog/why-were-building-edgesync/');

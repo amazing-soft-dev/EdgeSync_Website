@@ -11,7 +11,7 @@ const { title, description } = Astro.props;
 
 <BaseLayout title={title} description={description} headerTheme="light">
   <article class="band-light section-pad">
-    <div class="container-page max-w-3xl">
+    <div class="container-page prose-measure">
       <p class="eyebrow muted">Legal</p>
       <h1 class="text-h1 mt-6">{title.replace(' | EdgeSync', '')}</h1>
       <div class="text-body-lg mt-8 grid gap-5">

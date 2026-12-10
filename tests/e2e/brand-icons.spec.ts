@@ -34,4 +34,13 @@ test('the head links real icons and the wordmark has a mark', async ({ page }) =
   });
   expect(order.markFirst).toBe(true);
   expect(order.text).toBe('EdgeSync');
+
+  const ratio = await page.evaluate(() => {
+    const header = document.querySelector('#site-header .logo-mark')!.getBoundingClientRect().width;
+    const footer = document
+      .querySelector('[data-testid="footer-lockup"] .logo-mark')!
+      .getBoundingClientRect().width;
+    return footer / header;
+  });
+  expect(ratio).toBeCloseTo(1.5, 2);
 });
