@@ -5,15 +5,24 @@ export function startFilms(): void {
   win.__edgeSyncFilms = true;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saving =
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+    true;
 
   const resume = (film: HTMLVideoElement) => {
-    if (film.dataset.userPaused === 'true' || motion.matches) return;
+    if (film.dataset.userPaused === 'true' || motion.matches || saving) return;
     void film.play().catch(() => {
       /* Autoplay can fail; the poster stays in place. */
     });
   };
 
   for (const film of document.querySelectorAll<HTMLVideoElement>('video.bg-film')) {
+    if (saving || motion.matches) {
+      const stop = () => film.pause();
+      film.addEventListener('play', stop);
+      film.pause();
+      continue;
+    }
     film.addEventListener('pause', () => resume(film));
     resume(film);
   }
