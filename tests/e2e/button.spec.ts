@@ -12,6 +12,7 @@ test.describe('button (test list R11, R13)', () => {
     page.locator('#site-header').getByRole('link', { name: 'See open roles' });
 
   test('T7: the hero button is a black pill', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 800 });
     await page.goto('/');
     const button = page.locator('#hero').getByRole('link', { name: 'See open roles' });
     const paint = await colors(button);

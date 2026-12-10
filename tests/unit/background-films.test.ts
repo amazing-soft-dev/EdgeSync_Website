@@ -9,7 +9,8 @@ describe('background films', () => {
     const files = readdirSync('public/videos').filter((name) => name.endsWith('.mp4'));
     expect(files).toEqual(
       expect.arrayContaining([
-        'hero.mp4',
+        'hero-light.mp4',
+        'hero-dark.mp4',
         'console.mp4',
         'defense.mp4',
         'industrial.mp4',

@@ -57,7 +57,13 @@ test.describe('liquid glass iOS', () => {
     ).toHaveAttribute('href', '/logos/Dark_EdgeSync_Logo/favicon.ico');
 
     const overFilm = await pointerColor(page, '#site-header .logo-mark');
-    expect(overFilm).toBe('rgb(250, 250, 249)');
+    expect(overFilm).toBe('rgb(15, 15, 15)');
+
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    const overFilmDark = await pointerColor(page, '#site-header .logo-mark');
+    expect(overFilmDark).toBe('rgb(250, 250, 249)');
+    await page.emulateMedia({ colorScheme: 'light' });
 
     const lockup = page.getByTestId('footer-lockup');
     const order = await lockup.evaluate((el) => {

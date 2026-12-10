@@ -6,24 +6,24 @@ import { site } from '../../config/site';
 ---
 
 <section id="cta" aria-labelledby="cta-heading" class="band-light section-pad">
-  <div class="container-page">
-    <div class="pb-4">
-      <h2 id="cta-heading" class="text-h2 max-w-[52rem]">
+  <div class="container-page flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+    <div class="prose-measure">
+      <h2 id="cta-heading" class="text-h4">
         {site.closing.heading}
       </h2>
-      <p class="text-body-lg muted mt-6 max-w-[38rem]">{site.closing.body}</p>
-      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-4">
-        <Button href={site.closing.href}>{site.closing.label}</Button>
-        {site.bookingUrl && (
-          <a
-            href={site.bookingUrl}
-            class="text-ui group inline-flex min-h-11 items-center gap-2 font-medium"
-          >
-            <span class="link-sweep">or Book a 30-minute technical call</span>
-            <span aria-hidden="true">→</span>
-          </a>
-        )}
-      </div>
+      <p class="text-body-lg muted mt-4">{site.closing.body}</p>
+    </div>
+    <div class="flex flex-col items-start gap-4 md:items-end">
+      <Button href={site.closing.href}>{site.closing.label}</Button>
+      {site.bookingUrl && (
+        <a
+          href={site.bookingUrl}
+          class="text-ui group inline-flex min-h-11 items-center gap-2 font-medium"
+        >
+          <span class="link-sweep">or Book a 30-minute technical call</span>
+          <span aria-hidden="true">→</span>
+        </a>
+      )}
     </div>
   </div>
 </section>

@@ -58,6 +58,31 @@ test.describe('pages that used to 404', () => {
     await expect(page.locator('main')).toContainText('privacy@edgesync.example');
   });
 
+  test('privacy paragraphs share a measure and a left edge with the closing sentence', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto('/legal/privacy');
+    const box = await page.evaluate(() => {
+      const article = document
+        .querySelector('main article .prose-measure')!
+        .getBoundingClientRect();
+      const copy = document.querySelector('footer section .prose-measure')!.getBoundingClientRect();
+      const heading = document.querySelector('#footer-cta-heading')!.getBoundingClientRect();
+      const row = document.querySelector('footer section .container-page')!.getBoundingClientRect();
+      return {
+        article: article.width,
+        copy: copy.width,
+        articleLeft: article.left,
+        headingLeft: heading.left,
+        row: row.width,
+      };
+    });
+    expect(Math.abs(box.article - box.copy)).toBeLessThan(1);
+    expect(Math.abs(box.articleLeft - box.headingLeft)).toBeLessThan(1);
+    expect(box.article).toBeLessThan(box.row - 1);
+  });
+
   test('security states the disclosure policy and security.txt expires after 2026-12-07', async ({
     page,
     request,

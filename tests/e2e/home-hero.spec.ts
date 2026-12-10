@@ -43,16 +43,24 @@ test.describe('hero copy (test list R5)', () => {
     await expect(hero(page).getByRole('tablist')).toHaveCount(0);
   });
 
-  test('links the primary CTA to /roles and the secondary to /how-it-works', async ({ page }) => {
+  test('links the architecture CTA to /how-it-works and keeps one roles pill per viewport', async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
-    await expect(hero(page).getByRole('link', { name: 'See open roles' })).toHaveAttribute(
-      'href',
-      '/roles',
-    );
     await expect(hero(page).getByRole('link', { name: 'Read the architecture' })).toHaveAttribute(
       'href',
       '/how-it-works',
     );
+    await expect(hero(page).getByRole('link', { name: 'See open roles' })).toBeHidden();
+    await expect(
+      page.locator('#site-header').getByRole('link', { name: 'See open roles' }),
+    ).toBeVisible();
+
+    await page.setViewportSize({ width: 390, height: 800 });
+    const heroRoles = hero(page).getByRole('link', { name: 'See open roles' });
+    await expect(heroRoles).toBeVisible();
+    await expect(heroRoles).toHaveAttribute('href', '/roles');
   });
 });
 
@@ -84,7 +92,20 @@ test.describe('hero film', () => {
     await page.goto('/');
     const film = hero(page).locator('video.bg-film');
     const toggle = hero(page).getByRole('button', { name: 'Pause background video' });
-    expect(await toggle.evaluate((el) => el.closest('.glass-panel') !== null)).toBe(false);
+    const place = await page.evaluate(() => {
+      const button = document.querySelector<HTMLElement>('#hero [data-film-toggle]')!;
+      const link = document.querySelector<HTMLElement>('#hero a[href="/how-it-works"]')!;
+      const heading = document.querySelector<HTMLElement>('#hero-heading')!;
+      const buttonBox = button.getBoundingClientRect();
+      const linkBox = link.getBoundingClientRect();
+      const headingBox = heading.getBoundingClientRect();
+      return {
+        rightOfLink: buttonBox.left >= linkBox.right - 1,
+        belowHeading: buttonBox.top >= headingBox.bottom - 1,
+      };
+    });
+    expect(place.rightOfLink).toBe(true);
+    expect(place.belowHeading).toBe(true);
     await toggle.click();
     await expect(film).toHaveJSProperty('paused', true);
     await page.evaluate(() => window.scrollTo(0, 400));
@@ -102,4 +123,35 @@ test.describe('hero film', () => {
       await expect(hero(page).getByRole('button', { name: 'Pause background video' })).toBeHidden();
     });
   });
+});
+
+test('the hero film follows the color scheme', async ({ page }) => {
+  const src = () =>
+    page.locator('#hero video.bg-film').evaluate((el: HTMLVideoElement) => el.currentSrc);
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  await expect.poll(src).toMatch(/hero-light\.mp4$/);
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  await expect.poll(src).toMatch(/hero-dark\.mp4$/);
+});
+
+test('the hero fills the screen and the panel matches the header', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const box = await page.evaluate(() => {
+    const hero = document.querySelector('#hero')!.getBoundingClientRect();
+    const panel = document.querySelector('#hero .glass-panel')!.getBoundingClientRect();
+    const header = document.querySelector('#site-header .glass-card')!.getBoundingClientRect();
+    return {
+      hero: hero.height,
+      viewport: document.documentElement.clientHeight,
+      panel: panel.width,
+      header: header.width,
+    };
+  });
+  expect(box.hero).toBeGreaterThanOrEqual(box.viewport - 1);
+  expect(Math.abs(box.panel - box.header)).toBeLessThan(2);
 });

@@ -19,20 +19,15 @@ const { code, language, caption, label, title = 'main', class: className } = Ast
 const html = highlight(code.trim());
 ---
 
-<figure
-  class:list={[
-    'mac-window text-paper-50 overflow-hidden rounded-xl border border-white/15 bg-[#0d0f12] shadow-[0_24px_60px_-20px_rgb(0_0_0/0.75)]',
-    className,
-  ]}
->
-  <div class="relative flex items-center gap-2 border-b border-white/10 bg-gradient-to-b from-[#2a2d33] to-[#202328] px-4 py-3">
+<figure class:list={['mac-window overflow-hidden rounded-xl', className]}>
+  <div class="mac-title relative flex items-center gap-2 px-4 py-3">
     <span aria-hidden="true" class="flex gap-2">
       <span class="size-3 rounded-full bg-[#ff5f57]"></span>
       <span class="size-3 rounded-full bg-[#febc2e]"></span>
       <span class="size-3 rounded-full bg-[#28c840]"></span>
     </span>
-    <span class="text-ui absolute inset-x-0 text-center font-mono text-stone-300">{title}</span>
-    <span class="eyebrow relative ml-auto text-stone-400">{language}</span>
+    <span class="mac-title-name text-ui absolute inset-x-0 text-center font-mono">{title}</span>
+    <span class="mac-lang eyebrow relative ml-auto">{language}</span>
   </div>
   <pre
     tabindex="0"
@@ -40,9 +35,5 @@ const html = highlight(code.trim());
     aria-label={label}
     class="code-card overflow-x-hidden p-5 text-[0.8125rem] leading-relaxed md:p-6"
   ><code set:html={html} /></pre>
-  {caption && (
-    <figcaption class="text-body border-t border-white/10 px-5 py-4 text-stone-300 md:px-6">
-      {caption}
-    </figcaption>
-  )}
+  {caption && <figcaption class="mac-caption text-body px-5 py-4 md:px-6">{caption}</figcaption>}
 </figure>

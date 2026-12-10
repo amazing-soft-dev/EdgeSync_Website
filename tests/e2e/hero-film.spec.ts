@@ -36,6 +36,23 @@ async function filmStaysPoster(page: Page) {
   await expect(page.locator('main > section img.bg-photo')).toBeVisible();
 }
 
+test('film heroes fill the screen', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of [
+    '/solutions/defense',
+    '/solutions/industrial',
+    '/solutions/maritime',
+    '/how-it-works',
+  ]) {
+    await page.goto(path);
+    const height = await page
+      .locator('main > section')
+      .first()
+      .evaluate((el) => el.getBoundingClientRect().height);
+    expect(height, path).toBeGreaterThanOrEqual(899);
+  }
+});
+
 test.describe('hero film fallback', () => {
   test('T3: the poster stays when motion is reduced', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });

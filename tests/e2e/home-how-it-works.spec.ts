@@ -63,3 +63,29 @@ test('shows the code sample in a macOS-style window', async ({ page }) => {
   await expect(win.locator('span.rounded-full')).toHaveCount(3);
   await expect(win).toContainText('inventory.go');
 });
+
+test('the code window is light in the light scheme and dark in the dark scheme', async ({
+  page,
+}) => {
+  const paint = () =>
+    page.locator('#how-it-works .mac-window').evaluate((el) => {
+      const windowStyle = getComputedStyle(el);
+      const string = el.querySelector('.tok-string');
+      return {
+        background: windowStyle.backgroundColor,
+        string: string ? getComputedStyle(string).color : '',
+      };
+    });
+
+  await page.emulateMedia({ colorScheme: 'light' });
+  await page.goto('/');
+  const light = await paint();
+  expect(light.background).toBe('rgb(244, 244, 246)');
+  expect(light.string).toBe('rgb(51, 49, 44)');
+
+  await page.emulateMedia({ colorScheme: 'dark' });
+  await page.goto('/');
+  const dark = await paint();
+  expect(dark.background).toBe('rgb(13, 15, 18)');
+  expect(dark.string).toBe('rgb(232, 232, 232)');
+});

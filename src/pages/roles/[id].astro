@@ -17,7 +17,7 @@ if (!role) throw new Error(`Unknown role: ${Astro.params.id}`);
     <Fragment slot="lede">{role.summary}</Fragment>
   </PageHero>
   <section class="band-light section-pad">
-    <div class="container-page max-w-3xl">
+    <div class="container-page prose-measure">
       <p class="text-body-lg">
         To apply, email{' '}
         <a class="prose-link" href={`mailto:${site.contact.general}`}>
