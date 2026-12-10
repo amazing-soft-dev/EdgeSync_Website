@@ -3,6 +3,7 @@
  * Opening band. The photo or film fills the band. Copy sits in a glass panel.
  */
 import BgPhoto from './BgPhoto.astro';
+import FilmToggle from './FilmToggle.astro';
 
 interface Props {
   eyebrow: string;
@@ -25,6 +26,7 @@ const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Ast
   )}
   <div class="container-page relative z-10">
     <div class="glass-panel max-w-2xl">
+      <div class="glass-blur" aria-hidden="true"></div>
       <p class="eyebrow muted">{eyebrow}</p>
       <h1 id={id} class="text-h1 mt-6 max-w-[44rem]">
         {title}
@@ -33,16 +35,7 @@ const { eyebrow, title, id = 'page-heading', photo, photoPosition, video } = Ast
         <slot name="lede" />
       </div>
       <slot />
-      {video && (
-        <button
-          type="button"
-          data-film-toggle
-          aria-pressed="false"
-          class="text-ui mt-8 inline-flex min-h-11 items-center font-medium"
-        >
-          Pause background video
-        </button>
-      )}
     </div>
   </div>
+  {video && <FilmToggle />}
 </section>

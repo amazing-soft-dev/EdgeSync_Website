@@ -37,7 +37,6 @@ export function startFilms(): void {
       if (pausing) film.pause();
       else resume(film);
       const label = pausing ? 'Play background video' : 'Pause background video';
-      button.textContent = label;
       button.setAttribute('aria-label', label);
       button.setAttribute('aria-pressed', pausing ? 'true' : 'false');
     });

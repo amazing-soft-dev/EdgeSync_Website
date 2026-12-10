@@ -44,6 +44,7 @@ const current = Astro.url.pathname;
     </a>
   )}
   <div class="glass-card mx-auto flex h-16 max-w-(--container-content) items-center justify-between gap-6 px-6">
+    {overFilm && <div class="glass-blur" aria-hidden="true"></div>}
     <a
       href="/"
       aria-label="EdgeSync"

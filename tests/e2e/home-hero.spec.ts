@@ -84,6 +84,7 @@ test.describe('hero film', () => {
     await page.goto('/');
     const film = hero(page).locator('video.bg-film');
     const toggle = hero(page).getByRole('button', { name: 'Pause background video' });
+    expect(await toggle.evaluate((el) => el.closest('.glass-panel') !== null)).toBe(false);
     await toggle.click();
     await expect(film).toHaveJSProperty('paused', true);
     await page.evaluate(() => window.scrollTo(0, 400));
@@ -98,6 +99,7 @@ test.describe('hero film', () => {
     test('does not play the background film', async ({ page }) => {
       await page.goto('/');
       await expect(hero(page).locator('video.bg-film')).toBeHidden();
+      await expect(hero(page).getByRole('button', { name: 'Pause background video' })).toBeHidden();
     });
   });
 });

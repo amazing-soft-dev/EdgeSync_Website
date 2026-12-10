@@ -1,5 +1,6 @@
 ---
 import Button from '../Button.astro';
+import FilmToggle from '../FilmToggle.astro';
 import { site } from '../../config/site';
 ---
 
@@ -31,6 +32,7 @@ import { site } from '../../config/site';
   </div>
   <div class="container-page relative z-10">
     <div class="glass-panel max-w-2xl">
+      <div class="glass-blur" aria-hidden="true"></div>
       <p class="eyebrow muted">Offline-first sync engine · Air-gap ready</p>
       <h1
         id="hero-heading"
@@ -56,16 +58,9 @@ import { site } from '../../config/site';
           </span>
         </a>
       </div>
-      <button
-        type="button"
-        data-film-toggle
-        aria-pressed="false"
-        class="text-ui mt-8 inline-flex min-h-11 items-center font-medium"
-      >
-        Pause background video
-      </button>
     </div>
   </div>
+  <FilmToggle />
 </section>
 
 <script>
