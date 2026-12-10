@@ -1,7 +1,7 @@
 ---
 title: Conflict policies you can explain to an accreditor
 cardTitle: Conflict policies
-image: console
+image: blog-tracks
 description: When two offline edits meet, the outcome should be a rule you can point to.
 date: 2026-12-03
 author: EdgeSync team
