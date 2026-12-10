@@ -44,10 +44,17 @@ test.describe('hero film fallback', () => {
 
   test('T4: the poster stays when save-data is on', async ({ page }) => {
     await page.addInitScript(() => {
-      Object.defineProperty(navigator, 'connection', {
-        configurable: true,
-        value: { saveData: true },
-      });
+      const connection = { saveData: true };
+      const define = (target: object) =>
+        Object.defineProperty(target, 'connection', {
+          configurable: true,
+          get: () => connection,
+        });
+      try {
+        define(navigator);
+      } catch {
+        define(Navigator.prototype);
+      }
     });
     await filmStaysPoster(page);
   });
@@ -83,15 +90,18 @@ test.describe('film hero contrast (T9)', () => {
         const [fg, bg] = await lede.evaluate((el) => {
           const parse = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number);
           const style = getComputedStyle(el);
+          const frost = el.closest('section')?.querySelector('.glass-blur');
           let node: HTMLElement | null = el as HTMLElement;
-          let background = 'rgba(0, 0, 0, 0)';
-          while (node) {
-            const color = getComputedStyle(node).backgroundColor;
-            if (color && color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') {
-              background = color;
-              break;
+          let background = frost ? getComputedStyle(frost).backgroundColor : 'rgba(0, 0, 0, 0)';
+          if (!frost) {
+            while (node) {
+              const color = getComputedStyle(node).backgroundColor;
+              if (color && color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') {
+                background = color;
+                break;
+              }
+              node = node.parentElement;
             }
-            node = node.parentElement;
           }
           return [parse(style.color), parse(background)];
         });

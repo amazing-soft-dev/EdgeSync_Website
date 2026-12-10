@@ -18,6 +18,13 @@ test('the head links real icons and the wordmark has a mark', async ({ page }) =
   );
   const types = await icons.evaluateAll((els) => els.map((el) => el.getAttribute('type')));
   expect(types).not.toContain('image/svg+xml');
+  const paired = await icons.evaluateAll((els) =>
+    els.map((el) => ({ media: el.getAttribute('media'), href: el.getAttribute('href') ?? '' })),
+  );
+  for (const icon of paired) {
+    if (icon.media?.includes('light')) expect(icon.href).toContain('/logos/Bright_EdgeSync_Logo/');
+    if (icon.media?.includes('dark')) expect(icon.href).toContain('/logos/Dark_EdgeSync_Logo/');
+  }
   await expect(page.locator('#site-header .logo-mark')).toBeVisible();
   await expect(page.getByTestId('footer-lockup').locator('.logo-mark')).toBeVisible();
   const order = await page.locator('#site-header a[href="/"]').evaluate((el) => {

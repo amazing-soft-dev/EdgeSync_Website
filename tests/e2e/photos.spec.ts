@@ -65,11 +65,16 @@ test.describe('photo backgrounds (test list R27)', () => {
         const lede = heroOf(page).locator('h1 + p, h1 + div').first();
         const [fg, bg] = await lede.evaluate((el) => {
           const parse = (value: string) => value.match(/\d+/g)!.slice(0, 3).map(Number);
+          const opaque = (value: string) =>
+            value && value !== 'rgba(0, 0, 0, 0)' && value !== 'transparent';
+          const frost = el.closest('.glass-panel')?.querySelector('.glass-blur');
+          const frostColor = frost ? getComputedStyle(frost).backgroundColor : '';
+          if (opaque(frostColor)) return [parse(getComputedStyle(el).color), parse(frostColor)];
           let node: HTMLElement | null = el as HTMLElement;
           let background = 'rgba(0, 0, 0, 0)';
           while (node) {
             const color = getComputedStyle(node).backgroundColor;
-            if (color && color !== 'rgba(0, 0, 0, 0)' && color !== 'transparent') {
+            if (opaque(color)) {
               background = color;
               break;
             }
