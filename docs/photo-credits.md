@@ -30,15 +30,15 @@ Films play over the still on the home hero and four inner heroes. Files live in 
 | `maritime.mp4`   | /solutions/maritime   | Two container ships on a blue sea       | Glenn Langhorst     | [Pexels 9831805](https://www.pexels.com/video/two-container-ships-sailing-in-blue-sea-9831805/)         |
 | `console.mp4`    | /how-it-works         | Operators at a multi-screen console     | Kiwi and Camera     | [Pexels 38779108](https://www.pexels.com/video/high-tech-control-room-in-action-38779108/)              |
 
-Team cards on /about use a separate portrait each. These are stand-ins under the Unsplash License. Replace the file and the row when a real portrait arrives.
+Team cards on /about use a portrait supplied for that person. They are not stock stand-ins.
 
-| File                      | Used on             | Photo             | Photographer | Source                                                             |
-| ------------------------- | ------------------- | ----------------- | ------------ | ------------------------------------------------------------------ |
-| `team-jonathan-ellis-960` | Jonathan Ellis card | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1560250097-0b93528c311a)    |
-| `team-mei-laurent-960`    | Mei Laurent card    | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1573496359142-b8d87734a5a2) |
-| `team-andre-walsh-960`    | Andre Walsh card    | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1519085360753-af0119f7cbe7) |
-| `team-camille-duarte-960` | Camille Duarte card | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1580489944761-15a19d654956) |
-| `team-omar-farid-960`     | Omar Farid card     | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1507003211169-0a1dd7228f2d) |
-| `team-lena-voss-960`      | Lena Voss card      | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1438761681033-6461ffad8d80) |
-| `team-patrick-nguyen-960` | Patrick Nguyen card | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1500648767791-00dcc994a43e) |
-| `team-amina-diallo-960`   | Amina Diallo card   | Stand-in headshot | Unsplash     | [Unsplash](https://unsplash.com/photos/1544005313-94ddf0286df2)    |
+| File                        | Used on                     |
+| --------------------------- | --------------------------- |
+| `team-prescott-paulin`      | Prescott Paulin card        |
+| `team-maria-masha-danilova` | Maria "Masha" Danilova card |
+| `team-majid-ali-khan`       | Majid Ali Khan card         |
+| `team-rohit-khose`          | Rohit Khose card            |
+| `team-omar-amin`            | Omar Amin card              |
+| `team-daniel-hall`          | Daniel Hall card            |
+| `team-tony-nguyen`          | Tony Nguyen card            |
+| `team-bill-cohen`           | Bill Cohen card             |
