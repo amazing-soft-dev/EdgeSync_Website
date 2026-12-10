@@ -7,6 +7,8 @@ alwaysApply: true
 
 Follow `.cursor/skills/issue-branch-workflow/SKILL.md` for every repository change.
 
+- Do not create an issue, branch, or code until the plan is approved.
+- On Windows, run the skill scripts with Git Bash at `C:\Program Files\Git\bin\bash.exe`. Do not use PowerShell to run them, and do not use the `bash` on PATH. That `bash` is the WSL launcher and exits immediately.
 - Create a new branch before any codebase change. Do not edit files on the current checkout.
 - One worktree per issue, added with `git worktree add --no-track` from `origin/dev`.
 - Create issues with `.cursor/skills/issue-branch-workflow/scripts/new-issue.sh`. Do not use `gh issue create`.
