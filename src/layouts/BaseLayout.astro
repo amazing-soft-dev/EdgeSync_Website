@@ -28,14 +28,54 @@ const { headerTheme = 'dark', footerCta = true, ...props } = Astro.props;
     <link
       rel="icon"
       href="/logos/Dark_EdgeSync_Logo/favicon.ico"
+      sizes="any"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logos/Dark_EdgeSync_Logo/favicon-32x32.png"
+      sizes="32x32"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logos/Dark_EdgeSync_Logo/favicon-16x16.png"
+      sizes="16x16"
+      media="(prefers-color-scheme: light)"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/logos/Dark_EdgeSync_Logo/apple-touch-icon.png"
       media="(prefers-color-scheme: light)"
     />
     <link
       rel="icon"
       href="/logos/Bright_EdgeSync_Logo/favicon.ico"
+      sizes="any"
       media="(prefers-color-scheme: dark)"
     />
-    <link rel="icon" href="/favicon.ico" />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logos/Bright_EdgeSync_Logo/favicon-32x32.png"
+      sizes="32x32"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      href="/logos/Bright_EdgeSync_Logo/favicon-16x16.png"
+      sizes="16x16"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link
+      rel="apple-touch-icon"
+      href="/logos/Bright_EdgeSync_Logo/apple-touch-icon.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
     <Seo {...props} />
   </head>
   <body>
