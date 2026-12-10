@@ -1,0 +1,19 @@
+---
+/** Pause control for a background film. The stylesheet hides it when motion is reduced. */
+---
+
+<button
+  type="button"
+  data-film-toggle
+  aria-pressed="false"
+  aria-label="Pause background video"
+  class="film-toggle"
+>
+  <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true">
+    <rect x="6" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+    <rect x="14" y="5" width="4" height="14" rx="1" fill="currentColor"></rect>
+  </svg>
+  <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M8 5.5v13l11-6.5-11-6.5Z" fill="currentColor"></path>
+  </svg>
+</button>

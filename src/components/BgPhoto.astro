@@ -1,6 +1,6 @@
 ---
 /**
- * A full-bleed photo behind a dark band, under a gradient so text stays readable.
+ * A full-bleed photo behind a band. The glass panel frosts the part under the copy.
  * Photos live in public/images/photos as <name>-960.webp and <name>-1920.webp.
  * An optional film lives at public/videos/<video>.mp4 and plays over the still.
  * Decorative by default (empty alt).
@@ -12,15 +12,13 @@ interface Props {
   alt?: string;
   /** CSS object-position, e.g. "center 30%". */
   position?: string;
-  /** How dark the overlay is: "strong" behind body copy, "medium" behind a headline only. */
-  shade?: 'strong' | 'medium';
   /** Above-the-fold photos load eagerly. */
   eager?: boolean;
   /** Same-origin film name, without the extension. The still remains the poster. */
   video?: string;
 }
 
-const { name, alt = '', position = 'center', shade = 'strong', eager = false, video } = Astro.props;
+const { name, alt = '', position = 'center', eager = false, video } = Astro.props;
 const base = `/images/photos/${name}`;
 ---
 
@@ -52,16 +50,6 @@ const base = `/images/photos/${name}`;
       <source src={`/videos/${video}.mp4`} type="video/mp4" />
     </video>
   )}
-  <div
-    data-scrim
-    class:list={[
-      'absolute inset-0',
-      shade === 'strong'
-        ? 'bg-[linear-gradient(90deg,rgb(10_11_13/0.78)_0%,rgb(10_11_13/0.46)_46%,rgb(10_11_13/0.28)_100%)]'
-        : 'bg-[linear-gradient(90deg,rgb(10_11_13/0.7)_0%,rgb(10_11_13/0.4)_50%,rgb(10_11_13/0.22)_100%)]',
-    ]}
-  ></div>
-  <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-ink-900 to-transparent"></div>
 </div>
 
 <script>

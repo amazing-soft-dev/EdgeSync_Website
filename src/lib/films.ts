@@ -5,15 +5,24 @@ export function startFilms(): void {
   win.__edgeSyncFilms = true;
 
   const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const saving =
+    (navigator as Navigator & { connection?: { saveData?: boolean } }).connection?.saveData ===
+    true;
 
   const resume = (film: HTMLVideoElement) => {
-    if (film.dataset.userPaused === 'true' || motion.matches) return;
+    if (film.dataset.userPaused === 'true' || motion.matches || saving) return;
     void film.play().catch(() => {
       /* Autoplay can fail; the poster stays in place. */
     });
   };
 
   for (const film of document.querySelectorAll<HTMLVideoElement>('video.bg-film')) {
+    if (saving || motion.matches) {
+      const stop = () => film.pause();
+      film.addEventListener('play', stop);
+      film.pause();
+      continue;
+    }
     film.addEventListener('pause', () => resume(film));
     resume(film);
   }
@@ -28,7 +37,6 @@ export function startFilms(): void {
       if (pausing) film.pause();
       else resume(film);
       const label = pausing ? 'Play background video' : 'Pause background video';
-      button.textContent = label;
       button.setAttribute('aria-label', label);
       button.setAttribute('aria-pressed', pausing ? 'true' : 'false');
     });
