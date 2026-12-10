@@ -89,23 +89,24 @@ test.describe('hero film', () => {
   });
 
   test('pauses only from the pause control', async ({ page }) => {
+    await page.setViewportSize({ width: 1440, height: 900 });
     await page.goto('/');
     const film = hero(page).locator('video.bg-film');
     const toggle = hero(page).getByRole('button', { name: 'Pause background video' });
     const place = await page.evaluate(() => {
       const button = document.querySelector<HTMLElement>('#hero [data-film-toggle]')!;
-      const link = document.querySelector<HTMLElement>('#hero a[href="/how-it-works"]')!;
-      const heading = document.querySelector<HTMLElement>('#hero-heading')!;
+      const panel = document.querySelector<HTMLElement>('#hero .glass-panel')!;
       const buttonBox = button.getBoundingClientRect();
-      const linkBox = link.getBoundingClientRect();
-      const headingBox = heading.getBoundingClientRect();
-      return {
-        rightOfLink: buttonBox.left >= linkBox.right - 1,
-        belowHeading: buttonBox.top >= headingBox.bottom - 1,
-      };
+      const panelBox = panel.getBoundingClientRect();
+      const intersects =
+        buttonBox.left < panelBox.right &&
+        buttonBox.right > panelBox.left &&
+        buttonBox.top < panelBox.bottom &&
+        buttonBox.bottom > panelBox.top;
+      return { inside: button.closest('.glass-panel') !== null, intersects };
     });
-    expect(place.rightOfLink).toBe(true);
-    expect(place.belowHeading).toBe(true);
+    expect(place.inside).toBe(false);
+    expect(place.intersects).toBe(false);
     await toggle.click();
     await expect(film).toHaveJSProperty('paused', true);
     await page.evaluate(() => window.scrollTo(0, 400));

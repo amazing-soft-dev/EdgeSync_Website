@@ -7,6 +7,27 @@ const QUESTIONS = [
   'Is EdgeSync certified (ATO, IL5, FedRAMP, CMMC)?',
 ];
 
+test('the FAQ closing rule matches the first row rule', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto('/');
+  const rules = await page.evaluate(() => {
+    const items = [...document.querySelectorAll<HTMLElement>('[data-faq-item]')];
+    const first = items[0];
+    const last = items[items.length - 1];
+    const firstStyle = getComputedStyle(first);
+    const lastStyle = getComputedStyle(last);
+    return {
+      firstWidth: first.getBoundingClientRect().width,
+      lastWidth: last.getBoundingClientRect().width,
+      firstTop: parseFloat(firstStyle.borderTopWidth),
+      lastBottom: parseFloat(lastStyle.borderBottomWidth),
+    };
+  });
+  expect(Math.abs(rules.firstWidth - rules.lastWidth)).toBeLessThan(1);
+  expect(rules.firstTop).toBe(rules.lastBottom);
+  expect(rules.firstTop).toBe(1);
+});
+
 test.describe('FAQ (spec B10)', () => {
   test('lists the four kept B10 questions in order, all closed once the script runs', async ({
     page,

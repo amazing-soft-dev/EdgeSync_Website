@@ -42,6 +42,11 @@ test.describe('photo backgrounds (test list R27)', () => {
     await page.goto('/');
     const imgs = page.locator('[data-use-cases] li img');
     await expect(imgs).toHaveCount(3);
+    expect(await imgs.evaluateAll((els) => els.map((el) => el.getAttribute('src')))).toEqual([
+      '/images/photos/usecase-defense-960.webp',
+      '/images/photos/usecase-industrial-960.webp',
+      '/images/photos/usecase-maritime-960.webp',
+    ]);
     for (const img of await imgs.all()) {
       await img.scrollIntoViewIfNeeded();
       expect((await img.getAttribute('alt'))?.trim()).toBeTruthy();
