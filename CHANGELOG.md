@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.19.0](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.18.3...v0.19.0) (2026-12-11)
+
+
+### Features
+
+* **audit:** add optimization audit and profile for EdgeSync website ([a624995](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/a624995b296756f5572b46328752ae40db604636cfb2ffaf92dc79c14a705770))
+* **audit:** add optimization audit and profile for EdgeSync website ([514e135](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/514e135a8f52f66bb42c96e77e7f308ef66735bdb32a5e1e417e68a569ba0be4))
+* **images:** remove partners image from assets ([94f64f8](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/94f64f880c6219a15d579740e12b6408a2e11e1ee5be90c1e613677ef5508932))
+* **images:** remove partners image from assets ([c9cf4a8](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/c9cf4a8c491c6a5abd6b9e8069af7c71b10b62228eecc46f1168e96879d2ba43))
+* **images:** update hero and defense images, add partners image ([66da287](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/66da287051322e6da3affcdd925300591973bdb8cdba3ef9ec9fc25d3e3f593c))
+* **site:** center the hero and ship the new use-case stills ([73485e2](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/73485e29a241f90206808ac8c8fca43ef273eab601193964f828373a5f2d1e45))
+* **site:** center the hero and ship the new use-case stills ([ebb09e8](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/ebb09e83ff077b1d36c023601b4df6d15444d110db06e8e1eb4f9877f3407625))
+* **site:** match glass, films, and code to the color scheme ([3f478b1](https://github.com/amazing-soft-dev/EdgeSync_Website/commit/3f478b14f0060b7603f1d54a24fe2f8be424ea0e34968031b45c25dfae26f9bb))
+
 ## [0.18.3](https://github.com/amazing-soft-dev/EdgeSync_Website/compare/v0.18.2...v0.18.3) (2026-12-10)
 
 
