@@ -19,7 +19,7 @@
     "test:e2e": "astro build && playwright test"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "14.4.10",
+    "@astrojs/cloudflare": "14.4.11",
     "@astrojs/react": "7.1.9",
     "@fontsource/fragment-mono": "5.3.1",
     "@fontsource/hedvig-letters-serif": "5.3.2",
